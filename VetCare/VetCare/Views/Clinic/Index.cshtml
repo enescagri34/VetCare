@@ -1,0 +1,133 @@
+﻿@model VetCare.Models.Clinic
+
+@{
+    ViewData["Title"] = "Klinik Yönetimi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold text-success">
+            Klinik Yönetimi
+        </h2>
+
+        <p class="text-muted">
+            Kliniğinizin genel bilgilerini
+            görüntüleyebilir ve düzenleyebilirsiniz.
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-controller="Clinic"
+                  asp-action="Index"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger">
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Name"
+                               class="form-label">
+                            Klinik Adı
+                        </label>
+
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Klinik adını giriniz" />
+
+                        <span asp-validation-for="Name"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhoneNumber"
+                               class="form-label">
+                            Telefon Numarası
+                        </label>
+
+                        <input asp-for="PhoneNumber"
+                               class="form-control"
+                               type="tel" />
+
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email"
+                               class="form-label">
+                            E-posta Adresi
+                        </label>
+
+                        <input asp-for="Email"
+                               class="form-control" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Address"
+                               class="form-label">
+                            Klinik Adresi
+                        </label>
+
+                        <textarea asp-for="Address"
+                                  class="form-control"
+                                  rows="4">
+                        </textarea>
+
+                        <span asp-validation-for="Address"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-4">
+                        <div class="form-check form-switch">
+
+                            <input asp-for="IsActive"
+                                   class="form-check-input" />
+
+                            <label asp-for="IsActive"
+                                   class="form-check-label">
+                                Klinik Aktif
+                            </label>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Bilgileri Kaydet
+                </button>
+
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Panele Dön
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

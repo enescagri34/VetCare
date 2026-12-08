@@ -1,0 +1,176 @@
+﻿
+@model VetCare.ViewModels.ClinicWorkingHoursViewModel
+
+@{
+    ViewData["Title"] = "Klinik Çalışma Saatleri";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    string[] days =
+    {
+        "Pazartesi",
+        "Salı",
+        "Çarşamba",
+        "Perşembe",
+        "Cuma",
+        "Cumartesi",
+        "Pazar"
+    };
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold text-success">
+            Klinik Çalışma Saatleri
+        </h2>
+
+        <p class="text-muted">
+            Kliniğinizin haftalık çalışma programını belirleyin.
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-controller="ClinicHours"
+                  asp-action="Index"
+                  method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger">
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Gün</th>
+                                <th>Açılış Saati</th>
+                                <th>Kapanış Saati</th>
+                                <th>Kapalı</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @for (int i = 0; i < Model.Hours.Count; i++)
+                            {
+                                <tr class="working-hour-row">
+
+                                    <td class="fw-semibold">
+                                        @days[i]
+                                    </td>
+
+                                    <td>
+                                        <input asp-for="Hours[i].OpeningTime"
+                                               asp-format="{0:HH:mm}"
+                                               type="time"
+                                               class="form-control opening-time"
+                                               aria-label="@days[i] açılış saati" />
+
+                                        <span asp-validation-for="Hours[i].OpeningTime"
+                                              class="text-danger"></span>
+                                    </td>
+
+                                    <td>
+                                        <input asp-for="Hours[i].ClosingTime"
+                                               asp-format="{0:HH:mm}"
+                                               type="time"
+                                               class="form-control closing-time"
+                                               aria-label="@days[i] kapanış saati" />
+
+                                        <span asp-validation-for="Hours[i].ClosingTime"
+                                              class="text-danger"></span>
+                                    </td>
+
+                                    <td>
+                                        <div class="form-check form-switch">
+
+                                            <input asp-for="Hours[i].IsClosed"
+                                                   class="form-check-input closed-switch"
+                                                   aria-label="@days[i] kapalı" />
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Çalışma Saatlerini Kaydet
+                </button>
+
+                <a asp-controller="Clinic"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Klinik Bilgilerine Dön
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.querySelectorAll(".working-hour-row")
+            .forEach(row => {
+
+                const opening =
+                    row.querySelector(".opening-time");
+
+                const closing =
+                    row.querySelector(".closing-time");
+
+                const closed =
+                    row.querySelector(".closed-switch");
+
+                function updateRow() {
+                    opening.readOnly = closed.checked;
+                    closing.readOnly = closed.checked;
+
+                    opening.required = !closed.checked;
+                    closing.required = !closed.checked;
+
+                    row.classList.toggle(
+                        "table-secondary", closed.checked);
+
+                    const invalid =
+                        !closed.checked &&
+                        opening.value &&
+                        closing.value &&
+                        opening.value >= closing.value;
+
+                    closing.setCustomValidity(
+                        invalid
+                            ? "Kapanış saati açılıştan sonra olmalıdır."
+                            : "");
+                }
+
+                closed.addEventListener("change", updateRow);
+                opening.addEventListener("input", updateRow);
+                closing.addEventListener("input", updateRow);
+
+                updateRow();
+            });
+    </script>
+}

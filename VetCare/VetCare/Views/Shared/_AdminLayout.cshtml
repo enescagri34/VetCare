@@ -37,11 +37,22 @@
                 <a asp-area=""
                    asp-controller="Admin"
                    asp-action="Index"
-                   class="active">
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")">
                     Genel Bakış
                 </a>
 
-                <span class="nav-pending">Klinik Yönetimi</span>
+                             <a asp-area=""
+                        asp-controller="Clinic"
+                        asp-action="Index"
+                        class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Clinic" ? "active" : "")">
+                         Klinik Yönetimi
+                               </a>
+                <a asp-area=""
+                asp-controller="ClinicHours"
+                 asp-action="Index"
+                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "ClinicHours" ? "active" : "")">
+                 Çalışma Saatleri
+                     </a>
 
                 <span class="nav-pending">Hizmetler</span>
 
