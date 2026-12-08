@@ -1,0 +1,152 @@
+﻿
+@model VetCare.ViewModels.ServiceFormViewModel
+
+@{
+    bool isEdit = Model.Id != 0;
+
+    ViewData["Title"] = isEdit
+        ? "Hizmeti Düzenle"
+        : "Yeni Hizmet Ekle";
+
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold text-success">
+            @ViewData["Title"]
+        </h2>
+
+        <p class="text-muted">
+            Hizmetin bilgilerini, süresini ve ücretini belirleyin.
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-action="@(isEdit ? "Edit" : "Create")"
+                  asp-route-id="@(isEdit ? (int?)Model.Id : null)"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Name"
+                           class="form-label"></label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Örn: Genel Muayene" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Description"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Hizmet hakkında açıklama">
+                    </textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="DurationMinutes"
+                               class="form-label"></label>
+
+                        <div class="input-group">
+
+                            <input asp-for="DurationMinutes"
+                                   type="number"
+                                   min="5"
+                                   max="480"
+                                   class="form-control" />
+
+                            <span class="input-group-text">
+                                dk
+                            </span>
+
+                        </div>
+
+                        <span asp-validation-for="DurationMinutes"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Price"
+                               class="form-label"></label>
+
+                        <div class="input-group">
+
+                            <input asp-for="Price"
+                                   type="text"
+                                   inputmode="decimal"
+                                   class="form-control" />
+
+                            <span class="input-group-text">
+                                ₺
+                            </span>
+
+                        </div>
+
+                        <span asp-validation-for="Price"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="form-check form-switch mb-4">
+
+                    <input asp-for="IsActive"
+                           class="form-check-input" />
+
+                    <label asp-for="IsActive"
+                           class="form-check-label"></label>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    @(isEdit ? "Değişiklikleri Kaydet" : "Hizmeti Oluştur")
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Vazgeç
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

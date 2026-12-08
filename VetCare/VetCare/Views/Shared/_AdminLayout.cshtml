@@ -54,7 +54,12 @@
                  Çalışma Saatleri
                      </a>
 
-                <span class="nav-pending">Hizmetler</span>
+                <a asp-area=""
+                asp-controller="Services"
+                asp-action="Index"
+                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Services" ? "active" : "")">
+                 Hizmetler
+                </a>
 
                 <span class="nav-pending">Veterinerler</span>
 

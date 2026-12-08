@@ -1,0 +1,155 @@
+﻿
+@model IEnumerable<VetCare.Models.Service>
+
+@{
+    ViewData["Title"] = "Hizmet Yönetimi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold text-success">
+                Hizmet Yönetimi
+            </h2>
+
+            <p class="text-muted mb-0">
+                Kliniğinizin sunduğu hizmetleri yönetin.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-success">
+            + Yeni Hizmet
+        </a>
+
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+
+                    <h5>Henüz hizmet eklenmedi.</h5>
+
+                    <p class="text-muted">
+                        İlk hizmetinizi oluşturarak başlayın.
+                    </p>
+
+                    <a asp-action="Create"
+                       class="btn btn-success">
+                        Hizmet Ekle
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Hizmet Adı</th>
+                                <th>Açıklama</th>
+                                <th>Süre</th>
+                                <th>Ücret</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        @item.Name
+                                    </td>
+
+                                    <td>
+                                        @(item.Description ?? "-")
+                                    </td>
+
+                                    <td>
+                                        @item.DurationMinutes dk
+                                    </td>
+
+                                    <td>
+                                        @item.Price.ToString("N2") ₺
+                                    </td>
+
+                                    <td>
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                Aktif
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Pasif
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-2">
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-primary">
+                                                Düzenle
+                                            </a>
+
+                                            <form asp-action="Delete"
+                                                  asp-route-id="@item.Id"
+                                                  method="post"
+                                                  onsubmit="return confirm('Bu hizmeti silmek istediğinize emin misiniz?');">
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    Sil
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
