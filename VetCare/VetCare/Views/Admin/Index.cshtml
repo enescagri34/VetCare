@@ -1,0 +1,147 @@
+﻿@model VetCare.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="mb-4">
+        <h1 class="fw-bold text-success">
+            VetCare Yönetim Paneli
+        </h1>
+
+        <p class="text-muted">
+            Kliniğinizin genel durumunu buradan takip edebilirsiniz.
+        </p>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Toplam Kullanıcı</h6>
+                    <h2 class="fw-bold text-primary">
+                        @Model.TotalUsers
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Veterinerler</h6>
+                    <h2 class="fw-bold text-success">
+                        @Model.TotalVeterinarians
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Evcil Hayvanlar</h6>
+                    <h2 class="fw-bold text-info">
+                        @Model.TotalPets
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Hizmetler</h6>
+                    <h2 class="fw-bold text-success">
+                        @Model.TotalServices
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Toplam Randevu</h6>
+                    <h2 class="fw-bold">
+                        @Model.TotalAppointments
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Bekleyen Randevular</h6>
+                    <h2 class="fw-bold text-warning">
+                        @Model.PendingAppointments
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Onaylanan Randevular</h6>
+                    <h2 class="fw-bold text-primary">
+                        @Model.ApprovedAppointments
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Tamamlanan Randevular</h6>
+                    <h2 class="fw-bold text-success">
+                        @Model.CompletedAppointments
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Reddedilen Randevular</h6>
+                    <h2 class="fw-bold text-danger">
+                        @Model.RejectedAppointments
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Aşı Kayıtları</h6>
+                    <h2 class="fw-bold text-info">
+                        @Model.TotalVaccinations
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">
+                        Tamamlanan Hizmetlerin Toplam Bedeli
+                    </h6>
+
+                    <h2 class="fw-bold text-success">
+                        @Model.TotalRevenue.ToString("N2") ₺
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,132 @@
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - VetCare Admin</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-brand">
+                <h3>VetCare</h3>
+                <small>Yönetim Paneli</small>
+            </div>
+
+            <div class="sidebar-heading">
+                YÖNETİM
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a asp-area=""
+                   asp-controller="Admin"
+                   asp-action="Index"
+                   class="active">
+                    Genel Bakış
+                </a>
+
+                <span class="nav-pending">Klinik Yönetimi</span>
+
+                <span class="nav-pending">Hizmetler</span>
+
+                <span class="nav-pending">Veterinerler</span>
+
+                <span class="nav-pending">Uzmanlık Alanları</span>
+
+                <span class="nav-pending">Kullanıcılar</span>
+
+                <span class="nav-pending">Evcil Hayvanlar</span>
+
+                <span class="nav-pending">Randevular</span>
+
+                <span class="nav-pending">Aşı Kayıtları</span>
+
+                <span class="nav-pending">Raporlar</span>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    Ana Siteye Dön
+                </a>
+
+                <form asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      asp-route-returnUrl="/"
+                      method="post">
+
+                    <button type="submit"
+                            class="btn btn-outline-light w-100 mt-2">
+                        Çıkış Yap
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <div class="admin-main">
+
+            <header class="admin-header">
+
+                <span class="fw-semibold">
+                    @ViewData["Title"]
+                </span>
+
+                <div class="admin-account">
+
+                    <span class="badge bg-success">
+                        Admin
+                    </span>
+
+                    <span>@User.Identity?.Name</span>
+
+                </div>
+
+            </header>
+
+            <main class="admin-content">
+
+                @RenderBody()
+
+            </main>
+
+            <footer class="admin-footer">
+                &copy; @DateTime.Now.Year VetCare -
+                Yönetim Sistemi
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
