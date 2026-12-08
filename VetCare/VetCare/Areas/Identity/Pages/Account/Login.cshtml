@@ -1,0 +1,114 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-success">
+                            VetCare
+                        </h2>
+
+                        <h4>Hesabınıza Giriş Yapın</h4>
+
+                        <p class="text-muted">
+                            Evcil hayvanlarınızın sağlığı
+                            emin ellerde.
+                        </p>
+                    </div>
+
+                    <form id="account" method="post"
+                          asp-route-returnUrl="@Model.ReturnUrl">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger"
+                             role="alert">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Email"
+                                   class="form-label">
+                                E-posta
+                            </label>
+
+                            <input asp-for="Input.Email"
+                                   class="form-control"
+                                   autocomplete="username"
+                                   placeholder="E-posta adresiniz" />
+
+                            <span asp-validation-for="Input.Email"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Password"
+                                   class="form-label">
+                                Şifre
+                            </label>
+
+                            <input asp-for="Input.Password"
+                                   class="form-control"
+                                   autocomplete="current-password"
+                                   placeholder="Şifreniz" />
+
+                            <span asp-validation-for="Input.Password"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="Input.RememberMe"
+                                   class="form-check-input" />
+
+                            <label asp-for="Input.RememberMe"
+                                   class="form-check-label">
+                                Beni Hatırla
+                            </label>
+                        </div>
+
+                        <button id="login-submit"
+                                type="submit"
+                                class="w-100 btn btn-success btn-lg">
+                            Giriş Yap
+                        </button>
+
+                        <div class="text-center mt-3">
+                            <a asp-page="./ForgotPassword"
+                               class="text-success">
+                                Şifremi Unuttum
+                            </a>
+                        </div>
+
+                    </form>
+
+                    <hr />
+
+                    <div class="text-center">
+                        Henüz hesabınız yok mu?
+
+                        <a asp-page="./Register"
+                           asp-route-returnUrl="@Model.ReturnUrl"
+                           class="text-success fw-bold">
+                            Kayıt Ol
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
