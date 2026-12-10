@@ -1,0 +1,96 @@
+﻿
+@model VetCare.Models.Specialization
+
+@{
+    bool isEdit = Model.Id != 0;
+
+    ViewData["Title"] = isEdit
+        ? "Uzmanlık Alanını Düzenle"
+        : "Yeni Uzmanlık Alanı";
+
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold text-success">
+            @ViewData["Title"]
+        </h2>
+
+        <p class="text-muted">
+            Veteriner uzmanlık alanının bilgilerini belirleyin.
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-action="@(isEdit ? "Edit" : "Create")"
+                  asp-route-id="@(isEdit ? (int?)Model.Id : null)"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Name" class="form-label">
+                        Uzmanlık Adı
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Örn: Veteriner Cerrahisi" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="Description"
+                           class="form-label">
+                        Açıklama
+                    </label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Uzmanlık alanı hakkında bilgi">
+                    </textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger"></span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    @(isEdit
+                        ? "Değişiklikleri Kaydet"
+                        : "Uzmanlık Oluştur")
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Vazgeç
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

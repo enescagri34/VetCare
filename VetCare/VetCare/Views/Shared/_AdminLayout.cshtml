@@ -63,7 +63,12 @@
 
                 <span class="nav-pending">Veterinerler</span>
 
-                <span class="nav-pending">Uzmanlık Alanları</span>
+                <a asp-area=""
+                   asp-controller="Specializations"
+                   asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Specializations" ? "active" : "")">
+                    Uzmanlık Alanları
+                </a>
 
                 <span class="nav-pending">Kullanıcılar</span>
 
