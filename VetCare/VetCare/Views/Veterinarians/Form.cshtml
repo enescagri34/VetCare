@@ -1,0 +1,190 @@
+﻿
+@model VetCare.ViewModels.VeterinarianFormViewModel
+
+@{
+    bool isEdit = Model.Id != 0;
+
+    ViewData["Title"] = isEdit
+        ? "Veterineri Düzenle"
+        : "Yeni Veteriner Oluştur";
+
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold text-success">
+            @ViewData["Title"]
+        </h2>
+
+        <p class="text-muted">
+            Veteriner hekimin kişisel ve mesleki bilgilerini giriniz.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="@(isEdit ? "Edit" : "Create")"
+                  asp-route-id="@(isEdit ? (int?)Model.Id : null)"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <h5 class="text-success mb-3">
+                    Kişisel Bilgiler
+                </h5>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FirstName"
+                               class="form-label"></label>
+
+                        <input asp-for="FirstName"
+                               class="form-control" />
+
+                        <span asp-validation-for="FirstName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="LastName"
+                               class="form-label"></label>
+
+                        <input asp-for="LastName"
+                               class="form-control" />
+
+                        <span asp-validation-for="LastName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email"
+                               class="form-label"></label>
+
+                        @if (isEdit)
+                        {
+                            <input type="email"
+                                   value="@Model.Email"
+                                   class="form-control"
+                                   readonly />
+                        }
+                        else
+                        {
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   required
+                                   autocomplete="off" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        }
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhoneNumber"
+                               class="form-label"></label>
+
+                        <input asp-for="PhoneNumber"
+                               class="form-control"
+                               type="tel" />
+
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                @if (!isEdit)
+                {
+                    <div class="mb-3">
+
+                        <label asp-for="Password"
+                               class="form-label"></label>
+
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control"
+                               required
+                               autocomplete="new-password" />
+
+                        <span asp-validation-for="Password"
+                              class="text-danger"></span>
+
+                        <div class="form-text">
+                            En az 8 karakter, büyük harf,
+                            küçük harf, rakam ve özel karakter.
+                        </div>
+
+                    </div>
+                }
+
+                <hr class="my-4" />
+
+                <h5 class="text-success mb-3">
+                    Mesleki Bilgiler
+                </h5>
+
+                <div class="mb-3">
+
+                    <label asp-for="Title"
+                           class="form-label"></label>
+
+                    <input asp-for="Title"
+                           class="form-control"
+                           placeholder="Örn: Veteriner Hekim" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Biography"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Biography"
+                              class="form-control"
+                              rows="5"></textarea>
+
+                    <span asp-validation-for="Biography"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="form-check form-switch mb-4">
+
+                    <input asp-for="IsActive"
+                           class="form-check-input" />
+
+                    <label asp-for="IsActive"
+                           class="form-check-label"></label>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    @(isEdit
+                        ? "Değişiklikleri Kaydet"
+                        : "Veteriner Oluştur")
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Vazgeç
+                </a>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

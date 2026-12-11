@@ -61,7 +61,12 @@
                  Hizmetler
                 </a>
 
-                <span class="nav-pending">Veterinerler</span>
+                <a asp-area=""
+                   asp-controller="Veterinarians"
+                   asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Veterinarians" ? "active" : "")">
+                    Veterinerler
+                </a>
 
                 <a asp-area=""
                    asp-controller="Specializations"
