@@ -1,5 +1,4 @@
-﻿
-@model IEnumerable<VetCare.Models.Veterinarian>
+﻿@model IEnumerable<VetCare.Models.Veterinarian>
 
 @{
     ViewData["Title"] = "Veteriner Yönetimi";
@@ -120,6 +119,13 @@
                                                asp-route-id="@item.Id"
                                                class="btn btn-sm btn-outline-primary">
                                                 Düzenle
+                                            </a>
+
+                                            <a asp-controller="VeterinarianAssignments"
+                                                asp-action="Edit"
+                                                asp-route-id="@item.Id"
+                                                class="btn btn-sm btn-outline-success">
+                                                Eşleştirmeler  
                                             </a>
 
                                             <form asp-action="Delete"

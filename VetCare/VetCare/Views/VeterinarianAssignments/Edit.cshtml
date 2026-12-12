@@ -1,0 +1,180 @@
+﻿@model VetCare.ViewModels.VeterinarianAssignmentsViewModel
+
+@{
+    ViewData["Title"] = "Veteriner Eşleştirmeleri";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold text-success">
+            Veteriner Eşleştirmeleri
+        </h2>
+
+        <p class="text-muted">
+            Veteriner hekimin hizmetlerini ve uzmanlık
+            alanlarını belirleyin.
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold">
+                @Model.VeterinarianName
+            </h4>
+
+            <p class="text-muted mb-0">
+                @(Model.Title ?? "Veteriner Hekim")
+            </p>
+
+        </div>
+
+    </div>
+
+    <form asp-controller="VeterinarianAssignments"
+          asp-action="Edit"
+          asp-route-id="@Model.VeterinarianId"
+          method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="row g-4">
+
+            <!-- Hizmetler -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <h5 class="text-success fw-bold">
+                            Verebildiği Hizmetler
+                        </h5>
+
+                        <p class="text-muted">
+                            Veterinerin verebildiği hizmetleri seçin.
+                        </p>
+
+                        <hr />
+
+                        @if (!Model.Services.Any())
+                        {
+                            <div class="alert alert-warning">
+                                Henüz hizmet oluşturulmamış.
+                            </div>
+                        }
+
+                        @foreach (var service in Model.Services)
+                        {
+                            <div class="form-check mb-3">
+
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       name="SelectedServiceIds"
+                                       value="@service.Id"
+                                       id="service_@service.Id"
+                                       checked="@(Model.SelectedServiceIds.Contains(service.Id) ? "checked" : null)" />
+
+                                <label class="form-check-label"
+                                       for="service_@service.Id">
+
+                                    @service.Name
+
+                                    @if (!service.IsActive)
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Pasif
+                                        </span>
+                                    }
+
+                                </label>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Uzmanlık Alanları -->
+
+            <div class="col-lg-6">
+
+                <div class="card border-0 shadow-sm h-100">
+
+                    <div class="card-body p-4">
+
+                        <h5 class="text-success fw-bold">
+                            Uzmanlık Alanları
+                        </h5>
+
+                        <p class="text-muted">
+                            Veterinerin uzmanlık alanlarını seçin.
+                        </p>
+
+                        <hr />
+
+                        @if (!Model.Specializations.Any())
+                        {
+                            <div class="alert alert-warning">
+                                Henüz uzmanlık alanı oluşturulmamış.
+                            </div>
+                        }
+
+                        @foreach (var specialization
+                                  in Model.Specializations)
+                        {
+                            <div class="form-check mb-3">
+
+                                <input type="checkbox"
+                                       class="form-check-input"
+                                       name="SelectedSpecializationIds"
+                                       value="@specialization.Id"
+                                       id="specialization_@specialization.Id"
+                                       checked="@(Model.SelectedSpecializationIds.Contains(specialization.Id) ? "checked" : null)" />
+
+                                <label class="form-check-label"
+                                       for="specialization_@specialization.Id">
+
+                                    @specialization.Name
+
+                                </label>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <button type="submit"
+                    class="btn btn-success">
+                Eşleştirmeleri Kaydet
+            </button>
+
+            <a asp-controller="Veterinarians"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+                Vazgeç
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
