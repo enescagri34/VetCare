@@ -36,6 +36,21 @@
             Yönetim Paneli
         </a>
     </li>
+        @if (User.IsInRole(VetCare.Models.RoleNames.Member))
+        {
+    <li class="nav-item">
+
+        <a class="nav-link text-success fw-semibold"
+           asp-area=""
+           asp-controller="Pets"
+           asp-action="Index">
+
+            Hayvanlarım
+
+        </a>
+
+    </li>
+        }
 }
                     </ul>
                     <partial name="_LoginPartial" />

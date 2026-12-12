@@ -1,0 +1,175 @@
+﻿@model IEnumerable<VetCare.Models.Pet>
+
+@{
+    bool isAdmin = User.IsInRole(VetCare.Models.RoleNames.Admin);
+
+    ViewData["Title"] = isAdmin
+        ? "Evcil Hayvan Yönetimi"
+        : "Evcil Hayvanlarım";
+
+    Layout = isAdmin
+        ? "~/Views/Shared/_AdminLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4 mb-5">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold text-success">
+                @ViewData["Title"]
+            </h2>
+
+            <p class="text-muted mb-0">
+                Evcil hayvan bilgilerini görüntüleyin ve yönetin.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-success">
+            + Yeni Hayvan Ekle
+        </a>
+
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+
+                <h5>Henüz evcil hayvan kaydı bulunmuyor.</h5>
+
+                <p class="text-muted">
+                    Yeni bir evcil hayvan ekleyerek başlayabilirsiniz.
+                </p>
+
+                <a asp-action="Create" class="btn btn-success">
+                    Hayvan Ekle
+                </a>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var pet in Model)
+            {
+                var today = DateOnly.FromDateTime(DateTime.Today);
+
+                int age = today.Year - pet.BirthDate.Year;
+
+                if (pet.BirthDate.AddYears(age) > today)
+                {
+                    age--;
+                }
+
+                <div class="col-md-6 col-xl-4">
+
+                    <div class="card border-0 shadow-sm h-100">
+
+                        <div class="bg-success bg-opacity-10
+                                    text-center py-4 rounded-top">
+
+                            <span style="font-size: 60px;">
+                                @(pet.Species == "Kedi" ? "🐱" :
+                                  pet.Species == "Köpek" ? "🐶" :
+                                  pet.Species == "Kuş" ? "🐦" : "🐾")
+                            </span>
+
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <h4 class="fw-bold text-success">
+                                @pet.Name
+                            </h4>
+
+                            <p class="text-muted">
+                                @pet.Species - @pet.Breed
+                            </p>
+
+                            <hr />
+
+                            <p>
+                                <strong>Doğum Tarihi:</strong>
+                                @pet.BirthDate.ToString("dd.MM.yyyy")
+                            </p>
+
+                            <p>
+                                <strong>Yaş:</strong>
+                                @Math.Max(0, age)
+                            </p>
+
+                            <p>
+                                <strong>Ağırlık:</strong>
+                                @pet.Weight.ToString("0.##") kg
+                            </p>
+
+                            <p>
+                                <strong>Cinsiyet:</strong>
+                                @(pet.Gender ?? "Bilinmiyor")
+                            </p>
+
+                            @if (isAdmin)
+                            {
+                                <p>
+                                    <strong>Sahibi:</strong>
+                                    @pet.Owner.FirstName
+                                    @pet.Owner.LastName
+                                </p>
+                            }
+
+                        </div>
+
+                        <div class="card-footer bg-white border-0 p-4">
+
+                            <div class="d-flex gap-2">
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@pet.Id"
+                                   class="btn btn-outline-primary flex-fill">
+                                    Düzenle
+                                </a>
+
+                                <form asp-action="Delete"
+                                      asp-route-id="@pet.Id"
+                                      method="post"
+                                      onsubmit="return confirm('Bu hayvan kaydını silmek istediğinize emin misiniz?');">
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger">
+                                        Sil
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

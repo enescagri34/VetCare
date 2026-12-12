@@ -1,0 +1,219 @@
+﻿@model VetCare.ViewModels.PetFormViewModel
+
+@{
+    bool isEdit = Model.Id != 0;
+    bool isAdmin = User.IsInRole(VetCare.Models.RoleNames.Admin);
+
+    ViewData["Title"] = isEdit
+        ? "Hayvan Bilgilerini Düzenle"
+        : "Yeni Evcil Hayvan Ekle";
+
+    Layout = isAdmin
+        ? "~/Views/Shared/_AdminLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold text-success">
+            @ViewData["Title"]
+        </h2>
+
+        <p class="text-muted">
+            Evcil hayvanın bilgilerini giriniz.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-action="@(isEdit ? "Edit" : "Create")"
+                  asp-route-id="@(isEdit ? (int?)Model.Id : null)"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                @if (isAdmin && !isEdit)
+                {
+                    <div class="mb-3">
+
+                        <label asp-for="OwnerId"
+                               class="form-label"></label>
+
+                        <select asp-for="OwnerId"
+                                asp-items="Model.Owners"
+                                class="form-select">
+
+                            <option value="">
+                                Hayvan sahibi seçiniz
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="OwnerId"
+                              class="text-danger"></span>
+
+                    </div>
+                }
+
+                <div class="mb-3">
+
+                    <label asp-for="Name"
+                           class="form-label"></label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Örn: Pamuk" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Species"
+                               class="form-label"></label>
+
+                        <select asp-for="Species"
+                                class="form-select">
+
+                            <option value="">Tür seçiniz</option>
+                            <option value="Kedi">Kedi</option>
+                            <option value="Köpek">Köpek</option>
+                            <option value="Kuş">Kuş</option>
+                            <option value="Tavşan">Tavşan</option>
+                            <option value="Hamster">Hamster</option>
+                            <option value="Diğer">Diğer</option>
+
+                        </select>
+
+                        <span asp-validation-for="Species"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Breed"
+                               class="form-label"></label>
+
+                        <input asp-for="Breed"
+                               class="form-control"
+                               placeholder="Örn: British Shorthair" />
+
+                        <span asp-validation-for="Breed"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="BirthDate"
+                               class="form-label"></label>
+
+                        <input asp-for="BirthDate"
+                               type="date"
+                               asp-format="{0:yyyy-MM-dd}"
+                               max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               class="form-control" />
+
+                        <span asp-validation-for="BirthDate"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Weight"
+                               class="form-label"></label>
+
+                        <div class="input-group">
+
+                            <input asp-for="Weight"
+                                   type="text"
+                                   inputmode="decimal"
+                                   class="form-control"
+                                   placeholder="4,50" />
+
+                            <span class="input-group-text">
+                                kg
+                            </span>
+
+                        </div>
+
+                        <span asp-validation-for="Weight"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="Gender"
+                               class="form-label"></label>
+
+                        <select asp-for="Gender"
+                                class="form-select">
+
+                            <option value="">Seçiniz</option>
+                            <option value="Erkek">Erkek</option>
+                            <option value="Dişi">Dişi</option>
+                            <option value="Bilinmiyor">Bilinmiyor</option>
+
+                        </select>
+
+                        <span asp-validation-for="Gender"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="PhotoUrl"
+                               class="form-label"></label>
+
+                        <input asp-for="PhotoUrl"
+                               class="form-control"
+                               placeholder="https://..." />
+
+                        <span asp-validation-for="PhotoUrl"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+
+                    <button type="submit"
+                            class="btn btn-success">
+
+                        @(isEdit
+                            ? "Değişiklikleri Kaydet"
+                            : "Hayvanı Kaydet")
+
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Vazgeç
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -77,7 +77,12 @@
 
                 <span class="nav-pending">Kullanıcılar</span>
 
-                <span class="nav-pending">Evcil Hayvanlar</span>
+                <a asp-area=""
+                   asp-controller="Pets"
+                   asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Pets" ? "active" : "")">
+                    Evcil Hayvanlar
+                </a>
 
                 <span class="nav-pending">Randevular</span>
 
