@@ -68,6 +68,22 @@
 
     </li>
 }
+@if (User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
+{
+    <li class="nav-item">
+
+        <a class="nav-link text-success fw-semibold"
+           asp-area=""
+           asp-controller="Availability"
+           asp-action="Index">
+
+            Müsaitlik Takvimim
+
+        </a>
+
+    </li>
+}
+
 }
                     </ul>
                     <partial name="_LoginPartial" />

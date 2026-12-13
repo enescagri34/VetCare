@@ -69,6 +69,13 @@
                 </a>
 
                 <a asp-area=""
+                asp-controller="Availability"
+                asp-action="Index"
+                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Availability" ? "active" : "")">
+                Veteriner Müsaitliği
+                </a>
+
+                <a asp-area=""
                    asp-controller="Specializations"
                    asp-action="Index"
                    class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Specializations" ? "active" : "")">
