@@ -1,0 +1,206 @@
+﻿
+@model VetCare.ViewModels.VaccinationFormViewModel
+
+@{
+    bool isEdit = Model.Id != 0;
+
+    bool isAdmin =
+        User.IsInRole(VetCare.Models.RoleNames.Admin);
+
+    ViewData["Title"] = isEdit
+        ? "Aşı Kaydını Düzenle"
+        : "Yeni Aşı Kaydı";
+
+    Layout = isAdmin
+        ? "~/Views/Shared/_AdminLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold text-success">
+            @ViewData["Title"]
+        </h2>
+
+        <p class="text-muted">
+            Uygulanan aşının bilgilerini giriniz.
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <form asp-action="@(isEdit ? "Edit" : "Create")"
+                  asp-route-id="@(isEdit ? (int?)Model.Id : null)"
+                  method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+
+                    @if (!isEdit)
+                    {
+                        <div class="col-md-6 mb-3">
+
+                            <label asp-for="PetId"
+                                   class="form-label"></label>
+
+                            <select asp-for="PetId"
+                                    asp-items="Model.Pets"
+                                    class="form-select">
+
+                                <option value="">
+                                    Hayvan seçiniz
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="PetId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label asp-for="VeterinarianId"
+                                   class="form-label"></label>
+
+                            <select asp-for="VeterinarianId"
+                                    asp-items="Model.Veterinarians"
+                                    class="form-select">
+
+                                <option value="">
+                                    Veteriner seçiniz
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="VeterinarianId"
+                                  class="text-danger"></span>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                Evcil Hayvan
+                            </label>
+
+                            <input class="form-control"
+                                   value="@Model.PetName"
+                                   readonly />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                Veteriner Hekim
+                            </label>
+
+                            <input class="form-control"
+                                   value="@Model.VeterinarianName"
+                                   readonly />
+                        </div>
+                    }
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="VaccineName"
+                           class="form-label"></label>
+
+                    <input asp-for="VaccineName"
+                           class="form-control"
+                           placeholder="Örn: Kuduz Aşısı" />
+
+                    <span asp-validation-for="VaccineName"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="VaccinationDate"
+                               class="form-label"></label>
+
+                        <input asp-for="VaccinationDate"
+                               type="date"
+                               asp-format="{0:yyyy-MM-dd}"
+                               max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               class="form-control" />
+
+                        <span asp-validation-for="VaccinationDate"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="NextDoseDate"
+                               class="form-label"></label>
+
+                        <input asp-for="NextDoseDate"
+                               type="date"
+                               asp-format="{0:yyyy-MM-dd}"
+                               class="form-control" />
+
+                        <span asp-validation-for="NextDoseDate"
+                              class="text-danger"></span>
+
+                        <div class="form-text">
+                            Sonraki doz yoksa boş bırakabilirsiniz.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label asp-for="Notes"
+                           class="form-label"></label>
+
+                    <textarea asp-for="Notes"
+                              rows="5"
+                              class="form-control"
+                              placeholder="Aşı hakkında notlar">
+                    </textarea>
+
+                    <span asp-validation-for="Notes"
+                          class="text-danger"></span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    @(isEdit
+                        ? "Değişiklikleri Kaydet"
+                        : "Aşı Kaydını Oluştur")
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Vazgeç
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

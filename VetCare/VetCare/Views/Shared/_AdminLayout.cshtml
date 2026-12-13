@@ -86,7 +86,12 @@
 
                 <span class="nav-pending">Randevular</span>
 
-                <span class="nav-pending">Aşı Kayıtları</span>
+               <a asp-area=""
+   asp-controller="Vaccinations"
+   asp-action="Index"
+   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Vaccinations" ? "active" : "")">
+    Aşı Kayıtları
+</a>
 
                 <span class="nav-pending">Raporlar</span>
 

@@ -51,6 +51,23 @@
 
     </li>
         }
+
+        @if (User.IsInRole(VetCare.Models.RoleNames.Member) ||
+     User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
+{
+    <li class="nav-item">
+
+        <a class="nav-link text-success fw-semibold"
+           asp-area=""
+           asp-controller="Vaccinations"
+           asp-action="Index">
+
+            Aşı Kayıtları
+
+        </a>
+
+    </li>
+}
 }
                     </ul>
                     <partial name="_LoginPartial" />

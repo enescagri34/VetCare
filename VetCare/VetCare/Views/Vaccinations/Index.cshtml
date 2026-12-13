@@ -1,0 +1,201 @@
+﻿@model IEnumerable<VetCare.Models.VaccinationRecord>
+
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+
+    bool isAdmin =
+        User.IsInRole(VetCare.Models.RoleNames.Admin);
+
+    bool isVet =
+        User.IsInRole(VetCare.Models.RoleNames.Veterinarian);
+
+    bool canWrite = isAdmin || isVet;
+
+    Layout = isAdmin
+        ? "~/Views/Shared/_AdminLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+
+    var today = DateOnly.FromDateTime(DateTime.Today);
+}
+
+<div class="container-fluid mt-4 mb-5">
+
+    <div class="d-flex justify-content-between
+        align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold text-success">
+                Aşı Kayıtları
+            </h2>
+
+            <p class="text-muted mb-0">
+                Evcil hayvanların aşı geçmişini
+                ve sonraki aşı tarihlerini takip edin.
+            </p>
+        </div>
+
+        @if (canWrite)
+        {
+            <a asp-action="Create" class="btn btn-success">
+                + Yeni Aşı Kaydı
+            </a>
+        }
+
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+
+                    <h5>Henüz aşı kaydı bulunmuyor.</h5>
+
+                    <p class="text-muted">
+                        Aşı kayıtları burada görüntülenecektir.
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Hayvan</th>
+                                <th>Aşı Adı</th>
+                                <th>Veteriner</th>
+                                <th>Aşı Tarihi</th>
+                                <th>Sonraki Doz</th>
+                                <th>Doz Tarihi Durumu</th>
+                                <th>Notlar</th>
+
+                                @if (canWrite)
+                                {
+                                    <th>İşlemler</th>
+                                }
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>@item.Pet.Name</strong>
+
+                                        <div class="small text-muted">
+                                            @item.Pet.Species
+                                        </div>
+                                    </td>
+
+                                    <td>@item.VaccineName</td>
+
+                                    <td>
+                                        @item.Veterinarian.User.FirstName
+                                        @item.Veterinarian.User.LastName
+                                    </td>
+
+                                    <td>
+                                        @item.VaccinationDate.ToString("dd.MM.yyyy")
+                                    </td>
+
+                                    <td>
+                                        @(item.NextDoseDate?.ToString("dd.MM.yyyy") ?? "-")
+                                    </td>
+
+                                    <td>
+
+                                        @if (!item.NextDoseDate.HasValue)
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Belirtilmedi
+                                            </span>
+                                        }
+                                        else if (item.NextDoseDate.Value < today)
+                                        {
+                                            <span class="badge bg-danger">
+                                                Tarihi Geçmiş
+                                            </span>
+                                        }
+                                        else if (item.NextDoseDate.Value <= today.AddDays(30))
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Yaklaşıyor
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">
+                                                Planlandı
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>@(item.Notes ?? "-")</td>
+
+                                    @if (canWrite)
+                                    {
+                                        <td>
+                                            <div class="d-flex gap-2">
+
+                                                <a asp-action="Edit"
+                                                   asp-route-id="@item.Id"
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    Düzenle
+                                                </a>
+
+                                                @if (isAdmin)
+                                                {
+                                                    <form asp-action="Delete"
+                                                          asp-route-id="@item.Id"
+                                                          method="post"
+                                                          onsubmit="return confirm('Bu aşı kaydını silmek istediğinize emin misiniz?');">
+
+                                                        <button type="submit"
+                                                                class="btn btn-sm btn-outline-danger">
+                                                            Sil
+                                                        </button>
+
+                                                    </form>
+                                                }
+
+                                            </div>
+                                        </td>
+                                    }
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    <div class="alert alert-info mt-4">
+        Gösterilen durumlar her kaydın sonraki doz tarihine
+        göre hesaplanmaktadır.
+    </div>
+
+</div>
