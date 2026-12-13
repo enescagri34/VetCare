@@ -1,110 +1,206 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿
+<!DOCTYPE html>
+<html lang="tr">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - VetCare</title>
+
     <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/VetCare.styles.css" asp-append-version="true" />
 </head>
+
 <body>
+
+    <!-- NAVIGATION -->
     <header>
+
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">VetCare</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+
+                <!-- Marka -->
+                <a class="navbar-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    VetCare
+                </a>
+
+                <!-- Mobil Menü Butonu -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false"
+                        aria-label="Menüyü Aç">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                <div id="navbarSupportedContent"
+                     class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
                     <ul class="navbar-nav flex-grow-1">
+
+                        <!-- Ana Sayfa -->
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+
+                            <a class="nav-link text-dark"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Ana Sayfa
+                            </a>
+
                         </li>
+
+                        <!-- Gizlilik -->
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+                            <a class="nav-link text-dark"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                Gizlilik
+                            </a>
+
                         </li>
+
+                        <!-- ADMIN MENÜSÜ -->
                         @if (User.IsInRole(VetCare.Models.RoleNames.Admin))
-{
-    <li class="nav-item">
-        <a class="nav-link text-success fw-bold"
-           asp-area=""
-           asp-controller="Admin"
-           asp-action="Index">
-            Yönetim Paneli
-        </a>
-    </li>
-        @if (User.IsInRole(VetCare.Models.RoleNames.Member))
-        {
-    <li class="nav-item">
+                        {
+                            <li class="nav-item">
 
-        <a class="nav-link text-success fw-semibold"
-           asp-area=""
-           asp-controller="Pets"
-           asp-action="Index">
+                                <a class="nav-link text-success fw-bold"
+                                   asp-area=""
+                                   asp-controller="Admin"
+                                   asp-action="Index">
+                                    Yönetim Paneli
+                                </a>
 
-            Hayvanlarım
+                            </li>
+                        }
 
-        </a>
+                        <!-- MEMBER MENÜSÜ -->
+                        @if (User.IsInRole(VetCare.Models.RoleNames.Member))
+                        {
+                            <li class="nav-item">
 
-    </li>
-        }
+                                <a class="nav-link text-success fw-semibold"
+                                   asp-area=""
+                                   asp-controller="Pets"
+                                   asp-action="Index">
+                                    Hayvanlarım
+                                </a>
 
-        @if (User.IsInRole(VetCare.Models.RoleNames.Member) ||
-     User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
-{
-    <li class="nav-item">
+                            </li>
+                        }
 
-        <a class="nav-link text-success fw-semibold"
-           asp-area=""
-           asp-controller="Vaccinations"
-           asp-action="Index">
+                        <!-- MEMBER VE VETERINARIAN AŞI MENÜSÜ -->
+                        @if (User.IsInRole(VetCare.Models.RoleNames.Member) ||
+                             User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
+                        {
+                            <li class="nav-item">
 
-            Aşı Kayıtları
+                                <a class="nav-link text-success fw-semibold"
+                                   asp-area=""
+                                   asp-controller="Vaccinations"
+                                   asp-action="Index">
+                                    Aşı Kayıtları
+                                </a>
 
-        </a>
+                            </li>
+                        }
 
-    </li>
-}
-@if (User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
-{
-    <li class="nav-item">
+                        <!-- VETERINARIAN MÜSAİTLİK MENÜSÜ -->
+                        @if (User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
+                        {
+                            <li class="nav-item">
 
-        <a class="nav-link text-success fw-semibold"
-           asp-area=""
-           asp-controller="Availability"
-           asp-action="Index">
+                                <a class="nav-link text-success fw-semibold"
+                                   asp-area=""
+                                   asp-controller="Availability"
+                                   asp-action="Index">
+                                    Müsaitlik Takvimim
+                                </a>
 
-            Müsaitlik Takvimim
+                            </li>
+                        }
 
-        </a>
+                        <!-- MEMBER VE VETERINARIAN RANDEVU MENÜSÜ -->
+                        @if (User.IsInRole(VetCare.Models.RoleNames.Member) ||
+                             User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
+                        {
+                            <li class="nav-item">
 
-    </li>
-}
+                                <a class="nav-link text-success fw-semibold"
+                                   asp-area=""
+                                   asp-controller="Appointments"
+                                   asp-action="Index">
+                                    Randevularım
+                                </a>
 
-}
+                            </li>
+                        }
+
                     </ul>
+
+                    <!-- Giriş ve Kullanıcı İşlemleri -->
                     <partial name="_LoginPartial" />
+
                 </div>
+
             </div>
+
         </nav>
+
     </header>
+
+    <!-- MAIN CONTENT -->
     <div class="container">
+
         <main role="main" class="pb-3">
+
             @RenderBody()
+
         </main>
+
     </div>
 
+    <!-- FOOTER -->
     <footer class="border-top footer text-muted">
+
         <div class="container">
-            &copy; 2026 - VetCare - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+            &copy; @DateTime.Now.Year - VetCare -
+
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Privacy">
+                Gizlilik Politikası
+            </a>
+
         </div>
+
     </footer>
+
+    <!-- JAVASCRIPT -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
+
 </html>

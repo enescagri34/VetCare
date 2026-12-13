@@ -1,0 +1,180 @@
+﻿
+@model IEnumerable<VetCare.Models.Appointment>
+
+@{
+    bool isAdmin =
+        User.IsInRole(VetCare.Models.RoleNames.Admin);
+
+    bool isMember =
+        User.IsInRole(VetCare.Models.RoleNames.Member);
+
+    ViewData["Title"] = isAdmin
+        ? "Randevu Yönetimi"
+        : "Randevularım";
+
+    Layout = isAdmin
+        ? "~/Views/Shared/_AdminLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4 mb-5">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="fw-bold text-success">
+                @ViewData["Title"]
+            </h2>
+
+            <p class="text-muted">
+                Randevu kayıtlarını ve durumlarını takip edin.
+            </p>
+        </div>
+
+        @if (isAdmin || isMember)
+        {
+            <a asp-action="Create" class="btn btn-success">
+                + Yeni Randevu
+            </a>
+        }
+
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <h5>Henüz randevu bulunmuyor.</h5>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Hayvan</th>
+                                <th>Hizmet</th>
+                                <th>Veteriner</th>
+                                <th>Tarih</th>
+                                <th>Saat</th>
+                                <th>Ücret</th>
+                                <th>Durum</th>
+                                <th>Not</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>@item.Pet.Name</strong>
+
+                                        @if (!isMember || isAdmin)
+                                        {
+                                            <div class="small text-muted">
+                                                @item.Pet.Owner.FirstName
+                                                @item.Pet.Owner.LastName
+                                            </div>
+                                        }
+                                    </td>
+
+                                    <td>@item.Service.Name</td>
+
+                                    <td>
+                                        @item.Veterinarian.User.FirstName
+                                        @item.Veterinarian.User.LastName
+                                    </td>
+
+                                    <td>
+                                        @item.StartTime.ToString("dd.MM.yyyy")
+                                    </td>
+
+                                    <td>
+                                        @item.StartTime.ToString("HH:mm")
+                                        -
+                                        @item.EndTime.ToString("HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @item.Price.ToString("N2") ₺
+                                    </td>
+
+                                    <td>
+
+                                        @switch (item.Status)
+                                        {
+                                            case AppointmentStatus.Pending:
+                                                <span class="badge bg-warning text-dark">
+                                                    Onay Bekliyor
+                                                </span>
+                                                break;
+
+                                            case AppointmentStatus.Approved:
+                                                <span class="badge bg-primary">
+                                                    Onaylandı
+                                                </span>
+                                                break;
+
+                                            case AppointmentStatus.Rejected:
+                                                <span class="badge bg-danger">
+                                                    Reddedildi
+                                                </span>
+                                                break;
+
+                                            case AppointmentStatus.Completed:
+                                                <span class="badge bg-success">
+                                                    Tamamlandı
+                                                </span>
+                                                break;
+
+                                            case AppointmentStatus.Cancelled:
+                                                <span class="badge bg-secondary">
+                                                    İptal Edildi
+                                                </span>
+                                                break;
+                                        }
+
+                                    </td>
+
+                                    <td>
+                                        @(item.OwnerNotes ?? "-")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

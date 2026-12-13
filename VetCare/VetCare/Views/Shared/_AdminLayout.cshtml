@@ -91,14 +91,19 @@
                     Evcil Hayvanlar
                 </a>
 
-                <span class="nav-pending">Randevular</span>
+               <a asp-area=""
+                asp-controller="Appointments"
+                asp-action="Index"
+                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Appointments" ? "active" : "")">
+                 Randevular
+                </a>
 
                <a asp-area=""
-   asp-controller="Vaccinations"
-   asp-action="Index"
-   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Vaccinations" ? "active" : "")">
-    Aşı Kayıtları
-</a>
+                asp-controller="Vaccinations"
+                asp-action="Index"
+                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Vaccinations" ? "active" : "")">
+                Aşı Kayıtları
+                </a>
 
                 <span class="nav-pending">Raporlar</span>
 
