@@ -1,180 +1,75 @@
-﻿
-@model IEnumerable<VetCare.Models.Appointment>
-
+@model IReadOnlyList<VetCare.ViewModels.AppointmentViewModel>
 @{
-    bool isAdmin =
-        User.IsInRole(VetCare.Models.RoleNames.Admin);
-
-    bool isMember =
-        User.IsInRole(VetCare.Models.RoleNames.Member);
-
-    ViewData["Title"] = isAdmin
-        ? "Randevu Yönetimi"
-        : "Randevularım";
-
-    Layout = isAdmin
-        ? "~/Views/Shared/_AdminLayout.cshtml"
-        : "~/Views/Shared/_Layout.cshtml";
+    bool isAdmin = User.IsInRole(RoleNames.Admin);
+    bool isMember = User.IsInRole(RoleNames.Member);
+    ViewData["Title"] = isAdmin ? "Randevu Yönetimi" : "Randevularım";
+    Layout = isAdmin ? "_AdminLayout" : "_Layout";
 }
 
-<div class="container-fluid mt-4 mb-5">
-
-    <div class="d-flex justify-content-between
-                align-items-center flex-wrap gap-3 mb-4">
-
-        <div>
-            <h2 class="fw-bold text-success">
-                @ViewData["Title"]
-            </h2>
-
-            <p class="text-muted">
-                Randevu kayıtlarını ve durumlarını takip edin.
-            </p>
-        </div>
-
+<div class="container-fluid my-4 px-0">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <h1 class="h2 fw-bold text-success mb-0">@ViewData["Title"]</h1>
         @if (isAdmin || isMember)
         {
-            <a asp-action="Create" class="btn btn-success">
-                + Yeni Randevu
-            </a>
+            <a asp-action="Create" class="btn btn-success">+ Yeni Randevu</a>
         }
-
     </div>
 
-    @if (TempData["SuccessMessage"] != null)
+    @if (TempData["SuccessMessage"] is string success)
     {
-        <div class="alert alert-success">
-            @TempData["SuccessMessage"]
-        </div>
+        <div class="alert alert-success" role="status">@success</div>
+    }
+    @if (TempData["ErrorMessage"] is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
     }
 
-    @if (TempData["ErrorMessage"] != null)
+    @if (Model.Count == 0)
     {
-        <div class="alert alert-danger">
-            @TempData["ErrorMessage"]
-        </div>
+        <p class="card text-center text-muted p-5">Henüz randevu bulunmuyor.</p>
     }
 
-    <div class="card border-0 shadow-sm">
+    @foreach (var item in Model)
+    {
+        var appointment = item.Appointment;
+        var pet = appointment.Pet;
+        var vet = appointment.Veterinarian.User;
 
-        <div class="card-body p-4">
-
-            @if (!Model.Any())
-            {
-                <div class="text-center py-5">
-                    <h5>Henüz randevu bulunmuyor.</h5>
+        <article class="card border-0 shadow-sm mb-3" aria-labelledby="appointment-@appointment.Id">
+            <div class="card-body p-3 p-md-4">
+                <div class="row gy-3 align-items-start">
+                    <div class="col-md-3">
+                        <h2 class="h5 fw-bold mb-1 text-break" id="appointment-@appointment.Id">
+                            @pet.Name
+                        </h2>
+                        @if (isAdmin || !isMember)
+                        {
+                            <div class="text-muted text-break">@pet.Owner.FirstName @pet.Owner.LastName</div>
+                        }
+                    </div>
+                    <div class="col-sm-6 col-md-3 text-break">
+                        <strong>@appointment.Service.Name</strong>
+                        <div class="text-muted">@vet.FirstName @vet.LastName</div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <strong>@appointment.StartTime.ToString("dd.MM.yyyy")</strong>
+                        <div>@appointment.StartTime.ToString("HH:mm") – @appointment.EndTime.ToString("HH:mm")</div>
+                    </div>
+                    <div class="col-md-3 text-md-end">
+                        <span class="badge @item.Badge.Css">@item.Badge.Text</span>
+                        <div class="mt-1">@appointment.Price.ToString("N2") ₺</div>
+                    </div>
                 </div>
-            }
-            else
-            {
-                <div class="table-responsive">
-
-                    <table class="table table-hover align-middle">
-
-                        <thead class="table-light">
-                            <tr>
-                                <th>Hayvan</th>
-                                <th>Hizmet</th>
-                                <th>Veteriner</th>
-                                <th>Tarih</th>
-                                <th>Saat</th>
-                                <th>Ücret</th>
-                                <th>Durum</th>
-                                <th>Not</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            @foreach (var item in Model)
-                            {
-                                <tr>
-
-                                    <td>
-                                        <strong>@item.Pet.Name</strong>
-
-                                        @if (!isMember || isAdmin)
-                                        {
-                                            <div class="small text-muted">
-                                                @item.Pet.Owner.FirstName
-                                                @item.Pet.Owner.LastName
-                                            </div>
-                                        }
-                                    </td>
-
-                                    <td>@item.Service.Name</td>
-
-                                    <td>
-                                        @item.Veterinarian.User.FirstName
-                                        @item.Veterinarian.User.LastName
-                                    </td>
-
-                                    <td>
-                                        @item.StartTime.ToString("dd.MM.yyyy")
-                                    </td>
-
-                                    <td>
-                                        @item.StartTime.ToString("HH:mm")
-                                        -
-                                        @item.EndTime.ToString("HH:mm")
-                                    </td>
-
-                                    <td>
-                                        @item.Price.ToString("N2") ₺
-                                    </td>
-
-                                    <td>
-
-                                        @switch (item.Status)
-                                        {
-                                            case AppointmentStatus.Pending:
-                                                <span class="badge bg-warning text-dark">
-                                                    Onay Bekliyor
-                                                </span>
-                                                break;
-
-                                            case AppointmentStatus.Approved:
-                                                <span class="badge bg-primary">
-                                                    Onaylandı
-                                                </span>
-                                                break;
-
-                                            case AppointmentStatus.Rejected:
-                                                <span class="badge bg-danger">
-                                                    Reddedildi
-                                                </span>
-                                                break;
-
-                                            case AppointmentStatus.Completed:
-                                                <span class="badge bg-success">
-                                                    Tamamlandı
-                                                </span>
-                                                break;
-
-                                            case AppointmentStatus.Cancelled:
-                                                <span class="badge bg-secondary">
-                                                    İptal Edildi
-                                                </span>
-                                                break;
-                                        }
-
-                                    </td>
-
-                                    <td>
-                                        @(item.OwnerNotes ?? "-")
-                                    </td>
-
-                                </tr>
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-            }
-
-        </div>
-    </div>
-
+                @if (!string.IsNullOrWhiteSpace(appointment.OwnerNotes))
+                {
+                    <p class="mt-3 mb-0 text-break"><strong>Not</strong> · @appointment.OwnerNotes</p>
+                }
+                @if (appointment.Status == AppointmentStatus.Rejected)
+                {
+                    <p class="mt-3 mb-0 text-danger text-break"><strong>Ret nedeni</strong> · @appointment.RejectionReason</p>
+                }
+                <partial name="_Actions" model="item" />
+            </div>
+        </article>
+    }
 </div>

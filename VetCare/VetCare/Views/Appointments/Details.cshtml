@@ -1,0 +1,49 @@
+@model VetCare.ViewModels.AppointmentViewModel
+@{
+    ViewData["Title"] = "Randevu Detayları";
+    Layout = User.IsInRole(RoleNames.Admin) ? "_AdminLayout" : "_Layout";
+    var appointment = Model.Appointment;
+    var pet = appointment.Pet;
+    var vet = appointment.Veterinarian.User;
+}
+
+<div class="container py-4">
+    <h1 class="h2 fw-bold text-success mb-4">Randevu Detayları</h1>
+    <article class="card border-0 shadow-sm p-3 p-md-4 text-break">
+        <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-4">
+            <h2 class="h4 mb-0">@pet.Name · @appointment.Service.Name</h2>
+            <span class="badge @Model.Badge.Css">@Model.Badge.Text</span>
+        </div>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Tarih ve saat</dt>
+            <dd class="col-sm-8">@appointment.StartTime.ToString("dd.MM.yyyy HH:mm") – @appointment.EndTime.ToString("HH:mm") (@appointment.DurationMinutes dk)</dd>
+            <dt class="col-sm-4">Veteriner hekim</dt>
+            <dd class="col-sm-8">@vet.FirstName @vet.LastName</dd>
+            <dt class="col-sm-4">Hayvan sahibi</dt>
+            <dd class="col-sm-8">@pet.Owner.FirstName @pet.Owner.LastName</dd>
+            <dt class="col-sm-4">Ücret</dt>
+            <dd class="col-sm-8">@appointment.Price.ToString("N2") ₺</dd>
+            <dt class="col-sm-4">Randevu notu</dt>
+            <dd class="col-sm-8">@(appointment.OwnerNotes ?? "—")</dd>
+            @if (appointment.Status == AppointmentStatus.Rejected)
+            {
+                <dt class="col-sm-4 text-danger">Ret nedeni</dt>
+                <dd class="col-sm-8">@appointment.RejectionReason</dd>
+            }
+        </dl>
+        @if (Model.Examination is { } record)
+        {
+            <section id="examination" class="border-top pt-3 mt-3">
+                <h2 class="h5 text-success">Muayene Kaydı</h2>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Bulgular</dt><dd class="col-sm-8">@record.Findings</dd>
+                    <dt class="col-sm-4">Tanı</dt><dd class="col-sm-8">@(record.Diagnosis ?? "—")</dd>
+                    <dt class="col-sm-4">Tedavi</dt><dd class="col-sm-8">@(record.Treatment ?? "—")</dd>
+                    <dt class="col-sm-4">Öneriler</dt><dd class="col-sm-8">@(record.Recommendations ?? "—")</dd>
+                    <dt class="col-sm-4">Kontrol tarihi</dt><dd class="col-sm-8">@(record.FollowUpDate?.ToString("dd.MM.yyyy") ?? "—")</dd>
+                </dl>
+            </section>
+        }
+        <partial name="_Actions" model="Model" />
+    </article>
+</div>

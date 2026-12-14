@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="VetCare.Tests/VetCare.Tests.csproj" />
   <Project Path="VetCare/VetCare.csproj" />
 </Solution>

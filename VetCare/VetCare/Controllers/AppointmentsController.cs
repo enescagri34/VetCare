@@ -37,46 +37,98 @@ namespace VetCare.Controllers
         private string? CurrentUserId =>
             _userManager.GetUserId(User);
 
-        // Rol ve sahiplik bazlı randevu sorgusu
-        private IQueryable<Appointment> AccessibleAppointments()
-        {
-            var query = _context.Appointments.AsQueryable();
+        private IQueryable<Appointment> VisibleAppointments() =>
+            _appointmentService.AccessibleAppointments(User)
+                .Include(a => a.Pet).ThenInclude(p => p.Owner)
+                .Include(a => a.Service)
+                .Include(a => a.Veterinarian).ThenInclude(v => v.User);
 
-            if (IsAdmin)
-                return query;
-
-            var userId = CurrentUserId;
-
-            if (userId == null)
-                return query.Where(a => false);
-
-            if (User.IsInRole(RoleNames.Veterinarian))
-            {
-                return query.Where(a =>
-                    a.Veterinarian.UserId == userId &&
-                    a.Veterinarian.IsActive);
-            }
-
-            return query.Where(a =>
-                a.Pet.OwnerId == userId);
-        }
-
-        // READ - Randevuları listele
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var appointments =
-                await AccessibleAppointments()
-                    .AsNoTracking()
-                    .Include(a => a.Pet)
-                    .ThenInclude(p => p.Owner)
-                    .Include(a => a.Service)
-                    .Include(a => a.Veterinarian)
-                    .ThenInclude(v => v.User)
-                    .OrderByDescending(a => a.StartTime)
-                    .ToListAsync();
+            var appointments = await VisibleAppointments()
+                .OrderByDescending(a => a.StartTime)
+                .Select(a => new
+                {
+                    Appointment = a,
+                    HasExamination = a.Status == AppointmentStatus.Completed &&
+                        _context.ExaminationRecords.Any(e => e.AppointmentId == a.Id)
+                })
+                .ToListAsync();
 
-            return View(appointments);
+            var now = DateTime.Now;
+            return View(appointments.Select(a => new AppointmentViewModel(
+                a.Appointment,
+                AppointmentService.AllowedTransitions(User, a.Appointment, now),
+                a.HasExamination)).ToList());
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            var appointment = await VisibleAppointments().SingleOrDefaultAsync(a => a.Id == id);
+            if (appointment == null)
+                return NotFound();
+
+            var examination = appointment.Status == AppointmentStatus.Completed
+                ? await _context.ExaminationRecords.AsNoTracking()
+                    .SingleOrDefaultAsync(e => e.AppointmentId == id)
+                : null;
+
+            return View(new AppointmentViewModel(appointment,
+                AppointmentService.AllowedTransitions(User, appointment, DateTime.Now),
+                examination != null, examination));
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Veterinarian)]
+        public Task<IActionResult> Approve(int id) =>
+            ChangeStatusAsync(id, AppointmentStatus.Pending, AppointmentStatus.Approved);
+
+        [HttpPost, ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Veterinarian)]
+        public Task<IActionResult> Reject(int id, [FromForm] string? rejectionReason) =>
+            ChangeStatusAsync(id, AppointmentStatus.Pending, AppointmentStatus.Rejected, rejectionReason);
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public Task<IActionResult> Cancel(int id, [FromForm] AppointmentStatus? expectedStatus)
+        {
+            if (expectedStatus is not (AppointmentStatus.Pending or AppointmentStatus.Approved))
+                return Task.FromResult<IActionResult>(BadRequest("Geçersiz randevu durumu."));
+
+            return ChangeStatusAsync(id, expectedStatus.Value, AppointmentStatus.Cancelled);
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Veterinarian)]
+        public Task<IActionResult> Complete(int id) =>
+            ChangeStatusAsync(id, AppointmentStatus.Approved, AppointmentStatus.Completed);
+
+        private async Task<IActionResult> ChangeStatusAsync(
+            int id, AppointmentStatus expectedStatus, AppointmentStatus target, string? reason = null)
+        {
+            if (!ModelState.IsValid || id <= 0)
+                return BadRequest("Geçersiz randevu bilgisi.");
+
+            var result = await _appointmentService.ChangeStatusAsync(
+                User, id, expectedStatus, target, reason);
+
+            if (result.Success)
+            {
+                TempData["SuccessMessage"] = target switch
+                {
+                    AppointmentStatus.Approved => "Randevu onaylandı.",
+                    AppointmentStatus.Rejected => "Randevu reddedildi.",
+                    AppointmentStatus.Completed => "Randevu tamamlandı.",
+                    _ => "Randevu iptal edildi."
+                };
+            }
+            else
+            {
+                TempData["ErrorMessage"] = result.Error;
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         // CREATE - Randevu formu
@@ -121,8 +173,7 @@ namespace VetCare.Controllers
 
             var result =
                 await _appointmentService.CreateAsync(
-                    CurrentUserId,
-                    IsAdmin,
+                    User,
                     model.PetId,
                     model.VeterinarianId,
                     model.ServiceId,

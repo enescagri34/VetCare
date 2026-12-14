@@ -1,5 +1,6 @@
 ﻿
 using System.Data;
+using System.Security.Claims;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
@@ -16,14 +17,41 @@ namespace VetCare.Services
             _context = context;
         }
 
-        // Uygun randevu saatlerini getir
-        public async Task<List<DateTime>> GetAvailableSlotsAsync(
+        public IQueryable<Appointment> AccessibleAppointments(ClaimsPrincipal user)
+        {
+            var query = _context.Appointments.AsNoTracking();
+            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (user.Identity?.IsAuthenticated != true || string.IsNullOrWhiteSpace(userId))
+                return query.Where(a => false);
+
+            if (user.IsInRole(RoleNames.Admin))
+                return query;
+
+            if (user.IsInRole(RoleNames.Veterinarian))
+                return query.Where(a => a.Veterinarian.IsActive &&
+                                        a.Veterinarian.UserId == userId);
+
+            return user.IsInRole(RoleNames.Member)
+                ? query.Where(a => a.Pet.OwnerId == userId)
+                : query.Where(a => false);
+        }
+
+        public Task<List<DateTime>> GetAvailableSlotsAsync(
             int serviceId,
             int veterinarianId,
-            DateOnly date)
+            DateOnly date) =>
+            FindSlotsAsync(serviceId, veterinarianId, date);
+
+        // Oluşturma ve onayda hayvanın diğer hekimlerdeki saatlerini de denetle.
+        private async Task<List<DateTime>> FindSlotsAsync(
+            int serviceId,
+            int veterinarianId,
+            DateOnly date,
+            int? petId = null,
+            Appointment? pending = null)
         {
-            var now = DateTime.Now;
-            var today = DateOnly.FromDateTime(now);
+            var today = DateOnly.FromDateTime(DateTime.Today);
 
             if (date < today || date > today.AddDays(90))
                 return new List<DateTime>();
@@ -42,6 +70,11 @@ namespace VetCare.Services
             {
                 return new List<DateTime>();
             }
+
+            if (pending != null &&
+                (pending.DurationMinutes != service.DurationMinutes ||
+                 pending.EndTime != pending.StartTime.AddMinutes(service.DurationMinutes)))
+                return [];
 
             bool validVeterinarian =
                 await _context.Veterinarians.AnyAsync(v =>
@@ -84,10 +117,12 @@ namespace VetCare.Services
             var dayStart = date.ToDateTime(TimeOnly.MinValue);
             var dayEnd = dayStart.AddDays(1);
 
+            var excludedId = pending?.Id;
             var appointments = await _context.Appointments
                 .AsNoTracking()
                 .Where(a =>
-                    a.VeterinarianId == veterinarianId &&
+                    a.Id != excludedId &&
+                    (a.VeterinarianId == veterinarianId || a.PetId == petId) &&
                     (a.Status == AppointmentStatus.Pending ||
                      a.Status == AppointmentStatus.Approved) &&
                     a.StartTime < dayEnd &&
@@ -106,6 +141,7 @@ namespace VetCare.Services
                 date.ToDateTime(clinicHours.ClosingTime);
 
             var slots = new List<DateTime>();
+            var now = DateTime.Now;
 
             // Her 15 dakikada bir başlangıç saati üret
             for (var start = opening;
@@ -139,17 +175,107 @@ namespace VetCare.Services
             return slots;
         }
 
+        // Yalnızca AccessibleAppointments ile kapsamı belirlenmiş kayıtlar için.
+        public static IReadOnlyList<AppointmentStatus> AllowedTransitions(
+            ClaimsPrincipal user, Appointment appointment, DateTime now)
+        {
+            var staff = user.IsInRole(RoleNames.Admin) || user.IsInRole(RoleNames.Veterinarian);
+            var upcoming = appointment.StartTime > now;
+
+            return appointment.Status switch
+            {
+                AppointmentStatus.Pending when staff && upcoming =>
+                    [AppointmentStatus.Approved, AppointmentStatus.Rejected, AppointmentStatus.Cancelled],
+                AppointmentStatus.Pending when staff =>
+                    [AppointmentStatus.Rejected, AppointmentStatus.Cancelled],
+                AppointmentStatus.Approved when staff && !upcoming =>
+                    [AppointmentStatus.Completed, AppointmentStatus.Cancelled],
+                AppointmentStatus.Pending or AppointmentStatus.Approved
+                    when upcoming && (staff || user.IsInRole(RoleNames.Member)) =>
+                    [AppointmentStatus.Cancelled],
+                _ => []
+            };
+        }
+
+        public async Task<AppointmentResult> ChangeStatusAsync(
+            ClaimsPrincipal user,
+            int id,
+            AppointmentStatus expectedStatus,
+            AppointmentStatus target,
+            string? rejectionReason = null)
+        {
+            var conflict = new AppointmentResult(false,
+                "Randevuya erişilemiyor veya durumu değişti. Listeyi yenileyiniz.");
+
+            string? reason = target == AppointmentStatus.Rejected ? rejectionReason?.Trim() : null;
+            if (target == AppointmentStatus.Rejected &&
+                (string.IsNullOrWhiteSpace(reason) || reason.Length > 500))
+                return new(false, "Ret nedeni 1 ile 500 karakter arasında olmalıdır.");
+
+            try
+            {
+                await using var transaction = await _context.Database
+                    .BeginTransactionAsync(IsolationLevel.Serializable);
+
+                // Eski bir form, sonradan onaylanan randevuyu iptal edemez.
+                var query = AccessibleAppointments(user)
+                    .Where(a => a.Id == id && a.Status == expectedStatus);
+                var appointment = await query.SingleOrDefaultAsync();
+                if (appointment == null)
+                    return conflict;
+
+                if (!AllowedTransitions(user, appointment, DateTime.Now).Contains(target))
+                    return new(false, "Bu randevu için seçilen işlem yapılamaz.");
+
+                if (target == AppointmentStatus.Approved)
+                {
+                    var slots = await FindSlotsAsync(
+                        appointment.ServiceId, appointment.VeterinarianId,
+                        DateOnly.FromDateTime(appointment.StartTime),
+                        appointment.PetId, appointment);
+
+                    if (!slots.Contains(appointment.StartTime))
+                        return new(false, "Randevu artık uygun değil. Hizmeti ve takvimi kontrol ediniz.");
+                }
+
+                // Kilit beklerken başlangıç saati geçmiş olabilir.
+                if (target == AppointmentStatus.Approved ||
+                    (target == AppointmentStatus.Cancelled &&
+                     !user.IsInRole(RoleNames.Admin) && !user.IsInRole(RoleNames.Veterinarian)))
+                    query = query.Where(a => a.StartTime > DateTime.Now);
+
+                var updatedAt = DateTime.UtcNow;
+                var changed = await query.ExecuteUpdateAsync(setters => setters
+                    .SetProperty(a => a.Status, target)
+                    .SetProperty(a => a.RejectionReason, reason)
+                    .SetProperty(a => a.UpdatedAt, updatedAt));
+
+                if (changed != 1)
+                    return conflict;
+
+                await transaction.CommitAsync();
+                return new(true, AppointmentId: id);
+            }
+            catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 })
+            {
+                return conflict;
+            }
+        }
+
         // Randevu oluştur
         public async Task<AppointmentResult> CreateAsync(
-            string currentUserId,
-            bool isAdmin,
+            ClaimsPrincipal user,
             int petId,
             int veterinarianId,
             int serviceId,
             DateTime startTime,
             string? ownerNotes)
         {
-            if (string.IsNullOrWhiteSpace(currentUserId))
+            var currentUserId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+            var isAdmin = user.IsInRole(RoleNames.Admin);
+            if (user.Identity?.IsAuthenticated != true ||
+                string.IsNullOrWhiteSpace(currentUserId) ||
+                (!isAdmin && !user.IsInRole(RoleNames.Member)))
             {
                 return new AppointmentResult(
                     false, "Geçerli kullanıcı bulunamadı.");
@@ -201,8 +327,8 @@ namespace VetCare.Services
                 // Tüm klinik, hizmet, veteriner ve
                 // müsaitlik kontrollerini tekrar gerçekleştir.
                 var availableSlots =
-                    await GetAvailableSlotsAsync(
-                        serviceId, veterinarianId, date);
+                    await FindSlotsAsync(
+                        serviceId, veterinarianId, date, petId);
 
                 if (!availableSlots.Contains(startTime))
                 {
@@ -213,23 +339,6 @@ namespace VetCare.Services
 
                 var endTime = startTime.AddMinutes(
                     service.DurationMinutes);
-
-                // Aynı hayvan başka veterinere aynı anda
-                // randevu alamaz.
-                bool petOverlap =
-                    await _context.Appointments.AnyAsync(a =>
-                        a.PetId == petId &&
-                        (a.Status == AppointmentStatus.Pending ||
-                         a.Status == AppointmentStatus.Approved) &&
-                        a.StartTime < endTime &&
-                        a.EndTime > startTime);
-
-                if (petOverlap)
-                {
-                    return new AppointmentResult(
-                        false,
-                        "Bu hayvanın aynı saatte başka bir randevusu var.");
-                }
 
                 var appointment = new Appointment
                 {
@@ -253,7 +362,7 @@ namespace VetCare.Services
                 return new AppointmentResult(
                     true, null, appointment.Id);
             }
-            catch (SqlException ex) when (ex.Number == 1205)
+            catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 })
             {
                 return new AppointmentResult(
                     false,

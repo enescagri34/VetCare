@@ -1,0 +1,58 @@
+@model VetCare.ViewModels.AppointmentViewModel
+@{
+    var id = Model.Appointment.Id;
+    var allowed = Model.AllowedTransitions;
+    bool isList = ViewContext.RouteData.Values["action"]?.ToString() == "Index";
+}
+
+<div class="d-flex flex-wrap align-items-start gap-2 border-top pt-3 mt-3">
+    @if (isList)
+    {
+        <a asp-action="Details" asp-route-id="@id" class="btn btn-sm btn-outline-success">Detaylar</a>
+        @if (Model.HasExamination)
+        {
+            <a asp-action="Details" asp-route-id="@id" asp-fragment="examination"
+               class="btn btn-sm btn-outline-success">Muayene Kaydı</a>
+        }
+    }
+    else
+    {
+        <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Randevulara dön</a>
+    }
+
+    @if (allowed.Contains(AppointmentStatus.Approved))
+    {
+        <form asp-action="Approve" asp-route-id="@id" method="post">
+            <button class="btn btn-sm btn-success" type="submit">Onayla</button>
+        </form>
+    }
+    @if (allowed.Contains(AppointmentStatus.Completed))
+    {
+        <form asp-action="Complete" asp-route-id="@id" method="post">
+            <button class="btn btn-sm btn-success" type="submit">Tamamla</button>
+        </form>
+    }
+    @if (allowed.Contains(AppointmentStatus.Cancelled))
+    {
+        <details>
+            <summary class="btn btn-sm btn-outline-secondary">İptal Et</summary>
+            <form asp-action="Cancel" asp-route-id="@id" method="post" class="mt-2">
+                <input type="hidden" name="expectedStatus" value="@Model.Appointment.Status" />
+                <p class="small mb-2">Bu işlem geri alınamaz.</p>
+                <button class="btn btn-sm btn-danger" type="submit">İptali onayla</button>
+            </form>
+        </details>
+    }
+    @if (allowed.Contains(AppointmentStatus.Rejected))
+    {
+        <details>
+            <summary class="btn btn-sm btn-outline-danger">Reddet</summary>
+            <form asp-action="Reject" asp-route-id="@id" method="post" class="mt-2">
+                <label for="reason-@id" class="form-label small">Ret nedeni (üyeye gösterilir)</label>
+                <textarea id="reason-@id" name="rejectionReason" class="form-control mb-2"
+                          rows="3" maxlength="500" required></textarea>
+                <button class="btn btn-sm btn-danger" type="submit">Randevuyu reddet</button>
+            </form>
+        </details>
+    }
+</div>
