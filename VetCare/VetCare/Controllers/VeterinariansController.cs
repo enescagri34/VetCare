@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
+using VetCare.Services;
 using VetCare.ViewModels;
 
 namespace VetCare.Controllers
@@ -196,8 +197,14 @@ namespace VetCare.Controllers
             if (!ModelState.IsValid)
                 return View("Form", model);
 
-            await using var transaction =
-                await _context.Database.BeginTransactionAsync();
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
+            if (!model.IsActive &&
+                await AppointmentService.ActiveReservations(_context).AnyAsync(a => a.VeterinarianId == id))
+            {
+                ModelState.AddModelError("", "Aktif randevusu olan veteriner pasife alınamaz.");
+                return View("Form", model);
+            }
 
             veterinarian.User.FirstName =
                 model.FirstName.Trim();

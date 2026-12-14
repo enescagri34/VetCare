@@ -29,7 +29,6 @@ namespace VetCare.ViewModels
         [DataType(DataType.Date)]
         [Display(Name = "Aşı Tarihi")]
         public DateOnly? VaccinationDate { get; set; }
-            = DateOnly.FromDateTime(DateTime.Today);
 
         [DataType(DataType.Date)]
         [Display(Name = "Sonraki Doz Tarihi")]

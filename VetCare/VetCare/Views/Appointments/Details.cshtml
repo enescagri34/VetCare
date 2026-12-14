@@ -35,13 +35,7 @@
         {
             <section id="examination" class="border-top pt-3 mt-3">
                 <h2 class="h5 text-success">Muayene Kaydı</h2>
-                <dl class="row mb-0">
-                    <dt class="col-sm-4">Bulgular</dt><dd class="col-sm-8">@record.Findings</dd>
-                    <dt class="col-sm-4">Tanı</dt><dd class="col-sm-8">@(record.Diagnosis ?? "—")</dd>
-                    <dt class="col-sm-4">Tedavi</dt><dd class="col-sm-8">@(record.Treatment ?? "—")</dd>
-                    <dt class="col-sm-4">Öneriler</dt><dd class="col-sm-8">@(record.Recommendations ?? "—")</dd>
-                    <dt class="col-sm-4">Kontrol tarihi</dt><dd class="col-sm-8">@(record.FollowUpDate?.ToString("dd.MM.yyyy") ?? "—")</dd>
-                </dl>
+                <partial name="_ExaminationFields" model="record" />
             </section>
         }
         <partial name="_Actions" model="Model" />

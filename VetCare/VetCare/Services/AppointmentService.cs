@@ -17,6 +17,12 @@ namespace VetCare.Services
             _context = context;
         }
 
+        // Takvim değişikliği ve kaydetme aynı Serializable işlemde yapılır.
+        public static IQueryable<Appointment> ActiveReservations(ApplicationDbContext context) =>
+            context.Appointments.AsNoTracking().Where(a =>
+                (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Approved) &&
+                a.EndTime > DateTime.Now);
+
         public IQueryable<Appointment> AccessibleAppointments(ClaimsPrincipal user)
         {
             var query = _context.Appointments.AsNoTracking();

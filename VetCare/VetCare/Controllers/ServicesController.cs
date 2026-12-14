@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
+using VetCare.Services;
 using VetCare.ViewModels;
 
 namespace VetCare.Controllers
@@ -119,6 +120,8 @@ namespace VetCare.Controllers
         public async Task<IActionResult> Edit(
             int id, ServiceFormViewModel model)
         {
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
             var clinicId = await GetClinicIdAsync();
 
             var service = await _context.Services
@@ -136,6 +139,13 @@ namespace VetCare.Controllers
             if (!ModelState.IsValid)
                 return View("Form", model);
 
+            if (((service.IsActive && !model.IsActive) || model.DurationMinutes != service.DurationMinutes) &&
+                await AppointmentService.ActiveReservations(_context).AnyAsync(a => a.ServiceId == id))
+            {
+                ModelState.AddModelError("", "Aktif randevusu olan hizmet kapatılamaz veya süresi değiştirilemez.");
+                return View("Form", model);
+            }
+
             service.Name = model.Name.Trim();
             service.Description = model.Description?.Trim();
             service.DurationMinutes =
@@ -144,6 +154,7 @@ namespace VetCare.Controllers
             service.IsActive = model.IsActive;
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             TempData["SuccessMessage"] =
                 "Hizmet başarıyla güncellendi.";

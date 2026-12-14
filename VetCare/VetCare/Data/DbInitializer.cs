@@ -1,11 +1,14 @@
 ﻿
 using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 using VetCare.Models;
 
 namespace VetCare.Data
 {
     public static class DbInitializer
     {
+        public const string DevelopmentOnlyClaim = "VetCare.DevelopmentOnly";
+
         public static async Task SeedAsync(
             IServiceProvider services,
             IConfiguration configuration,
@@ -68,20 +71,9 @@ namespace VetCare.Data
                 EmailConfirmed = true
             };
 
-            // Ödevde zorunlu tutulan demo parola istisnası
-            if (adminPassword == "sau")
-            {
-                admin.PasswordHash =
-                    userManager.PasswordHasher.HashPassword(
-                        admin, adminPassword);
-
-                EnsureSuccess(await userManager.CreateAsync(admin));
-            }
-            else
-            {
-                EnsureSuccess(await userManager.CreateAsync(
-                    admin, adminPassword));
-            }
+            EnsureSuccess(await userManager.CreateAsync(admin, adminPassword));
+            EnsureSuccess(await userManager.AddClaimAsync(admin,
+                new Claim(DevelopmentOnlyClaim, "true")));
 
             // Admin rolünü ata
             EnsureSuccess(await userManager.AddToRoleAsync(

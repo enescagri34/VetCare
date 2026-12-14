@@ -8,7 +8,9 @@ namespace VetCare.ViewModels
         bool HasExamination,
         ExaminationRecord? Examination = null)
     {
-        public (string Text, string Css) Badge => Appointment.Status switch
+        public (string Text, string Css) Badge => StatusBadge(Appointment.Status);
+
+        public static (string Text, string Css) StatusBadge(AppointmentStatus status) => status switch
         {
             AppointmentStatus.Pending => ("Onay bekliyor", "bg-warning text-dark"),
             AppointmentStatus.Approved => ("Onaylandı", "bg-primary"),

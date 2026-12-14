@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
+using VetCare.Services;
 
 namespace VetCare.Controllers
 {
@@ -39,9 +40,15 @@ namespace VetCare.Controllers
                 return View(model);
             }
 
-            var clinic = await _context.Clinics
-                .OrderBy(c => c.Id)
-                .FirstOrDefaultAsync();
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
+            var clinic = await _context.Clinics.OrderBy(c => c.Id).FirstOrDefaultAsync();
+            if (clinic != null && clinic.IsActive && !model.IsActive &&
+                await AppointmentService.ActiveReservations(_context).AnyAsync(a => a.Service.ClinicId == clinic.Id))
+            {
+                ModelState.AddModelError("", "Aktif randevuları olan klinik pasife alınamaz.");
+                return View(model);
+            }
 
             if (clinic == null)
             {
@@ -57,6 +64,7 @@ namespace VetCare.Controllers
             }
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             TempData["SuccessMessage"] =
                 "Klinik bilgileri başarıyla kaydedildi.";

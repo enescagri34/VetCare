@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
+using VetCare.Services;
 using VetCare.ViewModels;
 
 namespace VetCare.Controllers
@@ -118,6 +119,24 @@ namespace VetCare.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
+            var reservations = await AppointmentService.ActiveReservations(_context)
+                .Where(a => a.Service.ClinicId == clinic.Id)
+                .Select(a => new { a.StartTime, a.EndTime }).ToListAsync();
+            foreach (var booking in reservations)
+            {
+                var hours = model.Hours[Array.IndexOf(Days, booking.StartTime.DayOfWeek)];
+                var start = TimeOnly.FromDateTime(booking.StartTime);
+                if (hours.IsClosed || start < hours.OpeningTime ||
+                    TimeOnly.FromDateTime(booking.EndTime) > hours.ClosingTime ||
+                    (start - hours.OpeningTime!.Value).Ticks % TimeSpan.FromMinutes(15).Ticks != 0)
+                {
+                    ModelState.AddModelError("", $"Bu program {booking.StartTime:dd.MM.yyyy HH:mm} tarihli aktif randevuyla çakışıyor.");
+                    return View(model);
+                }
+            }
+
             var existingHours = await _context.ClinicWorkingHours
                 .Where(h => h.ClinicId == clinic.Id)
                 .ToListAsync();
@@ -151,6 +170,7 @@ namespace VetCare.Controllers
             }
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             TempData["SuccessMessage"] =
                 "Çalışma saatleri başarıyla kaydedildi.";

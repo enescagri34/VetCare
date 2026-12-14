@@ -1,11 +1,19 @@
 
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
 using VetCare.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Geliştirme çerezleri ve belirteçleri diğer ortamlarda doğrulanmamalı.
+if (!builder.Environment.IsDevelopment())
+{
+    builder.Services.AddDataProtection().SetApplicationName($"VetCare.{builder.Environment.EnvironmentName}");
+    builder.Services.AddScoped<IUserConfirmation<ApplicationUser>, AccountConfirmation>();
+}
 
 // Veritabanı bağlantısı
 var connectionString = builder.Configuration
@@ -48,6 +56,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<AppointmentService>();
+builder.Services.AddScoped<ExaminationService>();
+builder.Services.AddScoped<PetHistoryService>();
 var app = builder.Build();
 
 // HTTP Request Pipeline

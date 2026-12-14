@@ -1,0 +1,53 @@
+@model VetCare.ViewModels.ExaminationFormViewModel
+@{
+    var visit = Model.Visit;
+    var edit = visit.Record != null;
+    Layout = User.IsInRole(RoleNames.Admin) ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = edit ? "Muayene Kaydını Düzenle" : "Muayene Kaydı Oluştur";
+    var earliest = visit.StartTime.Date.AddDays(1);
+    if (earliest < DateTime.Today) earliest = DateTime.Today;
+}
+<div class="container py-4">
+    <h1 class="h2 fw-bold text-success mb-4">@ViewData["Title"]</h1>
+    <div class="card shadow-sm border-0 p-3 p-md-4">
+        <partial name="_Visit" model="visit" />
+        <form asp-action="@(edit ? "Edit" : "Create")" asp-route-id="@visit.AppointmentId" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Findings" class="form-label fw-semibold"></label>
+                <textarea asp-for="Findings" rows="4" maxlength="2000" required class="form-control"></textarea>
+                <span asp-validation-for="Findings" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Diagnosis" class="form-label"></label>
+                <textarea asp-for="Diagnosis" rows="2" maxlength="1000" class="form-control"></textarea>
+                <span asp-validation-for="Diagnosis" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Treatment" class="form-label"></label>
+                    <textarea asp-for="Treatment" rows="4" maxlength="2000" class="form-control"></textarea>
+                    <span asp-validation-for="Treatment" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Recommendations" class="form-label"></label>
+                    <textarea asp-for="Recommendations" rows="4" maxlength="1000" class="form-control"></textarea>
+                    <span asp-validation-for="Recommendations" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-4 col-md-6">
+                <label asp-for="FollowUpDate" class="form-label"></label>
+                <input asp-for="FollowUpDate" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control"
+                       min="@(visit.Record?.FollowUpDate < DateOnly.FromDateTime(earliest) ? null : earliest.ToString("yyyy-MM-dd"))" />
+                <span asp-validation-for="FollowUpDate" class="text-danger"></span>
+                <div class="form-text">Kontrol gerekmiyorsa boş bırakın. Bu tarih otomatik randevu oluşturmaz.</div>
+            </div>
+            <button class="btn btn-success" type="submit">Kaydet</button>
+            <a asp-controller="Appointments" asp-action="Details" asp-route-id="@visit.AppointmentId"
+               class="btn btn-outline-secondary">Vazgeç</a>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

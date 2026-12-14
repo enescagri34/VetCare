@@ -20,7 +20,7 @@
     <!-- NAVIGATION -->
     <header>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow mb-3">
 
             <div class="container-fluid">
 
@@ -46,7 +46,7 @@
                 </button>
 
                 <div id="navbarSupportedContent"
-                     class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                     class="navbar-collapse collapse justify-content-between">
 
                     <ul class="navbar-nav flex-grow-1">
 
@@ -151,6 +151,13 @@
                             </li>
                         }
 
+                        @if (User.IsInRole(RoleNames.Member) || User.IsInRole(RoleNames.Veterinarian) || User.IsInRole(RoleNames.Admin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-success fw-semibold" asp-area=""
+                                   asp-controller="Examinations" asp-action="Index">Muayene Kayıtları</a>
+                            </li>
+                        }
                     </ul>
 
                     <!-- Giriş ve Kullanıcı İşlemleri -->

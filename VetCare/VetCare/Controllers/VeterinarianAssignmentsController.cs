@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
+using VetCare.Services;
 using VetCare.ViewModels;
 
 namespace VetCare.Controllers
@@ -106,6 +107,9 @@ namespace VetCare.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
+
             // Mevcut hizmet eşleştirmelerini getir
             var existingServices =
                 await _context.VeterinarianServices
@@ -117,6 +121,14 @@ namespace VetCare.Controllers
                 .Where(v =>
                     !selectedServiceIds.Contains(v.ServiceId))
                 .ToList();
+
+            var removedIds = servicesToRemove.Select(v => v.ServiceId).ToArray();
+            if (removedIds.Length > 0 && await AppointmentService.ActiveReservations(_context)
+                .AnyAsync(a => a.VeterinarianId == id && removedIds.Contains(a.ServiceId)))
+            {
+                ModelState.AddModelError("", "Aktif randevuda kullanılan hizmet eşleştirmesi kaldırılamaz.");
+                return View(model);
+            }
 
             _context.VeterinarianServices
                 .RemoveRange(servicesToRemove);
@@ -180,6 +192,7 @@ namespace VetCare.Controllers
             try
             {
                 await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
 
                 TempData["SuccessMessage"] =
                     "Veteriner eşleştirmeleri başarıyla güncellendi.";

@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Configuration;
 using VetCare.Controllers;
 using VetCare.Data;
 using VetCare.Models;
@@ -153,6 +154,23 @@ public sealed class AppointmentFixture : IAsyncLifetime
         return date.ToDateTime(new TimeOnly(10, 0));
     }
 
+    public HttpClient EnvironmentClient(string environment, string seedEmail, string seedPassword)
+    {
+        var host = app.WithWebHostBuilder(builder =>
+        {
+            builder.UseEnvironment(environment);
+            builder.ConfigureAppConfiguration((_, configuration) =>
+                configuration.AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["AdminSeed:Email"] = seedEmail, ["AdminSeed:Password"] = seedPassword
+                }));
+        });
+        return host.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false
+        });
+    }
+
     public async Task<HttpClient> ClientAsync(ClaimsPrincipal? user = null)
     {
         var client = app.CreateClient(new WebApplicationFactoryClientOptions
@@ -171,6 +189,28 @@ public sealed class AppointmentFixture : IAsyncLifetime
         }));
         Assert.Equal(HttpStatusCode.Redirect, result.StatusCode);
         return client;
+    }
+
+    public async Task<int> AddAppointmentAsync(AppointmentStatus status = AppointmentStatus.Completed,
+        int? vetId = null, int? petId = null, DateTime? start = null)
+    {
+        await using var db = Open();
+        var time = start ?? DateTime.Today.AddDays(-2).AddHours(10);
+        var appointment = new Appointment
+        {
+            PetId = petId ?? PetId, VeterinarianId = vetId ?? VetId, ServiceId = ServiceId,
+            Status = status, StartTime = time, EndTime = time.AddMinutes(30), DurationMinutes = 30
+        };
+        db.Appointments.Add(appointment);
+        await db.SaveChangesAsync();
+        return appointment.Id;
+    }
+
+    public static async Task<HttpResponseMessage> PostAsync(HttpClient client, string path,
+        Dictionary<string, string> fields, string tokenPage = "/Appointments")
+    {
+        fields["__RequestVerificationToken"] = await TokenAsync(client, tokenPage);
+        return await client.PostAsync(path, new FormUrlEncodedContent(fields));
     }
 
     public static async Task<string> TokenAsync(HttpClient client, string path = "/Appointments")

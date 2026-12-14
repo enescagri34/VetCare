@@ -23,11 +23,14 @@ public class LoginModel : PageModel
 {
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly ILogger<LoginModel> _logger;
+    private readonly IWebHostEnvironment _environment;
 
-    public LoginModel(SignInManager<ApplicationUser> signInManager, ILogger<LoginModel> logger)
+    public LoginModel(SignInManager<ApplicationUser> signInManager, ILogger<LoginModel> logger,
+        IWebHostEnvironment environment)
     {
         _signInManager = signInManager;
         _logger = logger;
+        _environment = environment;
     }
 
     /// <summary>
@@ -111,8 +114,13 @@ public class LoginModel : PageModel
 
         if (ModelState.IsValid)
         {
-            // This doesn't count login failures towards account lockout
-            // To enable password failures to trigger account lockout, set lockoutOnFailure: true
+            // Eski geliştirme verisi taşınsa bile kısa demo parolasıyla giriş yapılamaz.
+            if (!_environment.IsDevelopment() &&
+                Input.Password.Length < _signInManager.Options.Password.RequiredLength)
+            {
+                ModelState.AddModelError(string.Empty, "E-posta veya parola hatalı.");
+                return Page();
+            }
             var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: true);
             if (result.Succeeded)
             {
@@ -130,7 +138,7 @@ public class LoginModel : PageModel
             }
             else
             {
-                ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                ModelState.AddModelError(string.Empty, "E-posta veya parola hatalı.");
                 return Page();
             }
         }

@@ -1,0 +1,9 @@
+@model VetCare.ViewModels.ExaminationVisit
+<header class="bg-success bg-opacity-10 rounded p-3 mb-4 text-break">
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+        <h2 class="h5 text-success fw-bold mb-0">@Model.PetName · @Model.ServiceName</h2>
+        <strong>@Model.StartTime.ToString("dd.MM.yyyy HH:mm")</strong>
+    </div>
+    <p class="mb-0 mt-2">Hayvan sahibi · @Model.OwnerName</p>
+    <p class="mb-0">Veteriner hekim · @Model.VeterinarianName</p>
+</header>

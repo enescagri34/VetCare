@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
+using VetCare.Services;
 using VetCare.ViewModels;
 
 namespace VetCare.Controllers
@@ -53,6 +54,14 @@ namespace VetCare.Controllers
                 .ToListAsync();
 
             return View(pets);
+        }
+
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> History(int id, [FromServices] PetHistoryService history)
+        {
+            var model = await history.GetAsync(User, id);
+            return model == null ? NotFound() : View(model);
         }
 
         // CREATE - Ekleme formu

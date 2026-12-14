@@ -9,15 +9,25 @@
     @if (isList)
     {
         <a asp-action="Details" asp-route-id="@id" class="btn btn-sm btn-outline-success">Detaylar</a>
-        @if (Model.HasExamination)
-        {
-            <a asp-action="Details" asp-route-id="@id" asp-fragment="examination"
-               class="btn btn-sm btn-outline-success">Muayene Kaydı</a>
-        }
     }
     else
     {
         <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Randevulara dön</a>
+    }
+
+    @if (Model.Appointment.Status == AppointmentStatus.Completed)
+    {
+        @if (Model.HasExamination)
+        {
+            <a asp-controller="@(isList ? "Appointments" : "Examinations")" asp-action="Details"
+               asp-route-id="@id" asp-fragment="@(isList ? "examination" : null)"
+               class="btn btn-sm btn-outline-success">Muayene Kaydını Görüntüle</a>
+        }
+        @if (VetCare.Services.ExaminationService.CanWrite(User))
+        {
+            <a asp-controller="Examinations" asp-action="@(Model.HasExamination ? "Edit" : "Create")"
+               asp-route-id="@id" class="btn btn-sm btn-success">@(Model.HasExamination ? "Muayene Kaydını Düzenle" : "Muayene Kaydı Oluştur")</a>
+        }
     }
 
     @if (allowed.Contains(AppointmentStatus.Approved))

@@ -15,6 +15,7 @@ namespace VetCare.Controllers
     [Authorize(Roles = RoleNames.Admin + "," +
                        RoleNames.Member + "," +
                        RoleNames.Veterinarian)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public class AppointmentsController : Controller
     {
         private readonly ApplicationDbContext _context;

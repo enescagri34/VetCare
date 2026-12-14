@@ -1,0 +1,91 @@
+@model VetCare.ViewModels.PetHistoryViewModel
+@{
+    Layout = User.IsInRole(RoleNames.Admin) ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = "Sağlık Geçmişi";
+}
+<div class="container py-4 text-break">
+    <div class="d-flex flex-wrap align-items-center gap-3 justify-content-between mb-4">
+        <div>
+            <h1 class="h2 fw-bold text-success mb-0">@Model.Name · Sağlık Geçmişi</h1>
+            <span class="text-muted">@Model.Species</span>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">Hayvanlara dön</a>
+    </div>
+    <section class="bg-success bg-opacity-10 rounded p-4 mb-4">
+        <h2 class="h5 fw-bold text-success">Yaklaşan aşı ve kontroller</h2>
+        @if (Model.Upcoming.Count == 0)
+        {
+            <p class="mb-0">Planlanmış aşı veya kontrol yok.</p>
+        }
+        @foreach (var plan in Model.Upcoming)
+        {
+            <div class="mt-2"><strong class="me-3">@plan.Date.ToString("dd.MM.yyyy")</strong> @plan.Description</div>
+        }
+    </section>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <section class="card border-0 shadow-sm p-4 h-100">
+                <h2 class="h5 fw-bold text-success">Aşı geçmişi</h2>
+                @if (Model.Vaccinations.Count == 0)
+                {
+                    <p class="text-muted">Henüz aşı kaydı yok.</p>
+                }
+                @foreach (var vaccine in Model.Vaccinations)
+                {
+                    <div class="border-top py-3">
+                        <strong>@vaccine.Name</strong> · @vaccine.Date.ToString("dd.MM.yyyy")
+                        <div class="text-muted">@vaccine.Veterinarian</div>
+                        @if (vaccine.NextDoseDate is { } dose)
+                        {
+                            <div>Sonraki doz · @dose.ToString("dd.MM.yyyy")</div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(vaccine.Notes))
+                        {
+                            <p class="mb-0">@vaccine.Notes</p>
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="card border-0 shadow-sm p-4 h-100">
+                <h2 class="h5 fw-bold text-success">Muayene geçmişi</h2>
+                @if (Model.Examinations.Count == 0)
+                {
+                    <p class="text-muted">Henüz muayene kaydı yok.</p>
+                }
+                @foreach (var visit in Model.Examinations)
+                {
+                    <div class="border-top py-3">
+                        <a asp-controller="Examinations" asp-action="Details" asp-route-id="@visit.AppointmentId"
+                           class="link-success fw-bold">@visit.ServiceName · @visit.StartTime.ToString("dd.MM.yyyy")</a>
+                        <div class="text-muted">@visit.VeterinarianName</div>
+                        @if (visit.Record?.FollowUpDate is { } date)
+                        {
+                            <div>Kontrol · @date.ToString("dd.MM.yyyy")</div>
+                        }
+                    </div>
+                }
+            </section>
+        </div>
+        <div class="col-12">
+            <section class="card border-0 shadow-sm p-4">
+                <h2 class="h5 fw-bold text-success">Randevu geçmişi ve yaklaşan randevular</h2>
+                @if (Model.Appointments.Count == 0)
+                {
+                    <p class="text-muted">Henüz randevu yok.</p>
+                }
+                @foreach (var booking in Model.Appointments)
+                {
+                    var badge = VetCare.ViewModels.AppointmentViewModel.StatusBadge(booking.Status);
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center border-top py-3">
+                        <a asp-controller="Appointments" asp-action="Details" asp-route-id="@booking.Id"
+                           class="link-success fw-bold">@booking.StartTime.ToString("dd.MM.yyyy HH:mm") · @booking.Service</a>
+                        <span>@booking.Veterinarian</span>
+                        <span class="badge @badge.Css">@badge.Text</span>
+                    </div>
+                }
+            </section>
+        </div>
+    </div>
+</div>

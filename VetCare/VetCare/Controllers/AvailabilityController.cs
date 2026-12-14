@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
+using VetCare.Services;
 using VetCare.ViewModels;
 
 namespace VetCare.Controllers
@@ -167,6 +168,8 @@ namespace VetCare.Controllers
         public async Task<IActionResult> Edit(
             int id, AvailabilityFormViewModel model)
         {
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
             var record = await AccessibleRecords()
                 .FirstOrDefaultAsync(a => a.Id == id);
 
@@ -206,6 +209,7 @@ namespace VetCare.Controllers
             record.IsAvailable = model.IsAvailable;
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             TempData["SuccessMessage"] =
                 "Müsaitlik kaydı başarıyla güncellendi.";
@@ -218,6 +222,8 @@ namespace VetCare.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable);
             var record = await AccessibleRecords()
                 .FirstOrDefaultAsync(a => a.Id == id);
 
@@ -242,6 +248,7 @@ namespace VetCare.Controllers
             _context.VeterinarianAvailabilities.Remove(record);
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             TempData["SuccessMessage"] =
                 "Müsaitlik kaydı başarıyla silindi.";
@@ -387,14 +394,9 @@ namespace VetCare.Controllers
             var oldEnd =
                 record.Date.ToDateTime(record.EndTime);
 
-            var now = DateTime.Now;
-
-            var appointments = _context.Appointments
+            var appointments = AppointmentService.ActiveReservations(_context)
                 .Where(a =>
                     a.VeterinarianId == record.VeterinarianId &&
-                    (a.Status == AppointmentStatus.Pending ||
-                     a.Status == AppointmentStatus.Approved) &&
-                    a.EndTime > now &&
                     a.StartTime < oldEnd &&
                     a.EndTime > oldStart);
 

@@ -1,0 +1,36 @@
+@model VetCare.ViewModels.ExaminationVisit
+@{
+    Layout = User.IsInRole(RoleNames.Admin) ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = "Muayene Kaydı";
+    var record = Model.Record!;
+}
+<div class="container py-4">
+    <h1 class="h2 fw-bold text-success mb-4">Muayene Kaydı</h1>
+    @if (TempData["SuccessMessage"] is string message)
+    {
+        <div class="alert alert-success" role="status">@message</div>
+    }
+    <article class="card shadow-sm border-0 p-3 p-md-4 text-break">
+        <partial name="_Visit" model="Model" />
+        <partial name="_ExaminationFields" model="record" />
+        <p class="small text-muted">
+            Oluşturma · @record.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+            @if (record.UpdatedAt is { } updated)
+            {
+                <span> · Son değişiklik · @updated.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+            }
+        </p>
+        <div class="d-flex flex-wrap gap-2 border-top pt-3">
+            @if (VetCare.Services.ExaminationService.CanWrite(User))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.AppointmentId" class="btn btn-success">Muayene Kaydını Düzenle</a>
+            }
+            <a asp-action="Index" asp-route-petId="@Model.PetId" class="btn btn-outline-success">Muayene geçmişi</a>
+            <a asp-controller="Appointments" asp-action="Details" asp-route-id="@Model.AppointmentId" class="btn btn-outline-secondary">Randevu detayları</a>
+            @if (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Member))
+            {
+                <a asp-controller="Pets" asp-action="History" asp-route-id="@Model.PetId" class="btn btn-outline-secondary">Sağlık geçmişi</a>
+            }
+        </div>
+    </article>
+</div>

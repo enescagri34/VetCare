@@ -13,6 +13,7 @@ namespace VetCare.Controllers
     [Authorize(Roles = RoleNames.Admin + "," +
                        RoleNames.Veterinarian + "," +
                        RoleNames.Member)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public class VaccinationsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -92,7 +93,10 @@ namespace VetCare.Controllers
                 return Forbid();
             }
 
-            var model = new VaccinationFormViewModel();
+            var model = new VaccinationFormViewModel
+            {
+                VaccinationDate = DateOnly.FromDateTime(DateTime.Today)
+            };
 
             await PopulateListsAsync(model);
 
@@ -107,6 +111,8 @@ namespace VetCare.Controllers
         public async Task<IActionResult> Create(
             VaccinationFormViewModel model)
         {
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.RepeatableRead);
             if (!IsAdmin &&
                 !await EligibleVeterinarians().AnyAsync())
             {
@@ -154,6 +160,7 @@ namespace VetCare.Controllers
             _context.VaccinationRecords.Add(record);
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             TempData["SuccessMessage"] =
                 "Aşı kaydı başarıyla oluşturuldu.";
@@ -201,8 +208,10 @@ namespace VetCare.Controllers
         [Authorize(Roles = RoleNames.Admin + "," +
                            RoleNames.Veterinarian)]
         public async Task<IActionResult> Edit(
-            int id, VaccinationFormViewModel model)
+            [FromRoute] int id, VaccinationFormViewModel model)
         {
+            await using var transaction = await _context.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.RepeatableRead);
             var record = await AccessibleRecords()
                 .Include(v => v.Pet)
                 .Include(v => v.Veterinarian)
@@ -237,6 +246,7 @@ namespace VetCare.Controllers
             record.Notes = model.Notes?.Trim();
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             TempData["SuccessMessage"] =
                 "Aşı kaydı başarıyla güncellendi.";
