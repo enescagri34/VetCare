@@ -25,14 +25,22 @@ public class ExaminationService(ApplicationDbContext db, AppointmentService appo
     public Task<ExaminationVisit?> GetVisitAsync(ClaimsPrincipal user, int appointmentId) =>
         Project(Completed(user).Where(a => a.Id == appointmentId)).SingleOrDefaultAsync();
 
-    public Task<List<ExaminationVisit>> ListAsync(ClaimsPrincipal user, int? petId = null)
+    public IQueryable<ExaminationRecord> AccessibleRecords(ClaimsPrincipal user)
+    {
+        var visits = Completed(user);
+        return db.ExaminationRecords.AsNoTracking()
+            .Where(e => visits.Any(a => a.Id == e.AppointmentId));
+    }
+
+    public Task<List<ExaminationVisit>> ListAsync(ClaimsPrincipal user, int? petId = null,
+        CancellationToken ct = default)
     {
         var query = Completed(user)
             .Where(a => db.ExaminationRecords.Any(e => e.AppointmentId == a.Id));
         if (petId.HasValue)
             query = query.Where(a => a.PetId == petId.Value);
 
-        return Project(query.OrderByDescending(a => a.StartTime)).ToListAsync();
+        return Project(query.OrderByDescending(a => a.StartTime)).ToListAsync(ct);
     }
 
     private IQueryable<ExaminationVisit> Project(IQueryable<Appointment> query) =>

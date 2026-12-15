@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
 using VetCare.Services;
+using VetCare.Controllers.Api;
+using VetCare.Mcp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -54,6 +56,10 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 // MVC ve Razor Pages servisleri
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
+builder.Services.AddVetCareApi();
+var localMcp = builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing");
+if (localMcp)
+    builder.AddVetCareMcp();
 
 builder.Services.AddScoped<AppointmentService>();
 builder.Services.AddScoped<ExaminationService>();
@@ -64,6 +70,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseMigrationsEndPoint();
+    app.MapOpenApi();
 }
 else
 {
@@ -71,13 +78,19 @@ else
     app.UseHsts();
 }
 
+app.UseLocalMcp(localMcp);
+app.UseVetCareApi();
 app.UseHttpsRedirection();
 
 app.UseRouting();
 
 // Kimlik doğrulama ve yetkilendirme
-app.UseAuthentication();
+app.UseWhen(ctx => !ctx.Request.Path.StartsWithSegments("/api") && !ctx.Request.Path.StartsWithSegments("/mcp"),
+    mvc => mvc.UseAuthentication());
 app.UseAuthorization();
+if (localMcp)
+    app.MapMcp("/mcp").RequireAuthorization(ApiAccess.Policy);
+app.MapControllers();
 
 // Statik dosyalar
 app.MapStaticAssets();

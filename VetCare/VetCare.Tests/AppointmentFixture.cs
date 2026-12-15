@@ -1,4 +1,6 @@
 using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Hosting;
@@ -11,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Configuration;
 using VetCare.Controllers;
 using VetCare.Data;
+using VetCare.DTOs;
 using VetCare.Models;
 using Xunit;
 
@@ -24,6 +27,7 @@ public sealed class AppointmentFixture : IAsyncLifetime
     private readonly string password = Guid.NewGuid().ToString("N") + "aA1!";
     private WebApplicationFactory<AppointmentsController> app = null!;
     private bool created;
+    public IServiceProvider Services => app.Services;
     private int day;
 
     public ClaimsPrincipal Member { get; private set; } = null!;
@@ -188,6 +192,23 @@ public sealed class AppointmentFixture : IAsyncLifetime
             ["__RequestVerificationToken"] = await TokenAsync(client, login)
         }));
         Assert.Equal(HttpStatusCode.Redirect, result.StatusCode);
+        return client;
+    }
+
+    public Task<HttpResponseMessage> RequestTokenAsync(HttpClient client, ClaimsPrincipal user) =>
+        client.PostAsJsonAsync("/api/auth/token", new { email = user.Identity!.Name, password });
+
+    public async Task<HttpClient> ApiClientAsync(ClaimsPrincipal user)
+    {
+        var client = await ClientAsync();
+        using var response = await RequestTokenAsync(client, user);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.Headers.CacheControl?.NoStore);
+        var token = await response.Content.ReadFromJsonAsync<AccessTokenDto>();
+        Assert.NotNull(token);
+        Assert.Equal("Bearer", token.TokenType);
+        Assert.True(token.ExpiresIn > 0 && !string.IsNullOrEmpty(token.AccessToken));
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(token.TokenType, token.AccessToken);
         return client;
     }
 

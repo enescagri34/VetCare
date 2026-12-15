@@ -1,0 +1,128 @@
+# Visual Studio HTTP. Yalnızca ayrı test veritabanında çalıştırın.
+# Tarih ve kimlikleri test ortamına göre ayarlayın. Giriş için docs/api/README.md dosyasına bakın.
+@baseUrl = https://localhost:7071
+@clinicId = 1
+@serviceId = 2
+@veterinarianId = 1
+@specializationId = 1
+@petId = 1
+@date = {{$processEnv VETCARE_DATE}}
+
+### Üye girişi (200)
+# @name memberLogin
+POST {{baseUrl}}/api/auth/token
+Content-Type: application/json
+
+{
+  "email": "{{$processEnv VETCARE_MEMBER_EMAIL}}",
+  "password": "{{$processEnv VETCARE_MEMBER_PASSWORD}}"
+}
+
+### Yönetici veya atanmış veteriner girişi (200)
+# @name staffLogin
+POST {{baseUrl}}/api/auth/token
+Content-Type: application/json
+
+{
+  "email": "{{$processEnv VETCARE_STAFF_EMAIL}}",
+  "password": "{{$processEnv VETCARE_STAFF_PASSWORD}}"
+}
+
+### Klinikler (200)
+GET {{baseUrl}}/api/clinics
+
+### Klinik (200)
+GET {{baseUrl}}/api/clinics/{{clinicId}}
+
+### Çalışma saatleri (200)
+GET {{baseUrl}}/api/clinics/{{clinicId}}/working-hours
+
+### Hizmetler (200)
+GET {{baseUrl}}/api/services?minDuration=5&maxDuration=480&minPrice=0&maxPrice=1000000&isActive=true&page=1&pageSize=20
+
+### Hizmet (200)
+GET {{baseUrl}}/api/services/{{serviceId}}
+
+### Hizmet, uzmanlık ve tarih (200)
+GET {{baseUrl}}/api/veterinarians?serviceId={{serviceId}}&specializationId={{specializationId}}&date={{date}}
+
+### Veteriner (200)
+GET {{baseUrl}}/api/veterinarians/{{veterinarianId}}
+
+### Veteriner hizmetleri (200)
+GET {{baseUrl}}/api/veterinarians/{{veterinarianId}}/services
+
+### Uzmanlıklar (200)
+GET {{baseUrl}}/api/veterinarians/{{veterinarianId}}/specializations
+
+### Takvim (200)
+GET {{baseUrl}}/api/veterinarians/{{veterinarianId}}/availability?date={{date}}
+
+### Oturumsuz erişim (401)
+GET {{baseUrl}}/api/pets
+
+### Üyenin hayvanları (200)
+GET {{baseUrl}}/api/pets
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Hayvan detayı (200)
+GET {{baseUrl}}/api/pets/{{petId}}
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Aşılar (200)
+GET {{baseUrl}}/api/pets/{{petId}}/vaccinations
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Muayeneler (200)
+GET {{baseUrl}}/api/pets/{{petId}}/examinations
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Sağlık geçmişi (200)
+GET {{baseUrl}}/api/pets/{{petId}}/health-history
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Uygun saatler (200)
+# @name slots
+GET {{baseUrl}}/api/appointments/available-slots?serviceId={{serviceId}}&veterinarianId={{veterinarianId}}&date={{date}}
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Randevu oluştur (201)
+# @name created
+POST {{baseUrl}}/api/appointments
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+  "petId": {{petId}},
+  "veterinarianId": {{veterinarianId}},
+  "serviceId": {{serviceId}},
+  "startTime": "{{slots.response.body.$[0].startTime}}",
+  "ownerNotes": "Test"
+}
+
+### Bekleyen randevular (200)
+GET {{baseUrl}}/api/appointments?status=Pending&petId={{petId}}&veterinarianId={{veterinarianId}}&serviceId={{serviceId}}&fromDate={{date}}&toDate={{date}}
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Üye onay veremez (403)
+POST {{baseUrl}}/api/appointments/{{created.response.body.$.id}}/approve
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Onayla (204)
+POST {{baseUrl}}/api/appointments/{{created.response.body.$.id}}/approve
+Authorization: Bearer {{staffLogin.response.body.$.accessToken}}
+
+### Randevu detayı (200)
+GET {{baseUrl}}/api/appointments/{{created.response.body.$.id}}
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+
+### Onaylı randevuyu iptal et (204)
+POST {{baseUrl}}/api/appointments/{{created.response.body.$.id}}/cancel
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}
+Content-Type: application/json
+
+{"expectedStatus":"Approved"}
+
+### İptal sonrası saatler (200)
+GET {{baseUrl}}/api/appointments/available-slots?serviceId={{serviceId}}&veterinarianId={{veterinarianId}}&date={{date}}
+Authorization: Bearer {{memberLogin.response.body.$.accessToken}}

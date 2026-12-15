@@ -1,4 +1,4 @@
-﻿@model IEnumerable<VetCare.Models.VaccinationRecord>
+@model IEnumerable<VetCare.Models.VaccinationRecord>
 
 @{
     ViewData["Title"] = "Aşı Kayıtları";
@@ -120,30 +120,17 @@
 
                                     <td>
 
-                                        @if (!item.NextDoseDate.HasValue)
-                                        {
-                                            <span class="badge bg-secondary">
-                                                Belirtilmedi
-                                            </span>
+                                        @{
+                                            var dose = VetCare.Services.PetHistoryService.DoseStatus(item.NextDoseDate, today);
+                                            var color = dose switch
+                                            {
+                                                "Belirtilmedi" => "secondary",
+                                                "Tarihi Geçmiş" => "danger",
+                                                "Yaklaşıyor" => "warning text-dark",
+                                                _ => "success"
+                                            };
                                         }
-                                        else if (item.NextDoseDate.Value < today)
-                                        {
-                                            <span class="badge bg-danger">
-                                                Tarihi Geçmiş
-                                            </span>
-                                        }
-                                        else if (item.NextDoseDate.Value <= today.AddDays(30))
-                                        {
-                                            <span class="badge bg-warning text-dark">
-                                                Yaklaşıyor
-                                            </span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-success">
-                                                Planlandı
-                                            </span>
-                                        }
+                                        <span class="badge bg-@color">@dose</span>
 
                                     </td>
 

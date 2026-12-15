@@ -15,33 +15,22 @@ namespace VetCare.Controllers
     public class PetsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly PetHistoryService _history;
         private readonly UserManager<ApplicationUser> _userManager;
 
         public PetsController(
             ApplicationDbContext context,
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager, PetHistoryService history)
         {
             _context = context;
+            _history = history;
             _userManager = userManager;
         }
 
         private bool IsAdmin =>
             User.IsInRole(RoleNames.Admin);
 
-        // Kullanıcının erişebileceği hayvanlar
-        private IQueryable<Pet> AccessiblePets()
-        {
-            var query = _context.Pets.AsQueryable();
-
-            if (!IsAdmin)
-            {
-                var userId = _userManager.GetUserId(User);
-
-                query = query.Where(p => p.OwnerId == userId);
-            }
-
-            return query;
-        }
+        private IQueryable<Pet> AccessiblePets() => _history.AccessiblePets(User);
 
         // READ - Hayvanları listele
         [HttpGet]
@@ -58,9 +47,9 @@ namespace VetCare.Controllers
 
         [HttpGet]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-        public async Task<IActionResult> History(int id, [FromServices] PetHistoryService history)
+        public async Task<IActionResult> History(int id)
         {
-            var model = await history.GetAsync(User, id);
+            var model = await _history.GetAsync(User, id);
             return model == null ? NotFound() : View(model);
         }
 

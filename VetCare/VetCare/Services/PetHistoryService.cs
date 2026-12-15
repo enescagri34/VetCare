@@ -9,33 +9,57 @@ namespace VetCare.Services;
 public class PetHistoryService(ApplicationDbContext db, AppointmentService appointments,
     ExaminationService examinations)
 {
-    public async Task<PetHistoryViewModel?> GetAsync(ClaimsPrincipal user, int petId)
+    public static string DoseStatus(DateOnly? nextDose, DateOnly today) => nextDose switch
     {
-        var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
-        var admin = user.IsInRole(RoleNames.Admin);
-        if (user.Identity?.IsAuthenticated != true || string.IsNullOrWhiteSpace(userId) ||
-            (!admin && !user.IsInRole(RoleNames.Member)))
-            return null;
+        null => "Belirtilmedi",
+        _ when nextDose < today => "Tarihi Geçmiş",
+        _ when nextDose <= today.AddDays(30) => "Yaklaşıyor",
+        _ => "Planlandı"
+    };
 
-        var pet = await db.Pets.AsNoTracking()
-            .Where(p => p.Id == petId && (admin || p.OwnerId == userId))
-            .Select(p => new { p.Name, p.Species }).SingleOrDefaultAsync();
+    // MVC düzenleme akışları izlenen sorgu kullanır. Okuyucular AsNoTracking ekler.
+    public IQueryable<Pet> AccessiblePets(ClaimsPrincipal user)
+    {
+        var id = user.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (user.Identity?.IsAuthenticated != true || string.IsNullOrWhiteSpace(id))
+            return db.Pets.Where(p => false);
+        if (user.IsInRole(RoleNames.Admin)) return db.Pets;
+        return user.IsInRole(RoleNames.Member) ? db.Pets.Where(p => p.OwnerId == id) : db.Pets.Where(p => false);
+    }
+
+    public IQueryable<VaccinationRecord> AccessibleVaccinations(ClaimsPrincipal user)
+    {
+        var id = user.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (user.Identity?.IsAuthenticated != true || string.IsNullOrWhiteSpace(id))
+            return db.VaccinationRecords.Where(v => false);
+        if (user.IsInRole(RoleNames.Admin)) return db.VaccinationRecords;
+        if (user.IsInRole(RoleNames.Veterinarian))
+            return db.VaccinationRecords.Where(v => v.Veterinarian.IsActive && v.Veterinarian.UserId == id);
+        return user.IsInRole(RoleNames.Member)
+            ? db.VaccinationRecords.Where(v => v.Pet.OwnerId == id)
+            : db.VaccinationRecords.Where(v => false);
+    }
+
+    public async Task<PetHistoryViewModel?> GetAsync(ClaimsPrincipal user, int petId, CancellationToken ct = default)
+    {
+        var pet = await AccessiblePets(user).AsNoTracking().Where(p => p.Id == petId)
+            .Select(p => new { p.Name, p.Species }).SingleOrDefaultAsync(ct);
         if (pet == null)
             return null;
 
-        var vaccinations = await db.VaccinationRecords.AsNoTracking()
-            .Where(v => v.PetId == petId && (admin || v.Pet.OwnerId == userId))
+        var vaccinations = await AccessibleVaccinations(user).AsNoTracking()
+            .Where(v => v.PetId == petId)
             .OrderByDescending(v => v.VaccinationDate)
             .Select(v => new PetVaccination(v.VaccineName, v.VaccinationDate, v.NextDoseDate,
                 v.Veterinarian.User.FirstName + " " + v.Veterinarian.User.LastName, v.Notes))
-            .ToListAsync();
-        var visits = await examinations.ListAsync(user, petId);
+            .ToListAsync(ct);
+        var visits = await examinations.ListAsync(user, petId, ct);
         var bookings = await appointments.AccessibleAppointments(user)
             .Where(a => a.PetId == petId)
             .OrderByDescending(a => a.StartTime)
             .Select(a => new PetAppointment(a.Id, a.StartTime, a.Service.Name,
                 a.Veterinarian.User.FirstName + " " + a.Veterinarian.User.LastName, a.Status))
-            .ToListAsync();
+            .ToListAsync(ct);
 
         var today = DateOnly.FromDateTime(DateTime.Today);
         var upcoming = vaccinations.Where(v => v.NextDoseDate >= today)

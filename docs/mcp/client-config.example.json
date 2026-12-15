@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "VetCare": {
+      "type": "http",
+      "url": "https://localhost:7071/mcp",
+      "protocolEra": "modern",
+      "headers": {
+        "Authorization": "Bearer <VETCARE_ACCESS_TOKEN>"
+      }
+    }
+  }
+}

@@ -222,11 +222,11 @@ namespace VetCare.Controllers
 
             return Json(slots.Select(s => new
             {
-                value = s.ToString(
+                value = s.StartTime.ToString(
                     "yyyy-MM-ddTHH:mm:ss",
                     CultureInfo.InvariantCulture),
 
-                text = s.ToString(
+                text = s.StartTime.ToString(
                     "HH:mm",
                     CultureInfo.InvariantCulture)
             }));

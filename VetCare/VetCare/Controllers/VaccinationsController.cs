@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
 using VetCare.Models;
+using VetCare.Services;
 using VetCare.ViewModels;
 
 namespace VetCare.Controllers
@@ -17,13 +18,15 @@ namespace VetCare.Controllers
     public class VaccinationsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly PetHistoryService _history;
         private readonly UserManager<ApplicationUser> _userManager;
 
         public VaccinationsController(
             ApplicationDbContext context,
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager, PetHistoryService history)
         {
             _context = context;
+            _history = history;
             _userManager = userManager;
         }
 
@@ -33,30 +36,7 @@ namespace VetCare.Controllers
         private string? CurrentUserId =>
             _userManager.GetUserId(User);
 
-        // Kullanıcının erişebileceği aşı kayıtları
-        private IQueryable<VaccinationRecord> AccessibleRecords()
-        {
-            var query = _context.VaccinationRecords.AsQueryable();
-
-            if (IsAdmin)
-                return query;
-
-            if (CurrentUserId == null)
-                return query.Where(v => false);
-
-            var userId = CurrentUserId;
-
-            if (User.IsInRole(RoleNames.Member) &&
-            !User.IsInRole(RoleNames.Veterinarian))
-            {
-                return query.Where(v =>
-                    v.Pet.OwnerId == userId);
-            }
-
-            return query.Where(v =>
-                v.Veterinarian.UserId == userId &&
-                v.Veterinarian.IsActive);
-        }
+        private IQueryable<VaccinationRecord> AccessibleRecords() => _history.AccessibleVaccinations(User);
 
         // READ - Aşı kayıtlarını listele
         [HttpGet]
