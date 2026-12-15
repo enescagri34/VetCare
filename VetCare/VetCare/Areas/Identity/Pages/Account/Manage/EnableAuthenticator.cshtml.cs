@@ -78,10 +78,10 @@ public class EnableAuthenticatorModel : PageModel
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        [Required]
-        [StringLength(7, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+        [Required(ErrorMessage = "Bu alan zorunludur.")]
+        [StringLength(7, ErrorMessage = "{0} alanı {2} ile {1} karakter arasında olmalıdır.", MinimumLength = 6)]
         [DataType(DataType.Text)]
-        [Display(Name = "Verification Code")]
+        [Display(Name = "Doğrulama kodu")]
         public string Code { get; set; } = default!;
     }
 
@@ -120,7 +120,7 @@ public class EnableAuthenticatorModel : PageModel
 
         if (!is2faTokenValid)
         {
-            ModelState.AddModelError("Input.Code", "Verification code is invalid.");
+            ModelState.AddModelError("Input.Code", "Doğrulama kodu geçersiz.");
             await LoadSharedKeyAndQrCodeUriAsync(user);
             return Page();
         }
@@ -129,7 +129,7 @@ public class EnableAuthenticatorModel : PageModel
         var userId = await _userManager.GetUserIdAsync(user);
         _logger.LogInformation("User with ID '{UserId}' has enabled 2FA with an authenticator app.", userId);
 
-        StatusMessage = "Your authenticator app has been verified.";
+        StatusMessage = "Uygulamanız doğrulandı.";
 
         if (await _userManager.CountRecoveryCodesAsync(user) == 0)
         {

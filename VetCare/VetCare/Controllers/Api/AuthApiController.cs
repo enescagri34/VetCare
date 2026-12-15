@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using VetCare.DTOs;
+using VetCare.Data;
 using VetCare.Models;
 using VetCare.Services;
 
@@ -22,7 +23,7 @@ public class AuthApiController(SignInManager<ApplicationUser> signIn, ApiAccess 
     {
         var user = await signIn.UserManager.FindByEmailAsync(input.Email.Trim());
         if (user == null ||
-            (!environment.IsDevelopment() && input.Password.Length < signIn.Options.Password.RequiredLength) ||
+            !await AccountConfirmation.AllowsPasswordAsync(signIn, environment, input.Email, input.Password.Length) ||
             !(await signIn.CheckPasswordSignInAsync(user, input.Password, lockoutOnFailure: true)).Succeeded ||
             await signIn.UserManager.GetTwoFactorEnabledAsync(user))
             return Problem(statusCode: 401, title: "Kimlik doğrulanamadı.");

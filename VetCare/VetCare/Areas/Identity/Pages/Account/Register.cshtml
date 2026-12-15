@@ -7,17 +7,15 @@
 
 <div class="container mt-5 mb-5">
     <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
+        <div class="auth-card">
 
             <div class="card shadow-sm border-0 rounded-4">
                 <div class="card-body p-4">
 
                     <div class="text-center mb-4">
-                        <h2 class="fw-bold text-success">
-                            VetCare
-                        </h2>
+                        <partial name="/Views/Shared/_Brand.cshtml" />
 
-                        <h4>Yeni Hesap Oluştur</h4>
+                        <h1 class="h3">Yeni Hesap Oluştur</h1>
 
                         <p class="text-muted">
                             Evcil hayvanlarınız için
@@ -76,7 +74,7 @@
                                    autocomplete="username"
                                    placeholder="ornek@email.com" />
 
-                            <label asp-for="Input.Email"></label>
+                            <label asp-for="Input.Email">E-posta</label>
 
                             <span asp-validation-for="Input.Email"
                                   class="text-danger">
@@ -89,7 +87,7 @@
                                    autocomplete="new-password"
                                    placeholder="Şifre" />
 
-                            <label asp-for="Input.Password"></label>
+                            <label asp-for="Input.Password">Şifre</label>
 
                             <span asp-validation-for="Input.Password"
                                   class="text-danger">
@@ -111,7 +109,7 @@
                         </div>
 
                         <div class="form-text mb-3">
-                            Şifreniz en az 8 karakter olmalı;
+                            Şifreniz en az 8 karakter olmalı ve
                             büyük harf, küçük harf, rakam
                             ve özel karakter içermelidir.
                         </div>

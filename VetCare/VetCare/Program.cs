@@ -11,11 +11,14 @@ using VetCare.Mcp;
 var builder = WebApplication.CreateBuilder(args);
 
 // Geliştirme çerezleri ve belirteçleri diğer ortamlarda doğrulanmamalı.
-if (!builder.Environment.IsDevelopment())
+var evaluation = builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("Evaluation:Enabled");
+if (evaluation)
+    builder.Services.AddDataProtection().SetApplicationName("VetCare.Development.Evaluation");
+else if (!builder.Environment.IsDevelopment())
 {
     builder.Services.AddDataProtection().SetApplicationName($"VetCare.{builder.Environment.EnvironmentName}");
-    builder.Services.AddScoped<IUserConfirmation<ApplicationUser>, AccountConfirmation>();
 }
+builder.Services.AddScoped<IUserConfirmation<ApplicationUser>, AccountConfirmation>();
 
 // Veritabanı bağlantısı
 var connectionString = builder.Configuration
@@ -51,6 +54,7 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     options.Lockout.AllowedForNewUsers = true;
 })
 .AddRoles<IdentityRole>()
+.AddErrorDescriber<TurkishIdentityErrors>()
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
 // MVC ve Razor Pages servisleri
@@ -64,6 +68,7 @@ if (localMcp)
 builder.Services.AddScoped<AppointmentService>();
 builder.Services.AddScoped<ExaminationService>();
 builder.Services.AddScoped<PetHistoryService>();
+builder.Services.AddScoped<DashboardService>();
 var app = builder.Build();
 
 // HTTP Request Pipeline
@@ -81,6 +86,8 @@ else
 app.UseLocalMcp(localMcp);
 app.UseVetCareApi();
 app.UseHttpsRedirection();
+app.UseWhen(ctx => !ctx.Request.Path.StartsWithSegments("/api") && !ctx.Request.Path.StartsWithSegments("/mcp")
+    && ctx.Request.Method == "GET", pages => pages.UseStatusCodePagesWithReExecute("/Home/Error", "?code={0}"));
 
 app.UseRouting();
 

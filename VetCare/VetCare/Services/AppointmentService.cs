@@ -1,4 +1,4 @@
-﻿
+
 using System.Data;
 using System.Security.Claims;
 using Microsoft.Data.SqlClient;
@@ -73,7 +73,7 @@ namespace VetCare.Services
 
         private async Task<List<AppointmentSlot>> FindSlotsAsync(
             int? serviceId, IQueryable<Veterinarian> candidates, DateOnly date, CancellationToken ct,
-            int? petId = null, Appointment? pending = null, bool firstPerVet = false)
+            int? petId = null, Appointment? pending = null, bool firstPerVet = false, int? editingId = null)
         {
             if (!IsBookingDate(date))
                 return [];
@@ -102,7 +102,7 @@ namespace VetCare.Services
 
             var dayStart = date.ToDateTime(TimeOnly.MinValue);
             var dayEnd = dayStart.AddDays(1);
-            var excludedId = pending?.Id;
+            var excludedId = editingId ?? pending?.Id;
             var bookings = await _context.Appointments.AsNoTracking()
                 .Where(a => a.Id != excludedId &&
                     (ids.Contains(a.VeterinarianId) || a.PetId == petId) &&
@@ -240,15 +240,57 @@ namespace VetCare.Services
             }
         }
 
-        // Randevu oluştur
-        public async Task<AppointmentResult> CreateAsync(
+        public static bool CanEdit(Appointment a) =>
+            a.StartTime > DateTime.Now && a.Status is AppointmentStatus.Pending or AppointmentStatus.Approved;
+
+        public static long Version(Appointment a) => (a.UpdatedAt ?? a.CreatedAt).Ticks;
+
+        public async Task<List<AppointmentSlot>?> EditSlotsAsync(ClaimsPrincipal user, int id,
+            int serviceId, int veterinarianId, DateOnly date, CancellationToken ct)
+        {
+            var item = await AccessibleAppointments(user).SingleOrDefaultAsync(a => a.Id == id, ct);
+            if (item == null || !CanEdit(item) ||
+                !(user.IsInRole(RoleNames.Admin) || user.IsInRole(RoleNames.Member))) return null;
+            return await FindSlotsAsync(serviceId, _context.Veterinarians.Where(v => v.Id == veterinarianId),
+                date, ct, item.PetId, editingId: id);
+        }
+
+        public async Task<AppointmentResult> DeleteAsync(ClaimsPrincipal user, int id, CancellationToken ct)
+        {
+            if (!user.IsInRole(RoleNames.Admin))
+                return new(false, "Yetkisiz işlem.", Code: AppointmentError.Forbidden);
+
+            // Durum, muayene bağlantısı ve silme tek SQL işleminde denetlenir.
+            try
+            {
+                var removed = await AccessibleAppointments(user)
+                    .Where(a => a.Id == id && (a.Status == AppointmentStatus.Cancelled ||
+                        a.Status == AppointmentStatus.Rejected) &&
+                        !_context.ExaminationRecords.Any(e => e.AppointmentId == a.Id))
+                    .ExecuteDeleteAsync(ct);
+                if (removed == 1) return new(true, AppointmentId: id);
+            }
+            catch (SqlException ex) when (ex.Number is 547 or 1205) { }
+            return new(false, "Yalnızca muayenesiz, iptal edilmiş veya reddedilmiş kayıtlar silinebilir.",
+                Code: AppointmentError.InvalidTransition);
+        }
+
+        public Task<AppointmentResult> EditAsync(ClaimsPrincipal user, int id, long version, int petId,
+            int veterinarianId, int serviceId, DateTime startTime, string? notes, CancellationToken ct = default) =>
+            SaveAsync(user, petId, veterinarianId, serviceId, startTime, notes, id, version, ct);
+
+        public Task<AppointmentResult> CreateAsync(ClaimsPrincipal user, int petId, int veterinarianId,
+            int serviceId, DateTime startTime, string? ownerNotes, CancellationToken ct = default) =>
+            SaveAsync(user, petId, veterinarianId, serviceId, startTime, ownerNotes, null, 0, ct);
+
+        private async Task<AppointmentResult> SaveAsync(
             ClaimsPrincipal user,
             int petId,
             int veterinarianId,
             int serviceId,
             DateTime startTime,
-            string? ownerNotes,
-            CancellationToken ct = default)
+            string? ownerNotes, int? editingId, long version,
+            CancellationToken ct)
         {
             var currentUserId = user.FindFirstValue(ClaimTypes.NameIdentifier);
             var isAdmin = user.IsInRole(RoleNames.Admin);
@@ -279,6 +321,19 @@ namespace VetCare.Services
                     await _context.Database.BeginTransactionAsync(
                         IsolationLevel.Serializable, ct);
 
+                Appointment? original = null;
+                if (editingId.HasValue)
+                {
+                    original = await AccessibleAppointments(user).AsTracking()
+                        .SingleOrDefaultAsync(a => a.Id == editingId, ct);
+                    if (original == null || original.PetId != petId)
+                        return new(false, "Randevu bulunamadı.", Code: AppointmentError.NotFound);
+                    if (!CanEdit(original) || Version(original) != version ||
+                        await _context.ExaminationRecords.AnyAsync(e => e.AppointmentId == original.Id, ct))
+                        return new(false, "Kayıt değişti veya düzenlemeye kapandı. Sayfayı yenileyin.",
+                            Code: AppointmentError.ConcurrentChange);
+                }
+
                 // Hayvan sahipliği kontrolü
                 bool validPet = await _context.Pets.AnyAsync(p =>
                     p.Id == petId &&
@@ -307,7 +362,7 @@ namespace VetCare.Services
                 // müsaitlik kontrollerini tekrar gerçekleştir.
                 var availableSlots =
                     await FindSlotsAsync(
-                        serviceId, _context.Veterinarians.Where(v => v.Id == veterinarianId), date, ct, petId);
+                        serviceId, _context.Veterinarians.Where(v => v.Id == veterinarianId), date, ct, petId, editingId: editingId);
 
                 if (!availableSlots.Any(s => s.StartTime == startTime))
                 {
@@ -319,21 +374,24 @@ namespace VetCare.Services
                 var endTime = startTime.AddMinutes(
                     service.DurationMinutes);
 
-                var appointment = new Appointment
-                {
-                    PetId = petId,
-                    VeterinarianId = veterinarianId,
-                    ServiceId = serviceId,
-                    StartTime = startTime,
-                    EndTime = endTime,
-                    DurationMinutes = service.DurationMinutes,
-                    Price = service.Price,
-                    Status = AppointmentStatus.Pending,
-                    OwnerNotes = ownerNotes?.Trim(),
-                    CreatedAt = DateTime.UtcNow
-                };
+                var appointment = original ?? new Appointment { PetId = petId, CreatedAt = DateTime.UtcNow };
+                var rescheduled = appointment.StartTime != startTime || appointment.ServiceId != serviceId ||
+                    appointment.VeterinarianId != veterinarianId || appointment.Price != service.Price ||
+                    appointment.DurationMinutes != service.DurationMinutes;
 
-                _context.Appointments.Add(appointment);
+                appointment.VeterinarianId = veterinarianId;
+                appointment.ServiceId = serviceId;
+                appointment.StartTime = startTime;
+                appointment.EndTime = endTime;
+                appointment.DurationMinutes = service.DurationMinutes;
+                appointment.Price = service.Price;
+                appointment.OwnerNotes = ownerNotes?.Trim();
+                if (rescheduled) appointment.Status = AppointmentStatus.Pending;
+
+                if (original == null)
+                    _context.Appointments.Add(appointment);
+                else
+                    appointment.UpdatedAt = new DateTime(Math.Max(DateTime.UtcNow.Ticks, version + 1), DateTimeKind.Utc);
 
                 await _context.SaveChangesAsync(ct);
                 await transaction.CommitAsync(ct);

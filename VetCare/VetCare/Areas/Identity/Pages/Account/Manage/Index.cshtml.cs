@@ -57,8 +57,8 @@ public class IndexModel : PageModel
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        [Phone]
-        [Display(Name = "Phone number")]
+        [Phone(ErrorMessage = "Geçerli bir telefon numarası girin.")]
+        [Display(Name = "Telefon numarası")]
         public string? PhoneNumber { get; set; }
     }
 
@@ -107,13 +107,13 @@ public class IndexModel : PageModel
             var setPhoneResult = await _userManager.SetPhoneNumberAsync(user, Input.PhoneNumber);
             if (!setPhoneResult.Succeeded)
             {
-                StatusMessage = "Unexpected error when trying to set phone number.";
+                StatusMessage = "Hata. Telefon numarası kaydedilemedi.";
                 return RedirectToPage();
             }
         }
 
         await _signInManager.RefreshSignInAsync(user);
-        StatusMessage = "Your profile has been updated";
+        StatusMessage = "Profiliniz güncellendi.";
         return RedirectToPage();
     }
 }

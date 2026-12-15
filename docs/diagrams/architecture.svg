@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+
+
+<svg width="777pt" height="489pt"
+ viewBox="0.00 0.00 777.00 489.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(32.4 456.73)">
+<title>architecture</title>
+<polygon fill="#f7f9f8" stroke="none" points="-32.4,32.4 -32.4,-456.73 745.06,-456.73 745.06,32.4 -32.4,32.4"/>
+
+<g id="node1" class="node">
+<title>mvc</title>
+<path fill="white" stroke="#c1dad0" d="M166.36,-424.33C166.36,-424.33 12,-424.33 12,-424.33 6,-424.33 0,-418.33 0,-412.33 0,-412.33 0,-375.85 0,-375.85 0,-369.85 6,-363.85 12,-363.85 12,-363.85 166.36,-363.85 166.36,-363.85 172.36,-363.85 178.36,-369.85 178.36,-375.85 178.36,-375.85 178.36,-412.33 178.36,-412.33 178.36,-418.33 172.36,-424.33 166.36,-424.33"/>
+<text xml:space="preserve" text-anchor="middle" x="89.18" y="-398.59" font-family="Arial" font-size="15.00" fill="#153c31">Razor · Bootstrap 5</text>
+<text xml:space="preserve" text-anchor="middle" x="89.18" y="-380.59" font-family="Arial" font-size="15.00" fill="#153c31">MVC + Identity çerezi</text>
+</g>
+
+<g id="node4" class="node">
+<title>auth</title>
+<path fill="#153c31" stroke="#c1dad0" d="M490.76,-323.85C490.76,-323.85 167.6,-323.85 167.6,-323.85 161.6,-323.85 155.6,-317.85 155.6,-311.85 155.6,-311.85 155.6,-293.37 155.6,-293.37 155.6,-287.37 161.6,-281.37 167.6,-281.37 167.6,-281.37 490.76,-281.37 490.76,-281.37 496.76,-281.37 502.76,-287.37 502.76,-293.37 502.76,-293.37 502.76,-311.85 502.76,-311.85 502.76,-317.85 496.76,-323.85 490.76,-323.85"/>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-298.11" font-family="Arial" font-size="15.00" fill="white">ASP.NET Core Identity · rol ve erişim denetimi</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>mvc&#45;&gt;auth</title>
+<path fill="none" stroke="#4f806d" d="M168.77,-363.42C200.46,-351.6 236.42,-338.19 266.25,-327.07"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="266.74,-329.43 272.28,-324.83 265.07,-324.97 266.74,-329.43"/>
+</g>
+
+<g id="node2" class="node">
+<title>api</title>
+<path fill="white" stroke="#c1dad0" d="M437.64,-424.33C437.64,-424.33 220.73,-424.33 220.73,-424.33 214.73,-424.33 208.73,-418.33 208.73,-412.33 208.73,-412.33 208.73,-375.85 208.73,-375.85 208.73,-369.85 214.73,-363.85 220.73,-363.85 220.73,-363.85 437.64,-363.85 437.64,-363.85 443.64,-363.85 449.64,-369.85 449.64,-375.85 449.64,-375.85 449.64,-412.33 449.64,-412.33 449.64,-418.33 443.64,-424.33 437.64,-424.33"/>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-398.59" font-family="Arial" font-size="15.00" fill="#153c31">REST · JSON ve DTO</text>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-380.59" font-family="Arial" font-size="15.00" fill="#153c31">/api + korumalı uçlarda Bearer</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>api&#45;&gt;auth</title>
+<path fill="none" stroke="#4f806d" d="M329.18,-363.79C329.18,-353.68 329.18,-342.36 329.18,-332.3"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="331.56,-332.5 329.18,-325.7 326.8,-332.5 331.56,-332.5"/>
+</g>
+
+<g id="node3" class="node">
+<title>mcp</title>
+<path fill="white" stroke="#c1dad0" d="M700.66,-424.33C700.66,-424.33 491.7,-424.33 491.7,-424.33 485.7,-424.33 479.7,-418.33 479.7,-412.33 479.7,-412.33 479.7,-375.85 479.7,-375.85 479.7,-369.85 485.7,-363.85 491.7,-363.85 491.7,-363.85 700.66,-363.85 700.66,-363.85 706.66,-363.85 712.66,-369.85 712.66,-375.85 712.66,-375.85 712.66,-412.33 712.66,-412.33 712.66,-418.33 706.66,-424.33 700.66,-424.33"/>
+<text xml:space="preserve" text-anchor="middle" x="596.18" y="-398.59" font-family="Arial" font-size="15.00" fill="#153c31">Inspector · Streamable HTTP</text>
+<text xml:space="preserve" text-anchor="middle" x="596.18" y="-380.59" font-family="Arial" font-size="15.00" fill="#153c31">/mcp + Bearer · yerel</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>mcp&#45;&gt;auth</title>
+<path fill="none" stroke="#4f806d" d="M507.65,-363.42C472.23,-351.55 432.04,-338.08 398.77,-326.93"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="399.55,-324.68 392.35,-324.78 398.04,-329.2 399.55,-324.68"/>
+</g>
+
+<g id="node5" class="node">
+<title>visits</title>
+<path fill="white" stroke="#c1dad0" d="M204.08,-241.37C204.08,-241.37 34.29,-241.37 34.29,-241.37 28.29,-241.37 22.29,-235.37 22.29,-229.37 22.29,-229.37 22.29,-192.89 22.29,-192.89 22.29,-186.89 28.29,-180.89 34.29,-180.89 34.29,-180.89 204.08,-180.89 204.08,-180.89 210.08,-180.89 216.08,-186.89 216.08,-192.89 216.08,-192.89 216.08,-229.37 216.08,-229.37 216.08,-235.37 210.08,-241.37 204.08,-241.37"/>
+<text xml:space="preserve" text-anchor="middle" x="119.18" y="-215.63" font-family="Arial" font-size="15.00" fill="#153c31">AppointmentService</text>
+<text xml:space="preserve" text-anchor="middle" x="119.18" y="-197.63" font-family="Arial" font-size="15.00" fill="#153c31">Saatler · kayıt · durum</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>auth&#45;&gt;visits</title>
+<path fill="none" stroke="#4f806d" d="M280.74,-280.97C255.72,-270.31 224.6,-257.05 196.36,-245.02"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="197.45,-242.89 190.26,-242.42 195.59,-247.27 197.45,-242.89"/>
+</g>
+
+<g id="node6" class="node">
+<title>care</title>
+<path fill="white" stroke="#c1dad0" d="M400.74,-241.37C400.74,-241.37 257.62,-241.37 257.62,-241.37 251.62,-241.37 245.62,-235.37 245.62,-229.37 245.62,-229.37 245.62,-192.89 245.62,-192.89 245.62,-186.89 251.62,-180.89 257.62,-180.89 257.62,-180.89 400.74,-180.89 400.74,-180.89 406.74,-180.89 412.74,-186.89 412.74,-192.89 412.74,-192.89 412.74,-229.37 412.74,-229.37 412.74,-235.37 406.74,-241.37 400.74,-241.37"/>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-215.63" font-family="Arial" font-size="15.00" fill="#153c31">PetHistoryService</text>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-197.63" font-family="Arial" font-size="15.00" fill="#153c31">ExaminationService</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>auth&#45;&gt;care</title>
+<path fill="none" stroke="#4f806d" d="M329.18,-281.31C329.18,-272.02 329.18,-260.71 329.18,-249.94"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="331.56,-250.17 329.18,-243.37 326.8,-250.18 331.56,-250.17"/>
+</g>
+
+<g id="node7" class="node">
+<title>pages</title>
+<path fill="white" stroke="#c1dad0" d="M659.59,-241.37C659.59,-241.37 454.77,-241.37 454.77,-241.37 448.77,-241.37 442.77,-235.37 442.77,-229.37 442.77,-229.37 442.77,-192.89 442.77,-192.89 442.77,-186.89 448.77,-180.89 454.77,-180.89 454.77,-180.89 659.59,-180.89 659.59,-180.89 665.59,-180.89 671.59,-186.89 671.59,-192.89 671.59,-192.89 671.59,-229.37 671.59,-229.37 671.59,-235.37 665.59,-241.37 659.59,-241.37"/>
+<text xml:space="preserve" text-anchor="middle" x="557.18" y="-215.63" font-family="Arial" font-size="15.00" fill="#153c31">MVC · DashboardService</text>
+<text xml:space="preserve" text-anchor="middle" x="557.18" y="-197.63" font-family="Arial" font-size="15.00" fill="#153c31">Yönetim ve katalog sorguları</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>auth&#45;&gt;pages</title>
+<path fill="none" stroke="#4f806d" d="M381.78,-280.97C409.17,-270.22 443.31,-256.82 474.17,-244.71"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="474.65,-247.08 480.11,-242.38 472.91,-242.65 474.65,-247.08"/>
+</g>
+
+<g id="node8" class="node">
+<title>db</title>
+<path fill="#ddeee5" stroke="#c1dad0" d="M482.87,-140.89C482.87,-140.89 175.5,-140.89 175.5,-140.89 169.5,-140.89 163.5,-134.89 163.5,-128.89 163.5,-128.89 163.5,-110.41 163.5,-110.41 163.5,-104.41 169.5,-98.41 175.5,-98.41 175.5,-98.41 482.87,-98.41 482.87,-98.41 488.87,-98.41 494.87,-104.41 494.87,-110.41 494.87,-110.41 494.87,-128.89 494.87,-128.89 494.87,-134.89 488.87,-140.89 482.87,-140.89"/>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-115.15" font-family="Arial" font-size="15.00" fill="#153c31">ApplicationDbContext · EF Core 10 ve LINQ</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>visits&#45;&gt;db</title>
+<path fill="none" stroke="#4f806d" d="M188.82,-180.46C216.2,-168.79 247.22,-155.57 273.12,-144.54"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="273.92,-146.79 279.24,-141.93 272.05,-142.41 273.92,-146.79"/>
+</g>
+
+<g id="edge8" class="edge">
+<title>care&#45;&gt;db</title>
+<path fill="none" stroke="#4f806d" d="M329.18,-180.83C329.18,-170.72 329.18,-159.4 329.18,-149.34"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="331.56,-149.54 329.18,-142.74 326.8,-149.54 331.56,-149.54"/>
+</g>
+
+<g id="edge9" class="edge">
+<title>pages&#45;&gt;db</title>
+<path fill="none" stroke="#4f806d" d="M481.58,-180.46C451.59,-168.69 417.59,-155.35 389.33,-144.25"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="390.5,-142.16 383.3,-141.89 388.76,-146.59 390.5,-142.16"/>
+</g>
+
+<g id="node9" class="node">
+<title>sql</title>
+<path fill="#153c31" stroke="#c1dad0" d="M416.07,-53.1C416.07,-56.03 377.13,-58.41 329.18,-58.41 281.24,-58.41 242.29,-56.03 242.29,-53.1 242.29,-53.1 242.29,-5.31 242.29,-5.31 242.29,-2.38 281.24,0 329.18,0 377.13,0 416.07,-2.38 416.07,-5.31 416.07,-5.31 416.07,-53.1 416.07,-53.1"/>
+<path fill="none" stroke="#c1dad0" d="M416.07,-53.1C416.07,-50.17 377.13,-47.79 329.18,-47.79 281.24,-47.79 242.29,-50.17 242.29,-53.1"/>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-24.7" font-family="Arial" font-size="15.00" fill="white">SQL Server LocalDB</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>db&#45;&gt;sql</title>
+<path fill="none" stroke="#4f806d" d="M329.18,-98.14C329.18,-88.78 329.18,-77.42 329.18,-66.69"/>
+<polygon fill="#4f806d" stroke="#4f806d" points="331.56,-66.96 329.18,-60.16 326.8,-66.96 331.56,-66.96"/>
+</g>
+</g>
+</svg>

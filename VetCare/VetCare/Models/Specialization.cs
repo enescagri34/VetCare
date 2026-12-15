@@ -6,8 +6,8 @@ namespace VetCare.Models
     {
         public int Id { get; set; }
 
-        [Required]
-        [StringLength(100)]
+        [Required(ErrorMessage = "Uzmanlık adı zorunludur.")]
+        [StringLength(100, ErrorMessage = "Uzmanlık adı en fazla 100 karakter olabilir.")]
         public string Name { get; set; } = string.Empty;
 
         [StringLength(500)]

@@ -1,29 +1,9 @@
-@{
-    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout !=  null)
-    {
-        Layout = parentLayout.ToString();
-    }
-    else
-    {
-        Layout = "/Areas/Identity/Pages/_Layout.cshtml";
-    }
-}
-
-<h1>Manage your account</h1>
-
-<div>
-    <h2>Change your account settings</h2>
-    <hr />
-    <div class="row">
-        <div class="col-md-3">
-            <partial name="_ManageNav" />
-        </div>
-        <div class="col-md-9">
-            @RenderBody()
-        </div>
-    </div>
+@{ Layout = "/Views/Shared/_Layout.cshtml"; }
+<h1>Hesabım</h1>
+<div class="row g-4 mt-1">
+    <nav class="col-md-4" aria-label="Hesap ayarları"><partial name="_ManageNav" /></nav>
+    <div class="col-md-8"><section class="panel">@RenderBody()</section></div>
 </div>
-
 @section Scripts {
-    @RenderSection("Scripts", required: false)
+    @await RenderSectionAsync("Scripts", required: false)
 }

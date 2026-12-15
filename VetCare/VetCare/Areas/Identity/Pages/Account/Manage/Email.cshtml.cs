@@ -68,9 +68,9 @@ public class EmailModel : PageModel
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        [Required]
-        [EmailAddress]
-        [Display(Name = "New email")]
+        [Required(ErrorMessage = "Bu alan zorunludur.")]
+        [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
+        [Display(Name = "Yeni e-posta")]
         public string NewEmail { get; set; } = default!;
     }
 
@@ -129,11 +129,11 @@ public class EmailModel : PageModel
                 "Confirm your email",
                 $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
 
-            StatusMessage = "Confirmation link to change email sent. Please check your email.";
+            StatusMessage = "Değişiklik için e-posta kutunuzu kontrol edin.";
             return RedirectToPage();
         }
 
-        StatusMessage = "Your email is unchanged.";
+        StatusMessage = "E-posta adresiniz değişmedi.";
         return RedirectToPage();
     }
 
@@ -165,7 +165,7 @@ public class EmailModel : PageModel
             "Confirm your email",
             $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
 
-        StatusMessage = "Verification email sent. Please check your email.";
+        StatusMessage = "E-posta gönderimi yapılandırılmışsa gelen kutunuzu kontrol edin.";
         return RedirectToPage();
     }
 }

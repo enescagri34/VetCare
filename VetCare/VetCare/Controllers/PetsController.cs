@@ -12,6 +12,7 @@ using VetCare.ViewModels;
 namespace VetCare.Controllers
 {
     [Authorize(Roles = RoleNames.Admin + "," + RoleNames.Member)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public class PetsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -46,7 +47,6 @@ namespace VetCare.Controllers
         }
 
         [HttpGet]
-        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> History(int id)
         {
             var model = await _history.GetAsync(User, id);

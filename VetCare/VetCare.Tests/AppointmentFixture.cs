@@ -158,7 +158,8 @@ public sealed class AppointmentFixture : IAsyncLifetime
         return date.ToDateTime(new TimeOnly(10, 0));
     }
 
-    public HttpClient EnvironmentClient(string environment, string seedEmail, string seedPassword)
+    public HttpClient EnvironmentClient(string environment, string seedEmail, string seedPassword,
+        bool evaluation = false)
     {
         var host = app.WithWebHostBuilder(builder =>
         {
@@ -166,7 +167,9 @@ public sealed class AppointmentFixture : IAsyncLifetime
             builder.ConfigureAppConfiguration((_, configuration) =>
                 configuration.AddInMemoryCollection(new Dictionary<string, string?>
                 {
-                    ["AdminSeed:Email"] = seedEmail, ["AdminSeed:Password"] = seedPassword
+                    ["AdminSeed:Email"] = seedEmail, ["AdminSeed:Password"] = seedPassword,
+                    ["Evaluation:Enabled"] = evaluation.ToString(), ["Evaluation:Email"] = seedEmail,
+                    ["Evaluation:Password"] = seedPassword
                 }));
         });
         return host.CreateClient(new WebApplicationFactoryClientOptions

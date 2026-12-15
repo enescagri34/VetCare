@@ -1,213 +1,46 @@
-﻿
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>@ViewData["Title"] - VetCare</title>
-
-    <script type="importmap"></script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · VetCare</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/mark.svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/VetCare.styles.css" asp-append-version="true" />
-</head>
-
-<body>
-
-    <!-- NAVIGATION -->
-    <header>
-
-        <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow mb-3">
-
-            <div class="container-fluid">
-
-                <!-- Marka -->
-                <a class="navbar-brand"
-                   asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
-                    VetCare
-                </a>
-
-                <!-- Mobil Menü Butonu -->
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent"
-                        aria-expanded="false"
-                        aria-label="Menüyü Aç">
-
-                    <span class="navbar-toggler-icon"></span>
-
-                </button>
-
-                <div id="navbarSupportedContent"
-                     class="navbar-collapse collapse justify-content-between">
-
-                    <ul class="navbar-nav flex-grow-1">
-
-                        <!-- Ana Sayfa -->
-                        <li class="nav-item">
-
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Index">
-                                Ana Sayfa
-                            </a>
-
-                        </li>
-
-                        <!-- Gizlilik -->
-                        <li class="nav-item">
-
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                Gizlilik
-                            </a>
-
-                        </li>
-
-                        <!-- ADMIN MENÜSÜ -->
-                        @if (User.IsInRole(VetCare.Models.RoleNames.Admin))
-                        {
-                            <li class="nav-item">
-
-                                <a class="nav-link text-success fw-bold"
-                                   asp-area=""
-                                   asp-controller="Admin"
-                                   asp-action="Index">
-                                    Yönetim Paneli
-                                </a>
-
-                            </li>
-                        }
-
-                        <!-- MEMBER MENÜSÜ -->
-                        @if (User.IsInRole(VetCare.Models.RoleNames.Member))
-                        {
-                            <li class="nav-item">
-
-                                <a class="nav-link text-success fw-semibold"
-                                   asp-area=""
-                                   asp-controller="Pets"
-                                   asp-action="Index">
-                                    Hayvanlarım
-                                </a>
-
-                            </li>
-                        }
-
-                        <!-- MEMBER VE VETERINARIAN AŞI MENÜSÜ -->
-                        @if (User.IsInRole(VetCare.Models.RoleNames.Member) ||
-                             User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
-                        {
-                            <li class="nav-item">
-
-                                <a class="nav-link text-success fw-semibold"
-                                   asp-area=""
-                                   asp-controller="Vaccinations"
-                                   asp-action="Index">
-                                    Aşı Kayıtları
-                                </a>
-
-                            </li>
-                        }
-
-                        <!-- VETERINARIAN MÜSAİTLİK MENÜSÜ -->
-                        @if (User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
-                        {
-                            <li class="nav-item">
-
-                                <a class="nav-link text-success fw-semibold"
-                                   asp-area=""
-                                   asp-controller="Availability"
-                                   asp-action="Index">
-                                    Müsaitlik Takvimim
-                                </a>
-
-                            </li>
-                        }
-
-                        <!-- MEMBER VE VETERINARIAN RANDEVU MENÜSÜ -->
-                        @if (User.IsInRole(VetCare.Models.RoleNames.Member) ||
-                             User.IsInRole(VetCare.Models.RoleNames.Veterinarian))
-                        {
-                            <li class="nav-item">
-
-                                <a class="nav-link text-success fw-semibold"
-                                   asp-area=""
-                                   asp-controller="Appointments"
-                                   asp-action="Index">
-                                    Randevularım
-                                </a>
-
-                            </li>
-                        }
-
-                        @if (User.IsInRole(RoleNames.Member) || User.IsInRole(RoleNames.Veterinarian) || User.IsInRole(RoleNames.Admin))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-success fw-semibold" asp-area=""
-                                   asp-controller="Examinations" asp-action="Index">Muayene Kayıtları</a>
-                            </li>
-                        }
-                    </ul>
-
-                    <!-- Giriş ve Kullanıcı İşlemleri -->
-                    <partial name="_LoginPartial" />
-
-                </div>
-
-            </div>
-
-        </nav>
-
-    </header>
-
-    <!-- MAIN CONTENT -->
-    <div class="container">
-
-        <main role="main" class="pb-3">
-
-            @RenderBody()
-
-        </main>
-
-    </div>
-
-    <!-- FOOTER -->
-    <footer class="border-top footer text-muted">
-
-        <div class="container">
-
-            &copy; @DateTime.Now.Year - VetCare -
-
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
-                Gizlilik Politikası
-            </a>
-
-        </div>
-
-    </footer>
-
-    <!-- JAVASCRIPT -->
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
-    @await RenderSectionAsync("Scripts", required: false)
-
-</body>
-
-</html>
+</head><body>
+<a class="visually-hidden-focusable" href="#main">İçeriğe geç</a>
+<header class="portal-nav">
+<nav aria-label="Ana menü" class="navbar navbar-light navbar-expand-xl container-xl">
+<partial name="_Brand" />
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç veya kapat"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu">
+<div class="navbar-nav mx-auto">
+@if (User.Identity?.IsAuthenticated == true)
+{
+    var vet = User.IsInRole(RoleNames.Veterinarian);
+    var admin = User.IsInRole(RoleNames.Admin);
+    <a class="nav-link" asp-area="" asp-controller="@(admin ? "Admin" : "Dashboard")" asp-action="Index">@(admin ? "Yönetim" : "Panelim")</a>
+    @if (vet) { <a class="nav-link" asp-area="" asp-controller="Availability" asp-action="Index">Müsaitlik</a> }
+    else { <a class="nav-link" asp-area="" asp-controller="Pets" asp-action="Index">@(admin ? "Hayvanlar" : "Hayvanlarım")</a> }
+    <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index">Randevular</a>
+    <a class="nav-link" asp-area="" asp-controller="Vaccinations" asp-action="Index">Aşılar</a>
+    <a class="nav-link" asp-area="" asp-controller="Examinations" asp-action="Index">Muayeneler</a>
+}
+else {
+    <a class="nav-link" href="@Url.Content("~/")#hizmetler">Hizmetler</a>
+    <a class="nav-link" href="@Url.Content("~/")#hekimler">Hekimler</a>
+    <a class="nav-link" href="@Url.Content("~/")#surec">Nasıl çalışır?</a>
+    <a class="nav-link" href="@Url.Content("~/")#iletisim">İletişim</a>
+}
+</div>
+<partial name="_LoginPartial" />
+</div></nav></header>
+<main class="container-xl main-content" id="main">@RenderBody()</main>
+<footer class="portal-foot"><div class="container-xl d-flex flex-wrap gap-3 align-items-center justify-content-between">
+<partial name="_Brand" /><span>Veteriner kliniği ve hasta takibi</span>
+<a asp-area="" asp-controller="Home" asp-action="Privacy">Gizlilik</a></div></footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body></html>

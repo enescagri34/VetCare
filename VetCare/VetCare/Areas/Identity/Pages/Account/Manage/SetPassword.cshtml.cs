@@ -49,10 +49,10 @@ public class SetPasswordModel : PageModel
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        [Required]
-        [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+        [Required(ErrorMessage = "Bu alan zorunludur.")]
+        [StringLength(100, ErrorMessage = "{0} alanı {2} ile {1} karakter arasında olmalıdır.", MinimumLength = 8)]
         [DataType(DataType.Password)]
-        [Display(Name = "New password")]
+        [Display(Name = "Yeni şifre")]
         public string NewPassword { get; set; } = default!;
 
         /// <summary>
@@ -60,8 +60,8 @@ public class SetPasswordModel : PageModel
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
         [DataType(DataType.Password)]
-        [Display(Name = "Confirm new password")]
-        [Compare("NewPassword", ErrorMessage = "The new password and confirmation password do not match.")]
+        [Display(Name = "Yeni şifre tekrarı")]
+        [Compare("NewPassword", ErrorMessage = "Şifreler eşleşmiyor.")]
         public string? ConfirmPassword { get; set; }
     }
 
@@ -107,7 +107,7 @@ public class SetPasswordModel : PageModel
         }
 
         await _signInManager.RefreshSignInAsync(user);
-        StatusMessage = "Your password has been set.";
+        StatusMessage = "Şifreniz kaydedildi.";
 
         return RedirectToPage();
     }

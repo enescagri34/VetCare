@@ -89,12 +89,12 @@ public class ExternalLoginsModel : PageModel
         var result = await _userManager.RemoveLoginAsync(user, loginProvider, providerKey);
         if (!result.Succeeded)
         {
-            StatusMessage = "The external login was not removed.";
+            StatusMessage = "Hata. Hesap bağlantısı kaldırılamadı.";
             return RedirectToPage();
         }
 
         await _signInManager.RefreshSignInAsync(user);
-        StatusMessage = "The external login was removed.";
+        StatusMessage = "Hesap bağlantısı kaldırıldı.";
         return RedirectToPage();
     }
 
@@ -127,14 +127,14 @@ public class ExternalLoginsModel : PageModel
         var result = await _userManager.AddLoginAsync(user, info);
         if (!result.Succeeded)
         {
-            StatusMessage = "The external login was not added. External logins can only be associated with one account.";
+            StatusMessage = "Hata. Bu giriş yalnızca bir hesaba bağlanabilir. Bağlantı eklenemedi.";
             return RedirectToPage();
         }
 
         // Clear the existing external cookie to ensure a clean login process
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
 
-        StatusMessage = "The external login was added.";
+        StatusMessage = "Hesap bağlandı.";
         return RedirectToPage();
     }
 }

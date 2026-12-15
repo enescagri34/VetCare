@@ -8,6 +8,7 @@ namespace VetCare.Data
     public static class DbInitializer
     {
         public const string DevelopmentOnlyClaim = "VetCare.DevelopmentOnly";
+        public const string EvaluationClaim = "VetCare.Evaluation";
 
         public static async Task SeedAsync(
             IServiceProvider services,
@@ -42,8 +43,14 @@ namespace VetCare.Data
             if (!isDevelopment)
                 return;
 
-            var adminEmail = configuration["AdminSeed:Email"];
-            var adminPassword = configuration["AdminSeed:Password"];
+            var evaluation = configuration.GetValue<bool>("Evaluation:Enabled");
+            var section = evaluation ? "Evaluation" : "AdminSeed";
+            var adminEmail = configuration[$"{section}:Email"];
+            var adminPassword = configuration[$"{section}:Password"];
+            if (evaluation && (string.IsNullOrWhiteSpace(adminPassword) ||
+                !System.Text.RegularExpressions.Regex.IsMatch(adminEmail ?? "",
+                    @"^[a-zA-Z]\d+@sakarya\.edu\.tr\z", System.Text.RegularExpressions.RegexOptions.IgnoreCase)))
+                throw new InvalidOperationException("Değerlendirme e-postasını ve parolasını yerel sırlarda yapılandırın.");
 
             if (string.IsNullOrWhiteSpace(adminEmail) ||
                 string.IsNullOrWhiteSpace(adminPassword))
@@ -59,6 +66,9 @@ namespace VetCare.Data
                         "Admin e-posta adresi başka bir hesaba ait.");
                 }
 
+                if (evaluation)
+                    await ConfigureLegacyAdminAsync(userManager, admin, adminEmail, adminPassword);
+
                 return;
             }
 
@@ -71,13 +81,50 @@ namespace VetCare.Data
                 EmailConfirmed = true
             };
 
-            EnsureSuccess(await userManager.CreateAsync(admin, adminPassword));
+            var db = services.GetRequiredService<ApplicationDbContext>();
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            if (evaluation)
+            {
+                // İstisna yalnızca ilk yerel değerlendirme hesabının oluşturulmasına özgüdür.
+                admin.PasswordHash = userManager.PasswordHasher.HashPassword(admin, adminPassword);
+                EnsureSuccess(await userManager.CreateAsync(admin));
+                EnsureSuccess(await userManager.AddClaimAsync(admin, new Claim(EvaluationClaim, "true")));
+            }
+            else
+                EnsureSuccess(await userManager.CreateAsync(admin, adminPassword));
             EnsureSuccess(await userManager.AddClaimAsync(admin,
                 new Claim(DevelopmentOnlyClaim, "true")));
 
             // Admin rolünü ata
             EnsureSuccess(await userManager.AddToRoleAsync(
                 admin, RoleNames.Admin));
+            await transaction.CommitAsync();
+        }
+
+        // Eski seed kısa parolayı hash'lemiş, ancak yerel değerlendirme işaretlerini eklememişti.
+        // Bu yol yalnızca açık Development profili ve mevcut Admin rolü doğrulandıktan sonra çağrılır.
+        private static async Task ConfigureLegacyAdminAsync(UserManager<ApplicationUser> users,
+            ApplicationUser admin, string email, string password)
+        {
+            var claims = await users.GetClaimsAsync(admin);
+            if (claims.Any(c => c.Type == EvaluationClaim))
+                return;
+
+            // Normal bir yönetici hesabını dönüştürme veya parolasını değiştirme.
+            if (!admin.EmailConfirmed || !string.Equals(admin.UserName, email, StringComparison.OrdinalIgnoreCase) ||
+                !string.Equals(admin.Email, email, StringComparison.OrdinalIgnoreCase) ||
+                (await users.GetRolesAsync(admin)).Count != 1 ||
+                password.Length >= users.Options.Password.RequiredLength ||
+                admin.PasswordHash == null ||
+                users.PasswordHasher.VerifyHashedPassword(admin, admin.PasswordHash, password)
+                    == PasswordVerificationResult.Failed)
+                throw new InvalidOperationException("Mevcut yönetici yerel değerlendirme hesabı olarak doğrulanamadı.");
+
+            var missing = new List<Claim> { new(EvaluationClaim, "true") };
+            if (!claims.Any(c => c.Type == DevelopmentOnlyClaim))
+                missing.Add(new Claim(DevelopmentOnlyClaim, "true"));
+
+            EnsureSuccess(await users.AddClaimsAsync(admin, missing));
         }
 
         private static void EnsureSuccess(IdentityResult result)

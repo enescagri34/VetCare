@@ -1,185 +1,35 @@
-﻿
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
     <meta charset="utf-8" />
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
-
-    <title>@ViewData["Title"] - VetCare Admin</title>
-
-    <link rel="stylesheet"
-          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-
-    <link rel="stylesheet"
-          href="~/css/admin.css"
-          asp-append-version="true" />
-</head>
-
-<body>
-
-    <div class="admin-wrapper">
-
-        <aside class="admin-sidebar">
-
-            <div class="sidebar-brand">
-                <h3>VetCare</h3>
-                <small>Yönetim Paneli</small>
-            </div>
-
-            <div class="sidebar-heading">
-                YÖNETİM
-            </div>
-
-            <nav class="sidebar-nav">
-
-                <a asp-area=""
-                   asp-controller="Admin"
-                   asp-action="Index"
-                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")">
-                    Genel Bakış
-                </a>
-
-                             <a asp-area=""
-                        asp-controller="Clinic"
-                        asp-action="Index"
-                        class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Clinic" ? "active" : "")">
-                         Klinik Yönetimi
-                               </a>
-                <a asp-area=""
-                asp-controller="ClinicHours"
-                 asp-action="Index"
-                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "ClinicHours" ? "active" : "")">
-                 Çalışma Saatleri
-                     </a>
-
-                <a asp-area=""
-                asp-controller="Services"
-                asp-action="Index"
-                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Services" ? "active" : "")">
-                 Hizmetler
-                </a>
-
-                <a asp-area=""
-                   asp-controller="Veterinarians"
-                   asp-action="Index"
-                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Veterinarians" ? "active" : "")">
-                    Veterinerler
-                </a>
-
-                <a asp-area=""
-                asp-controller="Availability"
-                asp-action="Index"
-                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Availability" ? "active" : "")">
-                Veteriner Müsaitliği
-                </a>
-
-                <a asp-area=""
-                   asp-controller="Specializations"
-                   asp-action="Index"
-                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Specializations" ? "active" : "")">
-                    Uzmanlık Alanları
-                </a>
-
-                <span class="nav-pending">Kullanıcılar</span>
-
-                <a asp-area=""
-                   asp-controller="Pets"
-                   asp-action="Index"
-                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Pets" ? "active" : "")">
-                    Evcil Hayvanlar
-                </a>
-
-               <a asp-area=""
-                asp-controller="Appointments"
-                asp-action="Index"
-                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Appointments" ? "active" : "")">
-                 Randevular
-                </a>
-
-               <a asp-area=""
-                asp-controller="Vaccinations"
-                asp-action="Index"
-                class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Vaccinations" ? "active" : "")">
-                Aşı Kayıtları
-                </a>
-
-                <a asp-area="" asp-controller="Examinations" asp-action="Index"
-                   class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Examinations" ? "active" : "")">
-                    Muayene Kayıtları
-                </a>
-
-                <span class="nav-pending">Raporlar</span>
-
-            </nav>
-
-            <div class="sidebar-bottom">
-
-                <a asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index"
-                   class="sidebar-link">
-                    Ana Siteye Dön
-                </a>
-
-                <form asp-area="Identity"
-                      asp-page="/Account/Logout"
-                      asp-route-returnUrl="/"
-                      method="post">
-
-                    <button type="submit"
-                            class="btn btn-outline-light w-100 mt-2">
-                        Çıkış Yap
-                    </button>
-
-                </form>
-
-            </div>
-
-        </aside>
-
-        <div class="admin-main">
-
-            <header class="admin-header">
-
-                <span class="fw-semibold">
-                    @ViewData["Title"]
-                </span>
-
-                <div class="admin-account">
-
-                    <span class="badge bg-success">
-                        Admin
-                    </span>
-
-                    <span>@User.Identity?.Name</span>
-
-                </div>
-
-            </header>
-
-            <main class="admin-content">
-
-                @RenderBody()
-
-            </main>
-
-            <footer class="admin-footer">
-                &copy; @DateTime.Now.Year VetCare -
-                Yönetim Sistemi
-            </footer>
-
-        </div>
-
-    </div>
-
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
-    </script>
-
-    @await RenderSectionAsync("Scripts", required: false)
-
-</body>
-</html>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · VetCare</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/mark.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head><body class="admin">
+@{
+    var menu = new[] { ("Admin","Genel bakış"), ("Clinic","Klinik"), ("ClinicHours","Çalışma saatleri"),
+        ("Services","Hizmetler"), ("Veterinarians","Veterinerler"), ("Specializations","Uzmanlık alanları"),
+        ("Pets","Evcil hayvanlar"), ("Availability","Veteriner müsaitliği"), ("Appointments","Randevular"),
+        ("Vaccinations","Aşı kayıtları"), ("Examinations","Muayene kayıtları") };
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<a class="visually-hidden-focusable" href="#main">İçeriğe geç</a>
+<aside class="sidebar">
+<div class="side-top"><partial name="_Brand" /><button type="button" class="btn btn-outline-light d-lg-none" data-bs-toggle="collapse" data-bs-target="#sidenav" aria-controls="sidenav" aria-expanded="false">Menü</button></div>
+<nav class="collapse d-lg-block" id="sidenav" aria-label="Yönetim">
+@foreach (var (route,label) in menu) {
+    <a asp-area="" asp-controller="@route" asp-action="Index" aria-current="@(current == route ? "page" : null)">@label</a>
+}
+<hr/><a asp-area="" asp-controller="Home" asp-action="Index">Ana sayfaya dön</a>
+<form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/"><button type="submit">Çıkış yap</button></form>
+</nav></aside>
+<div class="workspace"><header class="bar"><span>Yönetici paneli</span><a asp-area="Identity" asp-page="/Account/Manage/Index">Hesabım</a></header>
+<main id="main">@RenderBody()</main></div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body></html>

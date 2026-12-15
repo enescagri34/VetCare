@@ -1,4 +1,4 @@
-﻿
+
 using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -132,13 +132,75 @@ namespace VetCare.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet, Authorize(Roles = ApiAccess.Owners)]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var a = await _appointmentService.AccessibleAppointments(User).SingleOrDefaultAsync(a => a.Id == id);
+            if (a == null) return NotFound();
+            if (!AppointmentService.CanEdit(a)) return Conflict("Randevu düzenlemeye kapalı.");
+            var model = new AppointmentFormViewModel
+            {
+                EditingId = id, Version = AppointmentService.Version(a), PetId = a.PetId, ServiceId = a.ServiceId,
+                VeterinarianId = a.VeterinarianId, Date = DateOnly.FromDateTime(a.StartTime),
+                StartTime = a.StartTime, OwnerNotes = a.OwnerNotes
+            };
+            await PopulateListsAsync(model);
+            return View("Create", model);
+        }
+
+        [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = ApiAccess.Owners)]
+        public async Task<IActionResult> Edit([FromRoute] int id, AppointmentFormViewModel model, CancellationToken ct)
+        {
+            if (model.StartTime.HasValue && DateOnly.FromDateTime(model.StartTime.Value) != model.Date)
+                ModelState.AddModelError(nameof(model.StartTime), "Tarih ve saat uyuşmuyor.");
+            if (ModelState.IsValid)
+            {
+                var result = await _appointmentService.EditAsync(User, id, model.Version, model.PetId,
+                    model.VeterinarianId, model.ServiceId, model.StartTime!.Value, model.OwnerNotes, ct);
+                if (result.Success)
+                {
+                    TempData["SuccessMessage"] = "Randevu güncellendi.";
+                    return RedirectToAction(nameof(Index));
+                }
+                if (result.Code == AppointmentError.NotFound) return NotFound();
+                if (result.Code is AppointmentError.ConcurrentChange or AppointmentError.SlotUnavailable)
+                    Response.StatusCode = StatusCodes.Status409Conflict;
+                ModelState.AddModelError("", result.Error!);
+            }
+            model.EditingId = id;
+            await PopulateListsAsync(model);
+            return View("Create", model);
+        }
+
+        [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = RoleNames.Admin)]
+        public async Task<IActionResult> Delete([FromRoute] int id, [FromForm] bool confirm, CancellationToken ct)
+        {
+            if (!confirm) return BadRequest("Silme onayı gereklidir.");
+            var result = await _appointmentService.DeleteAsync(User, id, ct);
+            TempData[result.Success ? "SuccessMessage" : "ErrorMessage"] = result.Error ?? "Randevu silindi.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet, Authorize(Roles = ApiAccess.Owners)]
+        public async Task<IActionResult> Doctors(int serviceId, CancellationToken ct)
+        {
+            if (serviceId <= 0) return BadRequest();
+            return Json(await _context.VeterinarianServices.AsNoTracking()
+                .Where(l => l.ServiceId == serviceId && l.Service.IsActive && l.Service.Clinic.IsActive &&
+                    l.Veterinarian.IsActive && l.Veterinarian.ClinicId == l.Service.ClinicId)
+                .OrderBy(l => l.Veterinarian.User.FirstName).ThenBy(l => l.VeterinarianId)
+                .Select(l => new { id = l.VeterinarianId,
+                    name = l.Veterinarian.User.FirstName + " " + l.Veterinarian.User.LastName })
+                .ToListAsync(ct));
+        }
+
         // CREATE - Randevu formu
         [HttpGet]
         [Authorize(Roles = RoleNames.Admin + "," +
                            RoleNames.Member)]
         public async Task<IActionResult> Create()
         {
-            var model = new AppointmentFormViewModel();
+            var model = new AppointmentFormViewModel { Date = DateOnly.FromDateTime(DateTime.Today.AddDays(1)) };
 
             await PopulateListsAsync(model);
 
@@ -205,7 +267,7 @@ namespace VetCare.Controllers
         public async Task<IActionResult> Slots(
             int serviceId,
             int veterinarianId,
-            DateOnly? date)
+            DateOnly? date, int? editingId, CancellationToken ct)
         {
             if (!date.HasValue ||
                 serviceId <= 0 ||
@@ -214,11 +276,10 @@ namespace VetCare.Controllers
                 return BadRequest("Geçersiz seçim.");
             }
 
-            var slots =
-                await _appointmentService.GetAvailableSlotsAsync(
-                    serviceId,
-                    veterinarianId,
-                    date.Value);
+            var slots = editingId.HasValue
+                ? await _appointmentService.EditSlotsAsync(User, editingId.Value, serviceId, veterinarianId, date.Value, ct)
+                : await _appointmentService.GetAvailableSlotsAsync(serviceId, veterinarianId, date.Value, ct);
+            if (slots == null) return NotFound();
 
             return Json(slots.Select(s => new
             {
@@ -226,6 +287,7 @@ namespace VetCare.Controllers
                     "yyyy-MM-ddTHH:mm:ss",
                     CultureInfo.InvariantCulture),
 
+                endMinuteOfDay = s.EndTime.Hour * 60 + s.EndTime.Minute,
                 text = s.StartTime.ToString(
                     "HH:mm",
                     CultureInfo.InvariantCulture)
@@ -271,18 +333,7 @@ namespace VetCare.Controllers
                 })
                 .ToList();
 
-            model.Veterinarians =
-                await _context.Veterinarians
-                    .AsNoTracking()
-                    .Where(v => v.IsActive && v.Clinic.IsActive)
-                    .OrderBy(v => v.User.FirstName)
-                    .Select(v => new SelectListItem
-                    {
-                        Value = v.Id.ToString(),
-                        Text = v.User.FirstName + " " +
-                               v.User.LastName
-                    })
-                    .ToListAsync();
+
         }
     }
 }

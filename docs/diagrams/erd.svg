@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+
+
+<svg width="1132pt" height="1719pt"
+ viewBox="0.00 0.00 1132.00 1719.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 1690.2)">
+<title>ER</title>
+<polygon fill="#f7f9f8" stroke="none" points="-28.8,28.8 -28.8,-1690.2 1103.4,-1690.2 1103.4,28.8 -28.8,28.8"/>
+
+<g id="node1" class="node">
+<title>Appointments</title>
+<polygon fill="white" stroke="none" points="599.13,-1148.8 599.13,-1481.2 789.73,-1481.2 789.73,-1148.8 599.13,-1148.8"/>
+<polygon fill="none" stroke="#adc9be" points="599.13,-1148.8 599.13,-1481.2 789.73,-1481.2 789.73,-1148.8 599.13,-1148.8"/>
+<polygon fill="#153c31" stroke="none" points="600.13,-1456.6 600.13,-1480.2 788.73,-1480.2 788.73,-1456.6 600.13,-1456.6"/>
+<text xml:space="preserve" text-anchor="start" x="650.74" y="-1465.5" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">Appointments</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1440.8" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1439.6" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="774.17" y="-1440.8" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1417.2" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1416" font-family="Arial" font-size="13.00" fill="#18362c">PetId</text>
+<text xml:space="preserve" text-anchor="start" x="774.17" y="-1417.2" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1393.6" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1392.4" font-family="Arial" font-size="13.00" fill="#18362c">VeterinarianId</text>
+<text xml:space="preserve" text-anchor="start" x="774.17" y="-1393.6" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1370" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1368.8" font-family="Arial" font-size="13.00" fill="#18362c">ServiceId</text>
+<text xml:space="preserve" text-anchor="start" x="774.17" y="-1370" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1346.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1345.2" font-family="Arial" font-size="13.00" fill="#18362c">StartTime</text>
+<text xml:space="preserve" text-anchor="start" x="740.82" y="-1346.4" font-family="Arial" font-size="10.00" fill="#48635b">datetime2</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1322.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1321.6" font-family="Arial" font-size="13.00" fill="#18362c">EndTime</text>
+<text xml:space="preserve" text-anchor="start" x="740.82" y="-1322.8" font-family="Arial" font-size="10.00" fill="#48635b">datetime2</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1299.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1298" font-family="Arial" font-size="13.00" fill="#18362c">DurationMinutes</text>
+<text xml:space="preserve" text-anchor="start" x="774.17" y="-1299.2" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1275.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1274.4" font-family="Arial" font-size="13.00" fill="#18362c">Price</text>
+<text xml:space="preserve" text-anchor="start" x="750.27" y="-1275.6" font-family="Arial" font-size="10.00" fill="#48635b">decimal</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1252" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1250.8" font-family="Arial" font-size="13.00" fill="#18362c">Status</text>
+<text xml:space="preserve" text-anchor="start" x="774.17" y="-1252" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1228.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1227.2" font-family="Arial" font-size="13.00" fill="#18362c">OwnerNotes</text>
+<text xml:space="preserve" text-anchor="start" x="737.49" y="-1228.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1204.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1203.6" font-family="Arial" font-size="13.00" fill="#18362c">RejectionReason</text>
+<text xml:space="preserve" text-anchor="start" x="737.49" y="-1204.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1181.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1180" font-family="Arial" font-size="13.00" fill="#18362c">CreatedAt</text>
+<text xml:space="preserve" text-anchor="start" x="740.82" y="-1181.2" font-family="Arial" font-size="10.00" fill="#48635b">datetime2</text>
+<text xml:space="preserve" text-anchor="start" x="604.13" y="-1157.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="625.47" y="-1156.4" font-family="Arial" font-size="13.00" fill="#18362c">UpdatedAt</text>
+<text xml:space="preserve" text-anchor="start" x="732.48" y="-1157.6" font-family="Arial" font-size="10.00" fill="#48635b">datetime2 ?</text>
+</g>
+
+<g id="node11" class="node">
+<title>ExaminationRecords</title>
+<polygon fill="white" stroke="none" points="855.73,-1196 855.73,-1434 1074.6,-1434 1074.6,-1196 855.73,-1196"/>
+<polygon fill="none" stroke="#adc9be" points="855.73,-1196 855.73,-1434 1074.6,-1434 1074.6,-1196 855.73,-1196"/>
+<polygon fill="#153c31" stroke="none" points="856.73,-1409.4 856.73,-1433 1073.6,-1433 1073.6,-1409.4 856.73,-1409.4"/>
+<text xml:space="preserve" text-anchor="start" x="900.51" y="-1418.3" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">ExaminationRecords</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1393.6" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1392.4" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="1059.04" y="-1393.6" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1370" font-family="Arial" font-size="10.00" fill="#14734e">FK, UK</text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1368.8" font-family="Arial" font-size="13.00" fill="#18362c">AppointmentId</text>
+<text xml:space="preserve" text-anchor="start" x="1059.04" y="-1370" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1346.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1345.2" font-family="Arial" font-size="13.00" fill="#18362c">Findings</text>
+<text xml:space="preserve" text-anchor="start" x="1030.69" y="-1346.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1322.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1321.6" font-family="Arial" font-size="13.00" fill="#18362c">Diagnosis</text>
+<text xml:space="preserve" text-anchor="start" x="1022.35" y="-1322.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1299.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1298" font-family="Arial" font-size="13.00" fill="#18362c">Treatment</text>
+<text xml:space="preserve" text-anchor="start" x="1022.35" y="-1299.2" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1275.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1274.4" font-family="Arial" font-size="13.00" fill="#18362c">Recommendations</text>
+<text xml:space="preserve" text-anchor="start" x="1022.35" y="-1275.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1252" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1250.8" font-family="Arial" font-size="13.00" fill="#18362c">FollowUpDate</text>
+<text xml:space="preserve" text-anchor="start" x="1041.8" y="-1252" font-family="Arial" font-size="10.00" fill="#48635b">date ?</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1228.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1227.2" font-family="Arial" font-size="13.00" fill="#18362c">CreatedAt</text>
+<text xml:space="preserve" text-anchor="start" x="1025.69" y="-1228.4" font-family="Arial" font-size="10.00" fill="#48635b">datetime2</text>
+<text xml:space="preserve" text-anchor="start" x="860.73" y="-1204.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="900.96" y="-1203.6" font-family="Arial" font-size="13.00" fill="#18362c">UpdatedAt</text>
+<text xml:space="preserve" text-anchor="start" x="1017.35" y="-1204.8" font-family="Arial" font-size="10.00" fill="#48635b">datetime2 ?</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>Appointments&#45;&gt;ExaminationRecords</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M797.29,-1315C812.73,-1315 828.77,-1315 844.54,-1315"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="790.22,-1319 790.22,-1311 791.82,-1311 791.82,-1319 790.22,-1319"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="789.42,-1315 793.42,-1315"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="794.22,-1319 794.22,-1311 795.82,-1311 795.82,-1319 794.22,-1319"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="793.42,-1315 797.42,-1315"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="855.16,-1311 855.16,-1319 853.56,-1319 853.56,-1311 855.16,-1311"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="855.96,-1315 851.96,-1315"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="848.14" cy="-1315" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node2" class="node">
+<title>AspNetRoleClaims</title>
+<polygon fill="white" stroke="none" points="350.46,0 350.46,-120 503.51,-120 503.51,0 350.46,0"/>
+<polygon fill="none" stroke="#adc9be" points="350.46,0 350.46,-120 503.51,-120 503.51,0 350.46,0"/>
+<polygon fill="#345368" stroke="none" points="351.46,-95.4 351.46,-119 502.51,-119 502.51,-95.4 351.46,-95.4"/>
+<text xml:space="preserve" text-anchor="start" x="368.83" y="-104.3" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">AspNetRoleClaims</text>
+<text xml:space="preserve" text-anchor="start" x="355.46" y="-79.6" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="376.8" y="-78.4" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="487.95" y="-79.6" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="355.46" y="-56" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="376.8" y="-54.8" font-family="Arial" font-size="13.00" fill="#18362c">RoleId</text>
+<text xml:space="preserve" text-anchor="start" x="459.61" y="-56" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="355.46" y="-32.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="376.8" y="-31.2" font-family="Arial" font-size="13.00" fill="#18362c">ClaimType</text>
+<text xml:space="preserve" text-anchor="start" x="451.27" y="-32.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="355.46" y="-8.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="376.8" y="-7.6" font-family="Arial" font-size="13.00" fill="#18362c">ClaimValue</text>
+<text xml:space="preserve" text-anchor="start" x="451.27" y="-8.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+</g>
+
+<g id="node3" class="node">
+<title>AspNetRoles</title>
+<polygon fill="white" stroke="none" points="28.22,-61 28.22,-181 226.62,-181 226.62,-61 28.22,-61"/>
+<polygon fill="none" stroke="#adc9be" points="28.22,-61 28.22,-181 226.62,-181 226.62,-61 28.22,-61"/>
+<polygon fill="#345368" stroke="none" points="29.22,-156.4 29.22,-180 225.62,-180 225.62,-156.4 29.22,-156.4"/>
+<text xml:space="preserve" text-anchor="start" x="86.97" y="-165.3" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">AspNetRoles</text>
+<text xml:space="preserve" text-anchor="start" x="33.22" y="-140.6" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="55.11" y="-139.4" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="182.72" y="-140.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="33.22" y="-117" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="55.11" y="-115.8" font-family="Arial" font-size="13.00" fill="#18362c">Name</text>
+<text xml:space="preserve" text-anchor="start" x="174.38" y="-117" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="33.22" y="-93.4" font-family="Arial" font-size="10.00" fill="#14734e">UK</text>
+<text xml:space="preserve" text-anchor="start" x="55.11" y="-92.2" font-family="Arial" font-size="13.00" fill="#18362c">NormalizedName</text>
+<text xml:space="preserve" text-anchor="start" x="174.38" y="-93.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="33.22" y="-69.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="55.11" y="-68.6" font-family="Arial" font-size="13.00" fill="#18362c">ConcurrencyStamp</text>
+<text xml:space="preserve" text-anchor="start" x="174.38" y="-69.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>AspNetRoles&#45;&gt;AspNetRoleClaims</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M233.92,-99.37C266.92,-92.61 303.03,-85.21 334.94,-78.66"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="227.85,-104.7 226.25,-96.86 227.81,-96.54 229.42,-104.38 227.85,-104.7"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="226.27,-100.94 230.18,-100.14"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="231.77,-103.9 230.16,-96.06 231.73,-95.74 233.34,-103.58 231.77,-103.9"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="230.18,-100.14 234.1,-99.34"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="342.48,-77.12 351.04,-79.04 346.8,-76.23 349.9,-75.6 349.9,-75.6 349.9,-75.6 346.8,-76.23 349.59,-71.99 342.48,-77.12"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="337.24" cy="-78.19" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node6" class="node">
+<title>AspNetUserRoles</title>
+<polygon fill="white" stroke="none" points="359.55,-144.6 359.55,-217.4 494.42,-217.4 494.42,-144.6 359.55,-144.6"/>
+<polygon fill="none" stroke="#adc9be" points="359.55,-144.6 359.55,-217.4 494.42,-217.4 494.42,-144.6 359.55,-144.6"/>
+<polygon fill="#345368" stroke="none" points="360.55,-192.8 360.55,-216.4 493.42,-216.4 493.42,-192.8 360.55,-192.8"/>
+<text xml:space="preserve" text-anchor="start" x="372.08" y="-201.7" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">AspNetUserRoles</text>
+<text xml:space="preserve" text-anchor="start" x="364.55" y="-177" font-family="Arial" font-size="10.00" fill="#14734e">PK, FK</text>
+<text xml:space="preserve" text-anchor="start" x="404.22" y="-175.8" font-family="Arial" font-size="13.00" fill="#18362c">UserId</text>
+<text xml:space="preserve" text-anchor="start" x="450.51" y="-177" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="364.55" y="-153.4" font-family="Arial" font-size="10.00" fill="#14734e">PK, FK</text>
+<text xml:space="preserve" text-anchor="start" x="404.22" y="-152.2" font-family="Arial" font-size="13.00" fill="#18362c">RoleId</text>
+<text xml:space="preserve" text-anchor="start" x="450.51" y="-153.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>AspNetRoles&#45;&gt;AspNetUserRoles</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" d="M234.01,-142.29C270.12,-149.57 309.93,-157.6 343.9,-164.45"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="226.26,-144.81 227.84,-136.97 229.41,-137.28 227.83,-145.12 226.26,-144.81"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="226.27,-140.73 230.19,-141.52"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="230.18,-145.6 231.76,-137.76 233.33,-138.07 231.75,-145.92 230.18,-145.6"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="230.19,-141.52 234.11,-142.31"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="351.31,-165.94 358.44,-171.05 355.64,-166.82 358.74,-167.44 358.74,-167.44 358.74,-167.44 355.64,-166.82 359.86,-164 351.31,-165.94"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="346.07" cy="-164.89" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node4" class="node">
+<title>AspNetUserClaims</title>
+<polygon fill="white" stroke="none" points="350.46,-941 350.46,-1061 503.51,-1061 503.51,-941 350.46,-941"/>
+<polygon fill="none" stroke="#adc9be" points="350.46,-941 350.46,-1061 503.51,-1061 503.51,-941 350.46,-941"/>
+<polygon fill="#345368" stroke="none" points="351.46,-1036.4 351.46,-1060 502.51,-1060 502.51,-1036.4 351.46,-1036.4"/>
+<text xml:space="preserve" text-anchor="start" x="368.46" y="-1045.3" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">AspNetUserClaims</text>
+<text xml:space="preserve" text-anchor="start" x="355.46" y="-1020.6" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="376.8" y="-1019.4" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="487.95" y="-1020.6" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="355.46" y="-997" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="376.8" y="-995.8" font-family="Arial" font-size="13.00" fill="#18362c">UserId</text>
+<text xml:space="preserve" text-anchor="start" x="459.61" y="-997" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="355.46" y="-973.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="376.8" y="-972.2" font-family="Arial" font-size="13.00" fill="#18362c">ClaimType</text>
+<text xml:space="preserve" text-anchor="start" x="451.27" y="-973.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="355.46" y="-949.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="376.8" y="-948.6" font-family="Arial" font-size="13.00" fill="#18362c">ClaimValue</text>
+<text xml:space="preserve" text-anchor="start" x="451.27" y="-949.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+</g>
+
+<g id="node5" class="node">
+<title>AspNetUserLogins</title>
+<polygon fill="white" stroke="none" points="320.84,-509 320.84,-629 533.13,-629 533.13,-509 320.84,-509"/>
+<polygon fill="none" stroke="#adc9be" points="320.84,-509 320.84,-629 533.13,-629 533.13,-509 320.84,-509"/>
+<polygon fill="#345368" stroke="none" points="321.84,-604.4 321.84,-628 532.13,-628 532.13,-604.4 321.84,-604.4"/>
+<text xml:space="preserve" text-anchor="start" x="368.48" y="-613.3" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">AspNetUserLogins</text>
+<text xml:space="preserve" text-anchor="start" x="325.84" y="-588.6" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="347.18" y="-587.4" font-family="Arial" font-size="13.00" fill="#18362c">LoginProvider</text>
+<text xml:space="preserve" text-anchor="start" x="489.23" y="-588.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="325.84" y="-565" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="347.18" y="-563.8" font-family="Arial" font-size="13.00" fill="#18362c">ProviderKey</text>
+<text xml:space="preserve" text-anchor="start" x="489.23" y="-565" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="325.84" y="-541.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="347.18" y="-540.2" font-family="Arial" font-size="13.00" fill="#18362c">ProviderDisplayName</text>
+<text xml:space="preserve" text-anchor="start" x="480.89" y="-541.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="325.84" y="-517.8" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="347.18" y="-516.6" font-family="Arial" font-size="13.00" fill="#18362c">UserId</text>
+<text xml:space="preserve" text-anchor="start" x="489.23" y="-517.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+</g>
+
+<g id="node7" class="node">
+<title>AspNetUsers</title>
+<polygon fill="white" stroke="none" points="0,-451.8 0,-902.2 254.84,-902.2 254.84,-451.8 0,-451.8"/>
+<polygon fill="none" stroke="#adc9be" points="0,-451.8 0,-902.2 254.84,-902.2 254.84,-451.8 0,-451.8"/>
+<polygon fill="#345368" stroke="none" points="1,-877.6 1,-901.2 253.84,-901.2 253.84,-877.6 1,-877.6"/>
+<text xml:space="preserve" text-anchor="start" x="86.6" y="-886.5" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">AspNetUsers</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-861.8" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-860.6" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="210.93" y="-861.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-838.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-837" font-family="Arial" font-size="13.00" fill="#18362c">UserName</text>
+<text xml:space="preserve" text-anchor="start" x="202.59" y="-838.2" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-814.6" font-family="Arial" font-size="10.00" fill="#14734e">UK</text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-813.4" font-family="Arial" font-size="13.00" fill="#18362c">NormalizedUserName</text>
+<text xml:space="preserve" text-anchor="start" x="202.59" y="-814.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-791" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-789.8" font-family="Arial" font-size="13.00" fill="#18362c">Email</text>
+<text xml:space="preserve" text-anchor="start" x="202.59" y="-791" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-767.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-766.2" font-family="Arial" font-size="13.00" fill="#18362c">NormalizedEmail</text>
+<text xml:space="preserve" text-anchor="start" x="202.59" y="-767.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-743.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-742.6" font-family="Arial" font-size="13.00" fill="#18362c">EmailConfirmed</text>
+<text xml:space="preserve" text-anchor="start" x="239.28" y="-743.8" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-720.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-719" font-family="Arial" font-size="13.00" fill="#18362c">PasswordHash</text>
+<text xml:space="preserve" text-anchor="start" x="202.59" y="-720.2" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-696.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-695.4" font-family="Arial" font-size="13.00" fill="#18362c">SecurityStamp</text>
+<text xml:space="preserve" text-anchor="start" x="202.59" y="-696.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-673" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-671.8" font-family="Arial" font-size="13.00" fill="#18362c">ConcurrencyStamp</text>
+<text xml:space="preserve" text-anchor="start" x="202.59" y="-673" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-649.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-648.2" font-family="Arial" font-size="13.00" fill="#18362c">PhoneNumber</text>
+<text xml:space="preserve" text-anchor="start" x="202.59" y="-649.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-625.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-624.6" font-family="Arial" font-size="13.00" fill="#18362c">PhoneNumberConfirmed</text>
+<text xml:space="preserve" text-anchor="start" x="239.28" y="-625.8" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-602.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-601" font-family="Arial" font-size="13.00" fill="#18362c">TwoFactorEnabled</text>
+<text xml:space="preserve" text-anchor="start" x="239.28" y="-602.2" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-578.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-577.4" font-family="Arial" font-size="13.00" fill="#18362c">LockoutEnd</text>
+<text xml:space="preserve" text-anchor="start" x="178.69" y="-578.6" font-family="Arial" font-size="10.00" fill="#48635b">datetimeoffset ?</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-555" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-553.8" font-family="Arial" font-size="13.00" fill="#18362c">LockoutEnabled</text>
+<text xml:space="preserve" text-anchor="start" x="239.28" y="-555" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-531.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-530.2" font-family="Arial" font-size="13.00" fill="#18362c">AccessFailedCount</text>
+<text xml:space="preserve" text-anchor="start" x="239.28" y="-531.4" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-507.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-506.6" font-family="Arial" font-size="13.00" fill="#18362c">CreatedAt</text>
+<text xml:space="preserve" text-anchor="start" x="205.92" y="-507.8" font-family="Arial" font-size="10.00" fill="#48635b">datetime2</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-484.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-483" font-family="Arial" font-size="13.00" fill="#18362c">FirstName</text>
+<text xml:space="preserve" text-anchor="start" x="210.93" y="-484.2" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="5" y="-460.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="26.89" y="-459.4" font-family="Arial" font-size="13.00" fill="#18362c">LastName</text>
+<text xml:space="preserve" text-anchor="start" x="210.93" y="-460.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>AspNetUsers&#45;&gt;AspNetUserClaims</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M259.53,-861.98C279.01,-885.18 299.69,-907.82 320.84,-928 326.23,-933.15 332.02,-938.2 338,-943.09"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="252.04,-859.24 258.18,-854.12 259.21,-855.35 253.06,-860.47 252.04,-859.24"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="254.6,-856.07 257.16,-859.14"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="254.6,-862.31 260.74,-857.19 261.77,-858.42 255.62,-863.54 254.6,-862.31"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="257.16,-859.14 259.72,-862.21"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="343.87,-947.69 347.94,-955.46 347.35,-950.42 349.84,-952.37 349.84,-952.37 349.84,-952.37 347.35,-950.42 352.39,-949.8 343.87,-947.69"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="339.66" cy="-944.39" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge6" class="edge">
+<title>AspNetUsers&#45;&gt;AspNetUserLogins</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M261.91,-628.55C276.65,-623.2 291.6,-617.77 306.16,-612.49"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="256.73,-634.69 254,-627.17 255.5,-626.62 258.23,-634.14 256.73,-634.69"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="254.61,-631.2 258.37,-629.83"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="260.49,-633.32 257.76,-625.8 259.26,-625.25 261.99,-632.77 260.49,-633.32"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="258.37,-629.83 262.13,-628.47"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="313.25,-609.92 322,-610.57 317.41,-608.41 320.38,-607.33 320.38,-607.33 320.38,-607.33 317.41,-608.41 319.54,-603.8 313.25,-609.92"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="308.23" cy="-611.74" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge7" class="edge">
+<title>AspNetUsers&#45;&gt;AspNetUserRoles</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" d="M191.74,-444.73C221.27,-369.17 263.04,-289.53 320.84,-230 328.06,-222.56 336.62,-216.14 345.7,-210.61"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="192.94,-452.73 185.47,-449.84 186.05,-448.35 193.51,-451.23 192.94,-452.73"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="188.92,-452.03 190.36,-448.3"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="194.38,-448.99 186.92,-446.11 187.49,-444.62 194.95,-447.5 194.38,-448.99"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="190.36,-448.3 191.8,-444.57"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="352.39,-206.96 361.13,-206.27 356.26,-204.83 359.04,-203.31 359.04,-203.31 359.04,-203.31 356.26,-204.83 357.67,-199.96 352.39,-206.96"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="347.69" cy="-209.52" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node8" class="node">
+<title>AspNetUserTokens</title>
+<polygon fill="white" stroke="none" points="334.42,-364 334.42,-484 519.55,-484 519.55,-364 334.42,-364"/>
+<polygon fill="none" stroke="#adc9be" points="334.42,-364 334.42,-484 519.55,-484 519.55,-364 334.42,-364"/>
+<polygon fill="#345368" stroke="none" points="335.42,-459.4 335.42,-483 518.55,-483 518.55,-459.4 335.42,-459.4"/>
+<text xml:space="preserve" text-anchor="start" x="367.02" y="-468.3" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">AspNetUserTokens</text>
+<text xml:space="preserve" text-anchor="start" x="339.42" y="-443.6" font-family="Arial" font-size="10.00" fill="#14734e">PK, FK</text>
+<text xml:space="preserve" text-anchor="start" x="379.09" y="-442.4" font-family="Arial" font-size="13.00" fill="#18362c">UserId</text>
+<text xml:space="preserve" text-anchor="start" x="475.65" y="-443.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="339.42" y="-420" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="379.09" y="-418.8" font-family="Arial" font-size="13.00" fill="#18362c">LoginProvider</text>
+<text xml:space="preserve" text-anchor="start" x="475.65" y="-420" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="339.42" y="-396.4" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="379.09" y="-395.2" font-family="Arial" font-size="13.00" fill="#18362c">Name</text>
+<text xml:space="preserve" text-anchor="start" x="475.65" y="-396.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="339.42" y="-372.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="379.09" y="-371.6" font-family="Arial" font-size="13.00" fill="#18362c">Value</text>
+<text xml:space="preserve" text-anchor="start" x="467.31" y="-372.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>AspNetUsers&#45;&gt;AspNetUserTokens</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" d="M260.54,-548.74C280.35,-530.89 300.84,-513.16 320.84,-497 322.2,-495.9 323.58,-494.8 324.97,-493.7"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="257.97,-556.45 252.61,-550.52 253.79,-549.45 259.16,-555.38 257.97,-556.45"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="254.7,-554.03 257.66,-551.34"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="260.94,-553.77 255.57,-547.84 256.76,-546.77 262.13,-552.7 260.94,-553.77"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="257.66,-551.34 260.63,-548.66"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="331.12,-488.95 339.65,-486.91 334.62,-486.25 337.12,-484.32 337.12,-484.32 337.12,-484.32 334.62,-486.25 335.26,-481.21 331.12,-488.95"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="326.89" cy="-492.22" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node12" class="node">
+<title>Pets</title>
+<polygon fill="white" stroke="none" points="354.43,-654.2 354.43,-915.8 499.54,-915.8 499.54,-654.2 354.43,-654.2"/>
+<polygon fill="none" stroke="#adc9be" points="354.43,-654.2 354.43,-915.8 499.54,-915.8 499.54,-654.2 354.43,-654.2"/>
+<polygon fill="#153c31" stroke="none" points="355.43,-891.2 355.43,-914.8 498.54,-914.8 498.54,-891.2 355.43,-891.2"/>
+<text xml:space="preserve" text-anchor="start" x="413.25" y="-900.1" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">Pets</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-875.4" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-874.2" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="483.98" y="-875.4" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-851.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-850.6" font-family="Arial" font-size="13.00" fill="#18362c">Name</text>
+<text xml:space="preserve" text-anchor="start" x="455.64" y="-851.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-828.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-827" font-family="Arial" font-size="13.00" fill="#18362c">Species</text>
+<text xml:space="preserve" text-anchor="start" x="455.64" y="-828.2" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-804.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-803.4" font-family="Arial" font-size="13.00" fill="#18362c">Breed</text>
+<text xml:space="preserve" text-anchor="start" x="455.64" y="-804.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-781" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-779.8" font-family="Arial" font-size="13.00" fill="#18362c">BirthDate</text>
+<text xml:space="preserve" text-anchor="start" x="475.08" y="-781" font-family="Arial" font-size="10.00" fill="#48635b">date</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-757.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-756.2" font-family="Arial" font-size="13.00" fill="#18362c">Weight</text>
+<text xml:space="preserve" text-anchor="start" x="460.09" y="-757.4" font-family="Arial" font-size="10.00" fill="#48635b">decimal</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-733.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-732.6" font-family="Arial" font-size="13.00" fill="#18362c">Gender</text>
+<text xml:space="preserve" text-anchor="start" x="447.3" y="-733.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-710.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-709" font-family="Arial" font-size="13.00" fill="#18362c">PhotoUrl</text>
+<text xml:space="preserve" text-anchor="start" x="447.3" y="-710.2" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-686.6" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-685.4" font-family="Arial" font-size="13.00" fill="#18362c">OwnerId</text>
+<text xml:space="preserve" text-anchor="start" x="455.64" y="-686.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="359.43" y="-663" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="380.77" y="-661.8" font-family="Arial" font-size="13.00" fill="#18362c">CreatedAt</text>
+<text xml:space="preserve" text-anchor="start" x="450.63" y="-663" font-family="Arial" font-size="10.00" fill="#48635b">datetime2</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>AspNetUsers&#45;&gt;Pets</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M261.85,-725.43C288.22,-735 315.23,-744.8 339.54,-753.62"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="254,-726.83 256.73,-719.31 258.23,-719.86 255.5,-727.38 254,-726.83"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="254.61,-722.8 258.37,-724.17"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="257.76,-728.2 260.49,-720.68 261.99,-721.23 259.26,-728.75 257.76,-728.2"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="258.37,-724.17 262.13,-725.53"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="346.77,-756.25 353.07,-762.36 350.93,-757.76 353.9,-758.84 353.9,-758.84 353.9,-758.84 350.93,-757.76 355.52,-755.6 346.77,-756.25"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="341.75" cy="-754.43" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node17" class="node">
+<title>Veterinarians</title>
+<polygon fill="white" stroke="none" points="344.98,-1086.4 344.98,-1253.6 508.99,-1253.6 508.99,-1086.4 344.98,-1086.4"/>
+<polygon fill="none" stroke="#adc9be" points="344.98,-1086.4 344.98,-1253.6 508.99,-1253.6 508.99,-1086.4 344.98,-1086.4"/>
+<polygon fill="#187052" stroke="none" points="345.98,-1229 345.98,-1252.6 507.99,-1252.6 507.99,-1229 345.98,-1229"/>
+<text xml:space="preserve" text-anchor="start" x="385.8" y="-1237.9" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">Veterinarians</text>
+<text xml:space="preserve" text-anchor="start" x="349.98" y="-1213.2" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="390.21" y="-1212" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="493.43" y="-1213.2" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="349.98" y="-1189.6" font-family="Arial" font-size="10.00" fill="#14734e">FK, UK</text>
+<text xml:space="preserve" text-anchor="start" x="390.21" y="-1188.4" font-family="Arial" font-size="13.00" fill="#18362c">UserId</text>
+<text xml:space="preserve" text-anchor="start" x="465.08" y="-1189.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="349.98" y="-1166" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="390.21" y="-1164.8" font-family="Arial" font-size="13.00" fill="#18362c">ClinicId</text>
+<text xml:space="preserve" text-anchor="start" x="493.43" y="-1166" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="349.98" y="-1142.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="390.21" y="-1141.2" font-family="Arial" font-size="13.00" fill="#18362c">Title</text>
+<text xml:space="preserve" text-anchor="start" x="456.74" y="-1142.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="349.98" y="-1118.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="390.21" y="-1117.6" font-family="Arial" font-size="13.00" fill="#18362c">Biography</text>
+<text xml:space="preserve" text-anchor="start" x="456.74" y="-1118.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="349.98" y="-1095.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="390.21" y="-1094" font-family="Arial" font-size="13.00" fill="#18362c">IsActive</text>
+<text xml:space="preserve" text-anchor="start" x="493.43" y="-1095.2" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+</g>
+
+<g id="edge17" class="edge">
+<title>AspNetUsers&#45;&gt;Veterinarians</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M222.65,-909.05C250.39,-965.47 283.48,-1023.93 320.84,-1074 325.93,-1080.83 331.56,-1087.55 337.48,-1094.08"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="216.05,-904.65 223.24,-901.14 223.94,-902.58 216.75,-906.09 216.05,-904.65"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="219.29,-902.18 221.05,-905.77"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="217.81,-908.25 224.99,-904.74 225.7,-906.17 218.51,-909.69 217.81,-908.25"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="221.05,-905.77 222.8,-909.37"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="347.5,-1098.93 341.66,-1104.4 340.57,-1103.23 346.41,-1097.76 347.5,-1098.93"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="345.13,-1102.25 342.39,-1099.33"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="339.78" cy="-1096.53" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node9" class="node">
+<title>Clinics</title>
+<polygon fill="white" stroke="none" points="42.21,-1278.4 42.21,-1445.6 212.63,-1445.6 212.63,-1278.4 42.21,-1278.4"/>
+<polygon fill="none" stroke="#adc9be" points="42.21,-1278.4 42.21,-1445.6 212.63,-1445.6 212.63,-1278.4 42.21,-1278.4"/>
+<polygon fill="#153c31" stroke="none" points="43.21,-1421 43.21,-1444.6 211.63,-1444.6 211.63,-1421 43.21,-1421"/>
+<text xml:space="preserve" text-anchor="start" x="106.11" y="-1429.9" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">Clinics</text>
+<text xml:space="preserve" text-anchor="start" x="47.21" y="-1405.2" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="68.55" y="-1404" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="197.06" y="-1405.2" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="47.21" y="-1381.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="68.55" y="-1380.4" font-family="Arial" font-size="13.00" fill="#18362c">Name</text>
+<text xml:space="preserve" text-anchor="start" x="168.72" y="-1381.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="47.21" y="-1358" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="68.55" y="-1356.8" font-family="Arial" font-size="13.00" fill="#18362c">Address</text>
+<text xml:space="preserve" text-anchor="start" x="168.72" y="-1358" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="47.21" y="-1334.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="68.55" y="-1333.2" font-family="Arial" font-size="13.00" fill="#18362c">PhoneNumber</text>
+<text xml:space="preserve" text-anchor="start" x="160.38" y="-1334.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="47.21" y="-1310.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="68.55" y="-1309.6" font-family="Arial" font-size="13.00" fill="#18362c">Email</text>
+<text xml:space="preserve" text-anchor="start" x="160.38" y="-1310.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="47.21" y="-1287.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="68.55" y="-1286" font-family="Arial" font-size="13.00" fill="#18362c">IsActive</text>
+<text xml:space="preserve" text-anchor="start" x="197.06" y="-1287.2" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+</g>
+
+<g id="node10" class="node">
+<title>ClinicWorkingHours</title>
+<polygon fill="white" stroke="none" points="358.85,-1278.4 358.85,-1445.6 495.12,-1445.6 495.12,-1278.4 358.85,-1278.4"/>
+<polygon fill="none" stroke="#adc9be" points="358.85,-1278.4 358.85,-1445.6 495.12,-1445.6 495.12,-1278.4 358.85,-1278.4"/>
+<polygon fill="#153c31" stroke="none" points="359.85,-1421 359.85,-1444.6 494.12,-1444.6 494.12,-1421 359.85,-1421"/>
+<text xml:space="preserve" text-anchor="start" x="364.51" y="-1429.9" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">ClinicWorkingHours</text>
+<text xml:space="preserve" text-anchor="start" x="363.85" y="-1405.2" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="385.19" y="-1404" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="479.56" y="-1405.2" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="363.85" y="-1381.6" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="385.19" y="-1380.4" font-family="Arial" font-size="13.00" fill="#18362c">ClinicId</text>
+<text xml:space="preserve" text-anchor="start" x="479.56" y="-1381.6" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="363.85" y="-1358" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="385.19" y="-1356.8" font-family="Arial" font-size="13.00" fill="#18362c">DayOfWeek</text>
+<text xml:space="preserve" text-anchor="start" x="479.56" y="-1358" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="363.85" y="-1334.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="385.19" y="-1333.2" font-family="Arial" font-size="13.00" fill="#18362c">OpeningTime</text>
+<text xml:space="preserve" text-anchor="start" x="471.23" y="-1334.4" font-family="Arial" font-size="10.00" fill="#48635b">time</text>
+<text xml:space="preserve" text-anchor="start" x="363.85" y="-1310.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="385.19" y="-1309.6" font-family="Arial" font-size="13.00" fill="#18362c">ClosingTime</text>
+<text xml:space="preserve" text-anchor="start" x="471.23" y="-1310.8" font-family="Arial" font-size="10.00" fill="#48635b">time</text>
+<text xml:space="preserve" text-anchor="start" x="363.85" y="-1287.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="385.19" y="-1286" font-family="Arial" font-size="13.00" fill="#18362c">IsClosed</text>
+<text xml:space="preserve" text-anchor="start" x="479.56" y="-1287.2" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>Clinics&#45;&gt;ClinicWorkingHours</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M220.48,-1362C259.6,-1362 304.89,-1362 342.97,-1362"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="213.3,-1366 213.3,-1358 214.9,-1358 214.9,-1366 213.3,-1366"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="212.5,-1362 216.5,-1362"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="217.3,-1366 217.3,-1358 218.9,-1358 218.9,-1366 217.3,-1366"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="216.5,-1362 220.5,-1362"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="350.67,-1362 358.67,-1365.6 355.09,-1362 358.25,-1362 358.25,-1362 358.25,-1362 355.09,-1362 358.67,-1358.4 350.67,-1362"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="345.32" cy="-1362" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node13" class="node">
+<title>Services</title>
+<polygon fill="white" stroke="none" points="336.36,-1470.6 336.36,-1661.4 517.61,-1661.4 517.61,-1470.6 336.36,-1470.6"/>
+<polygon fill="none" stroke="#adc9be" points="336.36,-1470.6 336.36,-1661.4 517.61,-1661.4 517.61,-1470.6 336.36,-1470.6"/>
+<polygon fill="#153c31" stroke="none" points="337.36,-1636.8 337.36,-1660.4 516.61,-1660.4 516.61,-1636.8 337.36,-1636.8"/>
+<text xml:space="preserve" text-anchor="start" x="400.24" y="-1645.7" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">Services</text>
+<text xml:space="preserve" text-anchor="start" x="341.36" y="-1621" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="362.7" y="-1619.8" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="502.04" y="-1621" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="341.36" y="-1597.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="362.7" y="-1596.2" font-family="Arial" font-size="13.00" fill="#18362c">Name</text>
+<text xml:space="preserve" text-anchor="start" x="473.7" y="-1597.4" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="341.36" y="-1573.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="362.7" y="-1572.6" font-family="Arial" font-size="13.00" fill="#18362c">Description</text>
+<text xml:space="preserve" text-anchor="start" x="465.36" y="-1573.8" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="341.36" y="-1550.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="362.7" y="-1549" font-family="Arial" font-size="13.00" fill="#18362c">DurationMinutes</text>
+<text xml:space="preserve" text-anchor="start" x="502.04" y="-1550.2" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="341.36" y="-1526.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="362.7" y="-1525.4" font-family="Arial" font-size="13.00" fill="#18362c">Price</text>
+<text xml:space="preserve" text-anchor="start" x="478.15" y="-1526.6" font-family="Arial" font-size="10.00" fill="#48635b">decimal</text>
+<text xml:space="preserve" text-anchor="start" x="341.36" y="-1503" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="362.7" y="-1501.8" font-family="Arial" font-size="13.00" fill="#18362c">IsActive</text>
+<text xml:space="preserve" text-anchor="start" x="502.04" y="-1503" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+<text xml:space="preserve" text-anchor="start" x="341.36" y="-1479.4" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="362.7" y="-1478.2" font-family="Arial" font-size="13.00" fill="#18362c">ClinicId</text>
+<text xml:space="preserve" text-anchor="start" x="502.04" y="-1479.4" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+</g>
+
+<g id="edge13" class="edge">
+<title>Clinics&#45;&gt;Services</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M218.9,-1424.03C251.8,-1446.59 289.21,-1472.24 323.11,-1495.47"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="210.89,-1423.39 215.42,-1416.79 216.74,-1417.7 212.21,-1424.3 210.89,-1423.39"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="212.5,-1419.64 215.8,-1421.9"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="214.19,-1425.65 218.72,-1419.06 220.04,-1419.96 215.51,-1426.56 214.19,-1425.65"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="215.8,-1421.9 219.09,-1424.16"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="329.45,-1499.82 334.02,-1507.31 333.1,-1502.32 335.71,-1504.11 335.71,-1504.11 335.71,-1504.11 333.1,-1502.32 338.09,-1501.38 329.45,-1499.82"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="325.04" cy="-1496.8" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge18" class="edge">
+<title>Clinics&#45;&gt;Veterinarians</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M218.89,-1303.62C254.58,-1280.6 295.58,-1254.14 331.64,-1230.88"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="215.34,-1310.68 211,-1303.96 212.34,-1303.09 216.68,-1309.81 215.34,-1310.68"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="212.5,-1307.75 215.86,-1305.58"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="218.7,-1308.51 214.36,-1301.79 215.71,-1300.92 220.04,-1307.64 218.7,-1308.51"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="215.86,-1305.58 219.22,-1303.41"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="338.12,-1226.7 346.79,-1225.38 341.83,-1224.3 344.49,-1222.58 344.49,-1222.58 344.49,-1222.58 341.83,-1224.3 342.89,-1219.33 338.12,-1226.7"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="333.62" cy="-1229.59" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge1" class="edge">
+<title>Pets&#45;&gt;Appointments</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M503.71,-879.83C514.47,-895.71 524.72,-912.43 533.13,-929 574.66,-1010.82 563.17,-1043.63 598.82,-1134.44"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="496.56,-876.47 503.15,-871.94 504.06,-873.26 497.46,-877.79 496.56,-876.47"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="499.4,-873.55 501.67,-876.85"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="498.82,-879.77 505.42,-875.24 506.32,-876.56 499.73,-881.09 498.82,-879.77"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="501.67,-876.85 503.93,-880.14"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="601.65,-1141.42 601.33,-1150.18 603.32,-1145.51 604.51,-1148.44 604.51,-1148.44 604.51,-1148.44 603.32,-1145.51 608,-1147.47 601.65,-1141.42"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="599.64" cy="-1136.46" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node15" class="node">
+<title>VaccinationRecords</title>
+<polygon fill="white" stroke="none" points="603.8,-685.8 603.8,-900.2 785.06,-900.2 785.06,-685.8 603.8,-685.8"/>
+<polygon fill="none" stroke="#adc9be" points="603.8,-685.8 603.8,-900.2 785.06,-900.2 785.06,-685.8 603.8,-685.8"/>
+<polygon fill="#153c31" stroke="none" points="604.8,-875.6 604.8,-899.2 784.06,-899.2 784.06,-875.6 604.8,-875.6"/>
+<text xml:space="preserve" text-anchor="start" x="631.94" y="-884.5" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">VaccinationRecords</text>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-859.8" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="630.14" y="-858.6" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="769.5" y="-859.8" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-836.2" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="630.14" y="-835" font-family="Arial" font-size="13.00" fill="#18362c">PetId</text>
+<text xml:space="preserve" text-anchor="start" x="769.5" y="-836.2" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-812.6" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="630.14" y="-811.4" font-family="Arial" font-size="13.00" fill="#18362c">VeterinarianId</text>
+<text xml:space="preserve" text-anchor="start" x="769.5" y="-812.6" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-789" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="630.14" y="-787.8" font-family="Arial" font-size="13.00" fill="#18362c">VaccineName</text>
+<text xml:space="preserve" text-anchor="start" x="741.15" y="-789" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-765.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="630.14" y="-764.2" font-family="Arial" font-size="13.00" fill="#18362c">VaccinationDate</text>
+<text xml:space="preserve" text-anchor="start" x="760.6" y="-765.4" font-family="Arial" font-size="10.00" fill="#48635b">date</text>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-741.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="630.14" y="-740.6" font-family="Arial" font-size="13.00" fill="#18362c">NextDoseDate</text>
+<text xml:space="preserve" text-anchor="start" x="752.26" y="-741.8" font-family="Arial" font-size="10.00" fill="#48635b">date ?</text>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-718.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="630.14" y="-717" font-family="Arial" font-size="13.00" fill="#18362c">Notes</text>
+<text xml:space="preserve" text-anchor="start" x="732.81" y="-718.2" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+<text xml:space="preserve" text-anchor="start" x="608.8" y="-694.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="630.14" y="-693.4" font-family="Arial" font-size="13.00" fill="#18362c">CreatedAt</text>
+<text xml:space="preserve" text-anchor="start" x="736.14" y="-694.6" font-family="Arial" font-size="10.00" fill="#48635b">datetime2</text>
+</g>
+
+<g id="edge14" class="edge">
+<title>Pets&#45;&gt;VaccinationRecords</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M507.14,-787.39C532.56,-788.15 561.14,-789.01 588.13,-789.83"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="500.15,-791.18 500.39,-783.18 501.99,-783.23 501.75,-791.22 500.15,-791.18"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="499.47,-787.15 503.47,-787.27"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="504.15,-791.3 504.39,-783.3 505.99,-783.35 505.75,-791.35 504.15,-791.3"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="503.47,-787.27 507.47,-787.4"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="595.84,-790.06 603.72,-793.9 600.25,-790.19 603.41,-790.29 603.41,-790.29 603.41,-790.29 600.25,-790.19 603.94,-786.7 595.84,-790.06"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="590.49" cy="-789.9" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge3" class="edge">
+<title>Services&#45;&gt;Appointments</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M523.08,-1476.08C544,-1456.3 566.28,-1435.23 587.6,-1415.07"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="520.81,-1483.73 515.32,-1477.92 516.48,-1476.82 521.98,-1482.63 520.81,-1483.73"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="517.48,-1481.37 520.39,-1478.62"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="523.72,-1480.98 518.22,-1475.17 519.39,-1474.07 524.88,-1479.88 523.72,-1480.98"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="520.39,-1478.62 523.3,-1475.88"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="593.21,-1409.76 601.5,-1406.88 596.42,-1406.73 598.72,-1404.55 598.72,-1404.55 598.72,-1404.55 596.42,-1406.73 596.55,-1401.65 593.21,-1409.76"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="589.33" cy="-1413.44" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node18" class="node">
+<title>VeterinarianServices</title>
+<polygon fill="white" stroke="none" points="619.84,-1521.6 619.84,-1594.4 769.02,-1594.4 769.02,-1521.6 619.84,-1521.6"/>
+<polygon fill="none" stroke="#adc9be" points="619.84,-1521.6 619.84,-1594.4 769.02,-1594.4 769.02,-1521.6 619.84,-1521.6"/>
+<polygon fill="#187052" stroke="none" points="620.84,-1569.8 620.84,-1593.4 768.02,-1593.4 768.02,-1569.8 620.84,-1569.8"/>
+<text xml:space="preserve" text-anchor="start" x="630.11" y="-1578.7" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">VeterinarianServices</text>
+<text xml:space="preserve" text-anchor="start" x="624.84" y="-1554" font-family="Arial" font-size="10.00" fill="#14734e">PK, FK</text>
+<text xml:space="preserve" text-anchor="start" x="664.52" y="-1552.8" font-family="Arial" font-size="13.00" fill="#18362c">VeterinarianId</text>
+<text xml:space="preserve" text-anchor="start" x="753.46" y="-1554" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="624.84" y="-1530.4" font-family="Arial" font-size="10.00" fill="#14734e">PK, FK</text>
+<text xml:space="preserve" text-anchor="start" x="664.52" y="-1529.2" font-family="Arial" font-size="13.00" fill="#18362c">ServiceId</text>
+<text xml:space="preserve" text-anchor="start" x="753.46" y="-1530.4" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+</g>
+
+<g id="edge20" class="edge">
+<title>Services&#45;&gt;VeterinarianServices</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" d="M525.38,-1563.06C551.22,-1562.29 578.97,-1561.45 604.33,-1560.69"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="518.4,-1567.28 518.16,-1559.28 519.76,-1559.23 520,-1567.23 518.4,-1567.28"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="517.48,-1563.3 521.48,-1563.18"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="522.4,-1567.16 522.16,-1559.16 523.76,-1559.11 524,-1567.11 522.4,-1567.16"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="521.48,-1563.18 525.48,-1563.06"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="611.78,-1560.46 619.88,-1563.82 616.2,-1560.33 619.36,-1560.23 619.36,-1560.23 619.36,-1560.23 616.2,-1560.33 619.67,-1556.62 611.78,-1560.46"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="606.43" cy="-1560.62" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node14" class="node">
+<title>Specializations</title>
+<polygon fill="white" stroke="none" points="351.18,-242.8 351.18,-339.2 502.79,-339.2 502.79,-242.8 351.18,-242.8"/>
+<polygon fill="none" stroke="#adc9be" points="351.18,-242.8 351.18,-339.2 502.79,-339.2 502.79,-242.8 351.18,-242.8"/>
+<polygon fill="#153c31" stroke="none" points="352.18,-314.6 352.18,-338.2 501.79,-338.2 501.79,-314.6 352.18,-314.6"/>
+<text xml:space="preserve" text-anchor="start" x="380.02" y="-323.5" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">Specializations</text>
+<text xml:space="preserve" text-anchor="start" x="356.18" y="-298.8" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="377.52" y="-297.6" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="487.23" y="-298.8" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="356.18" y="-275.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="377.52" y="-274" font-family="Arial" font-size="13.00" fill="#18362c">Name</text>
+<text xml:space="preserve" text-anchor="start" x="458.88" y="-275.2" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar</text>
+<text xml:space="preserve" text-anchor="start" x="356.18" y="-251.6" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="377.52" y="-250.4" font-family="Arial" font-size="13.00" fill="#18362c">Description</text>
+<text xml:space="preserve" text-anchor="start" x="450.54" y="-251.6" font-family="Arial" font-size="10.00" fill="#48635b">nvarchar ?</text>
+</g>
+
+<g id="node19" class="node">
+<title>VeterinarianSpecializations</title>
+<polygon fill="white" stroke="none" points="604.9,-425.6 604.9,-498.4 783.96,-498.4 783.96,-425.6 604.9,-425.6"/>
+<polygon fill="none" stroke="#adc9be" points="604.9,-425.6 604.9,-498.4 783.96,-498.4 783.96,-425.6 604.9,-425.6"/>
+<polygon fill="#187052" stroke="none" points="605.9,-473.8 605.9,-497.4 782.96,-497.4 782.96,-473.8 605.9,-473.8"/>
+<text xml:space="preserve" text-anchor="start" x="609.9" y="-482.7" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">VeterinarianSpecializations</text>
+<text xml:space="preserve" text-anchor="start" x="609.9" y="-458" font-family="Arial" font-size="10.00" fill="#14734e">PK, FK</text>
+<text xml:space="preserve" text-anchor="start" x="656.17" y="-456.8" font-family="Arial" font-size="13.00" fill="#18362c">VeterinarianId</text>
+<text xml:space="preserve" text-anchor="start" x="768.4" y="-458" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="609.9" y="-434.4" font-family="Arial" font-size="10.00" fill="#14734e">PK, FK</text>
+<text xml:space="preserve" text-anchor="start" x="656.17" y="-433.2" font-family="Arial" font-size="13.00" fill="#18362c">SpecializationId</text>
+<text xml:space="preserve" text-anchor="start" x="768.4" y="-434.4" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+</g>
+
+<g id="edge22" class="edge">
+<title>Specializations&#45;&gt;VeterinarianSpecializations</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" d="M509.31,-337.36C517.41,-342.22 525.47,-347.16 533.13,-352 565.55,-372.48 600.76,-396.45 629.9,-416.77"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="501.15,-337.14 505.25,-330.27 506.62,-331.09 502.52,-337.96 501.15,-337.14"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="502.51,-333.3 505.94,-335.35"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="504.58,-339.19 508.68,-332.32 510.06,-333.14 505.95,-340.01 504.58,-339.19"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="505.94,-335.35 509.38,-337.4"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="635.94,-421 640.43,-428.54 639.56,-423.53 642.15,-425.35 642.15,-425.35 642.15,-425.35 639.56,-423.53 644.56,-422.64 635.94,-421"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="631.56" cy="-417.93" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="node16" class="node">
+<title>VeterinarianAvailabilities</title>
+<polygon fill="white" stroke="none" points="612.12,-956.4 612.12,-1123.6 776.74,-1123.6 776.74,-956.4 612.12,-956.4"/>
+<polygon fill="none" stroke="#adc9be" points="612.12,-956.4 612.12,-1123.6 776.74,-1123.6 776.74,-956.4 612.12,-956.4"/>
+<polygon fill="#187052" stroke="none" points="613.12,-1099 613.12,-1122.6 775.74,-1122.6 775.74,-1099 613.12,-1099"/>
+<text xml:space="preserve" text-anchor="start" x="617.12" y="-1107.9" font-family="Arial" font-weight="bold" font-size="13.00" fill="white">VeterinarianAvailabilities</text>
+<text xml:space="preserve" text-anchor="start" x="617.12" y="-1083.2" font-family="Arial" font-size="10.00" fill="#14734e">PK</text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-1082" font-family="Arial" font-size="13.00" fill="#18362c">Id</text>
+<text xml:space="preserve" text-anchor="start" x="761.18" y="-1083.2" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="617.12" y="-1059.6" font-family="Arial" font-size="10.00" fill="#14734e">FK</text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-1058.4" font-family="Arial" font-size="13.00" fill="#18362c">VeterinarianId</text>
+<text xml:space="preserve" text-anchor="start" x="761.18" y="-1059.6" font-family="Arial" font-size="10.00" fill="#48635b">int</text>
+<text xml:space="preserve" text-anchor="start" x="617.12" y="-1036" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-1034.8" font-family="Arial" font-size="13.00" fill="#18362c">Date</text>
+<text xml:space="preserve" text-anchor="start" x="752.28" y="-1036" font-family="Arial" font-size="10.00" fill="#48635b">date</text>
+<text xml:space="preserve" text-anchor="start" x="617.12" y="-1012.4" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-1011.2" font-family="Arial" font-size="13.00" fill="#18362c">StartTime</text>
+<text xml:space="preserve" text-anchor="start" x="752.85" y="-1012.4" font-family="Arial" font-size="10.00" fill="#48635b">time</text>
+<text xml:space="preserve" text-anchor="start" x="617.12" y="-988.8" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-987.6" font-family="Arial" font-size="13.00" fill="#18362c">EndTime</text>
+<text xml:space="preserve" text-anchor="start" x="752.85" y="-988.8" font-family="Arial" font-size="10.00" fill="#48635b">time</text>
+<text xml:space="preserve" text-anchor="start" x="617.12" y="-965.2" font-family="Arial" font-size="10.00" fill="#14734e"> </text>
+<text xml:space="preserve" text-anchor="start" x="646.75" y="-964" font-family="Arial" font-size="13.00" fill="#18362c">IsAvailable</text>
+<text xml:space="preserve" text-anchor="start" x="761.18" y="-965.2" font-family="Arial" font-size="10.00" fill="#48635b">bit</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>Veterinarians&#45;&gt;Appointments</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M515.5,-1217.8C537.92,-1230.05 562.3,-1243.37 585.62,-1256.11"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="507.49,-1217.99 511.33,-1210.97 512.73,-1211.74 508.9,-1218.76 507.49,-1217.99"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="508.71,-1214.1 512.22,-1216.01"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="511,-1219.91 514.84,-1212.89 516.24,-1213.65 512.41,-1220.67 511,-1219.91"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="512.22,-1216.01 515.73,-1217.93"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="592.2,-1259.7 597.49,-1266.7 596.08,-1261.82 598.85,-1263.34 598.85,-1263.34 598.85,-1263.34 596.08,-1261.82 600.94,-1260.38 592.2,-1259.7"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="587.5" cy="-1257.14" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge15" class="edge">
+<title>Veterinarians&#45;&gt;VaccinationRecords</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M514.16,-1096.35C520.91,-1089.1 527.35,-1081.6 533.13,-1074 572.36,-1022.43 567.27,-1000.42 599.13,-944 604.72,-934.1 610.65,-923.93 616.71,-913.77"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="512.38,-1104.01 506.59,-1098.5 507.69,-1097.34 513.49,-1102.86 512.38,-1104.01"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="508.93,-1101.84 511.69,-1098.94"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="515.14,-1101.12 509.34,-1095.6 510.45,-1094.44 516.24,-1099.96 515.14,-1101.12"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="511.69,-1098.94 514.45,-1096.04"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="620.69,-907.16 627.9,-902.16 622.97,-903.37 624.6,-900.66 624.6,-900.66 624.6,-900.66 622.97,-903.37 621.73,-898.45 620.69,-907.16"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="617.93" cy="-911.74" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge16" class="edge">
+<title>Veterinarians&#45;&gt;VeterinarianAvailabilities</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" stroke-dasharray="5,2" d="M515.7,-1127.04C542.06,-1114.13 571.11,-1099.91 597.95,-1086.76"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="511.19,-1133.71 507.67,-1126.52 509.11,-1125.82 512.62,-1133 511.19,-1133.71"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="508.71,-1130.47 512.3,-1128.71"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="514.78,-1131.95 511.26,-1124.76 512.7,-1124.06 516.22,-1131.24 514.78,-1131.95"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="512.3,-1128.71 515.89,-1126.95"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="604.62,-1083.5 613.38,-1083.21 608.58,-1081.55 611.43,-1080.16 611.43,-1080.16 611.43,-1080.16 608.58,-1081.55 610.22,-1076.74 604.62,-1083.5"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="599.81" cy="-1085.85" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge19" class="edge">
+<title>Veterinarians&#45;&gt;VeterinarianServices</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" d="M513.95,-1240.47C521.06,-1248.57 527.62,-1257.13 533.13,-1266 588.84,-1355.59 537.14,-1408.64 599.13,-1494 603.62,-1500.18 608.9,-1505.95 614.62,-1511.29"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="506.52,-1238.21 512.45,-1232.84 513.53,-1234.03 507.59,-1239.39 506.52,-1238.21"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="508.95,-1234.93 511.63,-1237.9"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="509.2,-1241.18 515.14,-1235.81 516.21,-1237 510.27,-1242.36 509.2,-1241.18"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="511.63,-1237.9 514.31,-1240.87"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="620.47,-1516.23 624.26,-1524.14 623.85,-1519.08 626.27,-1521.12 626.27,-1521.12 626.27,-1521.12 623.85,-1519.08 628.91,-1518.64 620.47,-1516.23"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="616.39" cy="-1512.78" rx="3.2" ry="3.2"/>
+</g>
+
+<g id="edge21" class="edge">
+<title>Veterinarians&#45;&gt;VeterinarianSpecializations</title>
+<path fill="none" stroke="#578272" stroke-width="1.25" d="M514.07,-1101.37C521.35,-1092.79 527.91,-1083.62 533.13,-1074 619.25,-915.23 547.19,-845.99 599.13,-673 616.23,-616.06 645.13,-554.35 666.43,-512.46"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="512.46,-1109.25 506.45,-1103.97 507.51,-1102.77 513.51,-1108.05 512.46,-1109.25"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="508.93,-1107.21 511.57,-1104.21"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="515.1,-1106.25 509.1,-1100.96 510.16,-1099.76 516.16,-1105.05 515.1,-1106.25"/>
+<polyline fill="none" stroke="#578272" stroke-width="1.25" points="511.57,-1104.21 514.21,-1101.21"/>
+<polygon fill="#578272" stroke="#578272" stroke-width="1.25" points="669.91,-505.73 676.77,-500.27 671.93,-501.8 673.38,-498.99 673.38,-498.99 673.38,-498.99 671.93,-501.8 670.37,-496.97 669.91,-505.73"/>
+<ellipse fill="none" stroke="#578272" stroke-width="1.25" cx="667.46" cy="-510.48" rx="3.2" ry="3.2"/>
+</g>
+</g>
+</svg>

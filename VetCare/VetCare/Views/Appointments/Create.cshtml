@@ -1,273 +1,43 @@
-﻿
 @model VetCare.ViewModels.AppointmentFormViewModel
-
 @{
-    ViewData["Title"] = "Yeni Randevu";
-
-    Layout = User.IsInRole(VetCare.Models.RoleNames.Admin)
-        ? "~/Views/Shared/_AdminLayout.cshtml"
-        : "~/Views/Shared/_Layout.cshtml";
+    var edit = Model.EditingId.HasValue;
+    ViewData["Title"] = edit ? "Randevuyu düzenle" : "Yeni randevu";
+    Layout = User.IsInRole(RoleNames.Admin) ? "_AdminLayout" : "_Layout";
 }
-
-<div class="container mt-4 mb-5">
-
-    <h2 class="fw-bold text-success">
-        Yeni Randevu Oluştur
-    </h2>
-
-    <p class="text-muted">
-        Evcil hayvanınız için uygun bir randevu seçin.
-    </p>
-
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
-
-            <form asp-action="Create" method="post">
-
-                <div asp-validation-summary="All"
-                     class="text-danger mb-3"></div>
-
-                <div class="mb-3">
-
-                    <label asp-for="PetId"
-                           class="form-label"></label>
-
-                    <select asp-for="PetId"
-                            asp-items="Model.Pets"
-                            class="form-select"
-                            required>
-
-                        <option value="">
-                            Evcil hayvan seçiniz
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label asp-for="ServiceId"
-                           class="form-label"></label>
-
-                    <select asp-for="ServiceId"
-                            asp-items="Model.Services"
-                            class="form-select"
-                            required>
-
-                        <option value="">
-                            Hizmet seçiniz
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label asp-for="VeterinarianId"
-                           class="form-label"></label>
-
-                    <select asp-for="VeterinarianId"
-                            asp-items="Model.Veterinarians"
-                            class="form-select"
-                            required>
-
-                        <option value="">
-                            Veteriner seçiniz
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="Date"
-                               class="form-label"></label>
-
-                        <input asp-for="Date"
-                               type="date"
-                               asp-format="{0:yyyy-MM-dd}"
-                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
-                               max="@DateTime.Today.AddDays(90).ToString("yyyy-MM-dd")"
-                               class="form-control"
-                               required />
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label asp-for="StartTime"
-                               class="form-label"></label>
-
-                        <select asp-for="StartTime"
-                                class="form-select"
-                                data-selected="@(Model.StartTime?.ToString("yyyy-MM-ddTHH:mm:ss"))"
-                                data-url="@Url.Action("Slots", "Appointments")"
-                                required>
-
-                            <option value="">
-                                Uygun saat seçiniz
-                            </option>
-
-                        </select>
-
-                        <small id="slotMessage"
-                               class="text-muted">
-                        </small>
-
-                    </div>
-
-                </div>
-
-                <div class="mb-4">
-
-                    <label asp-for="OwnerNotes"
-                           class="form-label"></label>
-
-                    <textarea asp-for="OwnerNotes"
-                              class="form-control"
-                              rows="4"
-                              maxlength="500"
-                              placeholder="Veterinere iletmek istediğiniz notlar">
-                    </textarea>
-
-                </div>
-
-                <div class="alert alert-info">
-                    Randevunuz oluşturulduktan sonra
-                    yönetici veya ilgili veterinerin
-                    onayına gönderilecektir.
-                </div>
-
-                <button type="submit"
-                        id="submitAppointment"
-                        class="btn btn-success"
-                        disabled>
-                    Randevu Talebi Oluştur
-                </button>
-
-                <a asp-action="Index"
-                   class="btn btn-outline-secondary">
-                    Vazgeç
-                </a>
-
-            </form>
-
-        </div>
-    </div>
-
-</div>
-
-@section Scripts {
-
-    <partial name="_ValidationScriptsPartial" />
-
-    <script>
-        const service = document.getElementById("ServiceId");
-        const veterinarian = document.getElementById("VeterinarianId");
-        const date = document.getElementById("Date");
-        const time = document.getElementById("StartTime");
-
-        const message =
-            document.getElementById("slotMessage");
-
-        const submit =
-            document.getElementById("submitAppointment");
-
-        let requestVersion = 0;
-
-        function updateSubmit() {
-            submit.disabled = !time.value || time.disabled;
-        }
-
-        async function loadSlots(restoreSelection = false) {
-
-            const version = ++requestVersion;
-
-            const previous = restoreSelection
-                ? time.dataset.selected
-                : "";
-
-            time.replaceChildren(
-                new Option("Uygun saat seçiniz", ""));
-
-            time.disabled = true;
-            updateSubmit();
-
-            if (!service.value ||
-                !veterinarian.value ||
-                !date.value) {
-
-                message.textContent =
-                    "Önce hizmet, veteriner ve tarih seçiniz.";
-
-                return;
-            }
-
-            message.textContent =
-                "Uygun saatler yükleniyor...";
-
-            const params = new URLSearchParams({
-                serviceId: service.value,
-                veterinarianId: veterinarian.value,
-                date: date.value
-            });
-
-            try {
-
-                const response = await fetch(
-                    time.dataset.url + "?" + params.toString()
-                );
-
-                if (!response.ok)
-                    throw new Error("Saatler alınamadı.");
-
-                const slots = await response.json();
-
-                if (version !== requestVersion)
-                    return;
-
-                slots.forEach(slot => {
-                    time.add(new Option(slot.text, slot.value));
-                });
-
-                time.disabled = slots.length === 0;
-
-                if (previous &&
-                    slots.some(s => s.value === previous)) {
-
-                    time.value = previous;
+<div class="page-intro"><a asp-action="Index">← Randevular</a><h1>@ViewData["Title"]</h1>
+<p>@(edit ? "Saat, hizmet, hekim, süre veya ücret değişirse randevu yeniden onaya gönderilir." : "Hayvanınızı ve hizmeti seçin, uygun saatlerden birini belirleyin.")</p></div>
+<form id="booking" asp-action="@(edit ? "Edit" : "Create")" asp-route-id="@Model.EditingId" method="post"
+    data-slots="@Url.Action("Slots")" data-doctors="@Url.Action("Doctors")" data-id="@Model.EditingId"
+    data-vet="@Model.VeterinarianId" data-time="@Model.StartTime?.ToString("yyyy-MM-ddTHH:mm:ss")">
+    <input type="hidden" asp-for="Version" />
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="row g-4"><div class="col-lg-8"><div class="panel">
+        <h2>Randevu bilgileri</h2>
+        <div class="row g-3">
+            <div class="col-sm-6">
+                @if (edit) {
+                    <span class="d-block fw-semibold mb-1">Evcil hayvan</span>
+                    <input asp-for="PetId" type="hidden"/>
+                    <p class="form-control bg-light" id="petName">@Model.Pets.FirstOrDefault(x => x.Value == Model.PetId.ToString())?.Text</p>
+                } else {
+                    <label asp-for="PetId"></label>
+                    <select asp-for="PetId" asp-items="Model.Pets" class="form-select" required><option value="">Hayvan seçin</option></select>
+                    @if (Model.Pets.Count == 0) { <a asp-controller="Pets" asp-action="Create">Önce bir hayvan ekleyin</a> }
                 }
-
-                message.textContent = slots.length === 0
-                    ? "Bu seçim için uygun randevu bulunamadı."
-                    : slots.length + " uygun saat bulundu.";
-
-                updateSubmit();
-
-            } catch (error) {
-
-                if (version !== requestVersion)
-                    return;
-
-                message.textContent =
-                    "Uygun saatler alınamadı. Tekrar deneyiniz.";
-
-                time.disabled = true;
-                updateSubmit();
-            }
-        }
-
-        service.addEventListener("change", () => loadSlots());
-        veterinarian.addEventListener("change", () => loadSlots());
-        date.addEventListener("change", () => loadSlots());
-        time.addEventListener("change", updateSubmit);
-
-        loadSlots(true);
-
-    </script>
+            </div>
+            <div class="col-sm-6"><label asp-for="ServiceId"></label><select asp-for="ServiceId" asp-items="Model.Services" required class="form-select"><option value="">Hizmet seçin</option></select></div>
+            <div class="col-sm-6"><label asp-for="VeterinarianId"></label><select asp-for="VeterinarianId" class="form-select" required><option value="">Önce hizmet seçin</option></select></div>
+            <div class="col-sm-6"><label asp-for="Date"></label><input type="date" asp-for="Date" asp-format="{0:yyyy-MM-dd}" class="form-control" required min="@DateTime.Today.ToString("yyyy-MM-dd")" max="@DateTime.Today.AddDays(90).ToString("yyyy-MM-dd")" /></div>
+        </div>
+        <fieldset class="my-4"><legend>Uygun saatler</legend><div id="slotStatus" role="status"></div><div class="time-grid" id="slotGrid"></div></fieldset>
+        <label asp-for="OwnerNotes"></label><textarea asp-for="OwnerNotes" class="form-control" rows="3" maxlength="500"></textarea>
+    </div></div><aside class="col-lg-4"><div class="panel summary"><h2>Randevu özeti</h2>
+        <dl id="bookingSummary" aria-live="polite"></dl>
+        <p class="small">Seçtiğiniz saatin uygunluğu kayıt sırasında tekrar kontrol edilir.</p>
+        <button class="btn btn-success w-100" id="book" disabled>@(edit ? "Değişiklikleri kaydet" : "Randevu talebi oluştur")</button>
+    </div></aside></div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/booking.js" asp-append-version="true"></script>
 }

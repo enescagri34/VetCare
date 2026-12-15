@@ -10,6 +10,21 @@
 *.userosscache
 *.sln.docstates
 *.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
+*.local.json
+*.local.http
+*.private.json
+*.pem
+*.key
+*.har
+*.postman_environment.json
+*.ndf
+TestResults/
+playwright-report/
+node_modules/
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs

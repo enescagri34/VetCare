@@ -1,0 +1,180 @@
+erDiagram
+    direction LR
+    Appointments {
+        int Id PK
+        int PetId FK
+        int VeterinarianId FK
+        int ServiceId FK
+        datetime2 StartTime
+        datetime2 EndTime
+        int DurationMinutes
+        decimal Price
+        int Status
+        nvarchar OwnerNotes "NULL"
+        nvarchar RejectionReason "NULL"
+        datetime2 CreatedAt
+        datetime2 UpdatedAt "NULL"
+    }
+    AspNetRoleClaims {
+        int Id PK
+        nvarchar RoleId FK
+        nvarchar ClaimType "NULL"
+        nvarchar ClaimValue "NULL"
+    }
+    AspNetRoles {
+        nvarchar Id PK
+        nvarchar Name "NULL"
+        nvarchar NormalizedName UK "NULL"
+        nvarchar ConcurrencyStamp "NULL"
+    }
+    AspNetUserClaims {
+        int Id PK
+        nvarchar UserId FK
+        nvarchar ClaimType "NULL"
+        nvarchar ClaimValue "NULL"
+    }
+    AspNetUserLogins {
+        nvarchar LoginProvider PK
+        nvarchar ProviderKey PK
+        nvarchar ProviderDisplayName "NULL"
+        nvarchar UserId FK
+    }
+    AspNetUserRoles {
+        nvarchar UserId PK, FK
+        nvarchar RoleId PK, FK
+    }
+    AspNetUsers {
+        nvarchar Id PK
+        nvarchar UserName "NULL"
+        nvarchar NormalizedUserName UK "NULL"
+        nvarchar Email "NULL"
+        nvarchar NormalizedEmail "NULL"
+        bit EmailConfirmed
+        nvarchar PasswordHash "NULL"
+        nvarchar SecurityStamp "NULL"
+        nvarchar ConcurrencyStamp "NULL"
+        nvarchar PhoneNumber "NULL"
+        bit PhoneNumberConfirmed
+        bit TwoFactorEnabled
+        datetimeoffset LockoutEnd "NULL"
+        bit LockoutEnabled
+        int AccessFailedCount
+        datetime2 CreatedAt
+        nvarchar FirstName
+        nvarchar LastName
+    }
+    AspNetUserTokens {
+        nvarchar UserId PK, FK
+        nvarchar LoginProvider PK
+        nvarchar Name PK
+        nvarchar Value "NULL"
+    }
+    Clinics {
+        int Id PK
+        nvarchar Name
+        nvarchar Address
+        nvarchar PhoneNumber "NULL"
+        nvarchar Email "NULL"
+        bit IsActive
+    }
+    ClinicWorkingHours {
+        int Id PK
+        int ClinicId FK
+        int DayOfWeek
+        time OpeningTime
+        time ClosingTime
+        bit IsClosed
+    }
+    ExaminationRecords {
+        int Id PK
+        int AppointmentId FK, UK
+        nvarchar Findings
+        nvarchar Diagnosis "NULL"
+        nvarchar Treatment "NULL"
+        nvarchar Recommendations "NULL"
+        date FollowUpDate "NULL"
+        datetime2 CreatedAt
+        datetime2 UpdatedAt "NULL"
+    }
+    Pets {
+        int Id PK
+        nvarchar Name
+        nvarchar Species
+        nvarchar Breed
+        date BirthDate
+        decimal Weight
+        nvarchar Gender "NULL"
+        nvarchar PhotoUrl "NULL"
+        nvarchar OwnerId FK
+        datetime2 CreatedAt
+    }
+    Services {
+        int Id PK
+        nvarchar Name
+        nvarchar Description "NULL"
+        int DurationMinutes
+        decimal Price
+        bit IsActive
+        int ClinicId FK
+    }
+    Specializations {
+        int Id PK
+        nvarchar Name
+        nvarchar Description "NULL"
+    }
+    VaccinationRecords {
+        int Id PK
+        int PetId FK
+        int VeterinarianId FK
+        nvarchar VaccineName
+        date VaccinationDate
+        date NextDoseDate "NULL"
+        nvarchar Notes "NULL"
+        datetime2 CreatedAt
+    }
+    VeterinarianAvailabilities {
+        int Id PK
+        int VeterinarianId FK
+        date Date
+        time StartTime
+        time EndTime
+        bit IsAvailable
+    }
+    Veterinarians {
+        int Id PK
+        nvarchar UserId FK, UK
+        int ClinicId FK
+        nvarchar Title "NULL"
+        nvarchar Biography "NULL"
+        bit IsActive
+    }
+    VeterinarianServices {
+        int VeterinarianId PK, FK
+        int ServiceId PK, FK
+    }
+    VeterinarianSpecializations {
+        int VeterinarianId PK, FK
+        int SpecializationId PK, FK
+    }
+    Pets ||..o{ Appointments : "PetId"
+    Veterinarians ||..o{ Appointments : "VeterinarianId"
+    Services ||..o{ Appointments : "ServiceId"
+    AspNetRoles ||..o{ AspNetRoleClaims : "RoleId"
+    AspNetUsers ||..o{ AspNetUserClaims : "UserId"
+    AspNetUsers ||..o{ AspNetUserLogins : "UserId"
+    AspNetUsers ||--o{ AspNetUserRoles : "UserId"
+    AspNetRoles ||--o{ AspNetUserRoles : "RoleId"
+    AspNetUsers ||--o{ AspNetUserTokens : "UserId"
+    Clinics ||..o{ ClinicWorkingHours : "ClinicId"
+    Appointments ||..o| ExaminationRecords : "AppointmentId"
+    AspNetUsers ||..o{ Pets : "OwnerId"
+    Clinics ||..o{ Services : "ClinicId"
+    Pets ||..o{ VaccinationRecords : "PetId"
+    Veterinarians ||..o{ VaccinationRecords : "VeterinarianId"
+    Veterinarians ||..o{ VeterinarianAvailabilities : "VeterinarianId"
+    AspNetUsers ||..o| Veterinarians : "UserId"
+    Clinics ||..o{ Veterinarians : "ClinicId"
+    Veterinarians ||--o{ VeterinarianServices : "VeterinarianId"
+    Services ||--o{ VeterinarianServices : "ServiceId"
+    Veterinarians ||--o{ VeterinarianSpecializations : "VeterinarianId"
+    Specializations ||--o{ VeterinarianSpecializations : "SpecializationId"

@@ -1,4 +1,8 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+document.querySelectorAll('.portal-nav a.nav-link').forEach(link => {
+    if (!link.hash && location.pathname === link.pathname) link.setAttribute('aria-current','page');
+});
+document.querySelectorAll('.table-responsive').forEach(container => {
+    container.tabIndex = 0;
+    container.setAttribute('role','region');
+    container.setAttribute('aria-label','Kayıt tablosu');
+});

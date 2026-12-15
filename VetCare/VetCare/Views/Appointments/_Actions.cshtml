@@ -15,6 +15,20 @@
         <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Randevulara dön</a>
     }
 
+    @if ((User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Member)) && VetCare.Services.AppointmentService.CanEdit(Model.Appointment))
+    {
+        <a class="btn btn-sm btn-outline-success" asp-action="Edit" asp-route-id="@id">Düzenle</a>
+    }
+    @if (User.IsInRole(RoleNames.Admin) && Model.Appointment.Status is AppointmentStatus.Cancelled or AppointmentStatus.Rejected)
+    {
+        <details>
+            <summary class="btn btn-sm btn-outline-danger">Kalıcı sil</summary>
+            <form asp-action="Delete" asp-route-id="@id" method="post" class="mt-2">
+                <p>Randevu kalıcı olarak silinecek. Bu işlem geri alınamaz.</p>
+                <button name="confirm" value="true" class="btn btn-danger btn-sm">Silmeyi onayla</button>
+            </form>
+        </details>
+    }
     @if (Model.Appointment.Status == AppointmentStatus.Completed)
     {
         @if (Model.HasExamination)

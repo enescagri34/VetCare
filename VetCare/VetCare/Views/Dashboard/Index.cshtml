@@ -1,0 +1,46 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = Model.IsVet ? "Hekim paneli" : "Üye paneli"; }
+<div class="intro-row"><div><p class="eyebrow">@ViewData["Title"]</p><h1>Merhaba, @Model.Name</h1></div>
+@if (Model.IsVet) {
+    <a class="btn btn-success" asp-controller="Availability" asp-action="Create">+ Müsaitlik ekle</a>
+} else {
+    <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-success" asp-controller="Pets" asp-action="Create">Hayvan ekle</a>
+    <a class="btn btn-success" asp-controller="Appointments" asp-action="Create">+ Randevu al</a></div>
+}
+</div>
+@if (!Model.IsVet) {
+    <h2>Hayvanlarım</h2>
+    <div class="tile-grid mb-4">
+    @foreach (var pet in Model.Pets) {
+        <a class="pet-link" asp-controller="Pets" asp-action="History" asp-route-id="@pet.Id"><img src="~/images/mark.svg" alt="" width="44" height="44" />
+            <div><strong>@pet.Name · @pet.Species</strong><small>Sağlık geçmişi →</small></div></a>
+    }
+    @if (Model.Pets.Count == 0) { <p>Başlamak için ilk hayvanınızı ekleyin.</p> }
+    </div>
+}
+<div class="dash-grid">
+@if (Model.IsVet) {
+    <section class="panel"><h2>Bugünkü randevular</h2><partial name="_Visits" model="Model.Today" /></section>
+    <section class="panel"><h2>Müsaitlik programım</h2>
+    @foreach (var slot in Model.Windows) { <div class="visit"><span>@slot.Date.ToString("dd.MM.yyyy")</span><b>@slot.Start.ToString("HH:mm") – @slot.End.ToString("HH:mm")</b></div> }
+    <a asp-controller="Availability" asp-action="Index">Programı yönet →</a></section>
+}
+<section class="panel"><h2>Yaklaşan randevular</h2><partial name="_Visits" model="Model.Upcoming"/></section>
+<section class="panel"><h2>Onay bekleyenler</h2><partial name="_Visits" model="Model.Pending"/></section>
+<section class="panel"><h2>@(Model.IsVet ? "Uyguladığım aşılar" : "Aşı takvimi")</h2>
+@if (!Model.Doses.Any()) { <p class="empty">Aşı kaydı bulunmuyor.</p> }
+@foreach (var dose in Model.Doses) {
+    <div class="visit"><span>@dose.Name · @dose.Description</span><div>@dose.Date?.ToString("dd.MM.yyyy")
+    @if (!Model.IsVet) { <small>@VetCare.Services.PetHistoryService.DoseStatus(dose.Date, DateOnly.FromDateTime(DateTime.Today))</small> }</div></div>
+}
+<a asp-controller="Vaccinations" asp-action="Index">Aşı kayıtları →</a></section>
+@if (Model.IsVet) {
+    <section class="panel"><h2>Tamamlanan randevular</h2><partial name="_Visits" model="Model.Completed" /></section>
+} else {
+    <section class="panel"><h2>Planlanan kontroller</h2>
+    @if (!Model.Checks.Any()) { <p class="empty">Planlanmış kontrol yok.</p> }
+    @foreach (var item in Model.Checks) {
+        <a class="visit" asp-controller="Pets" asp-action="History" asp-route-id="@item.PetId">@item.Name · @item.Description <span>@item.Date?.ToString("dd.MM.yyyy")</span></a>
+    }</section>
+}
+</div>

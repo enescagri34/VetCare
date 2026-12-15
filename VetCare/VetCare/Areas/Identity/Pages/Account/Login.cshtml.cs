@@ -69,15 +69,15 @@ public class LoginModel : PageModel
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        [Required]
-        [EmailAddress]
+        [Required(ErrorMessage = "Bu alan zorunludur.")]
+        [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
         public string Email { get; set; } = default!;
 
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        [Required]
+        [Required(ErrorMessage = "Bu alan zorunludur.")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = default!;
 
@@ -85,7 +85,7 @@ public class LoginModel : PageModel
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        [Display(Name = "Remember me?")]
+        [Display(Name = "Beni hatırla")]
         public bool RememberMe { get; set; }
     }
 
@@ -96,7 +96,7 @@ public class LoginModel : PageModel
             ModelState.AddModelError(string.Empty, ErrorMessage);
         }
 
-        returnUrl ??= Url.Content("~/");
+        returnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Content("~/");
 
         // Clear the existing external cookie to ensure a clean login process
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
@@ -108,15 +108,15 @@ public class LoginModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
     {
-        returnUrl ??= Url.Content("~/");
+        returnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl! : Url.Content("~/");
+        ReturnUrl = returnUrl;
 
         ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
 
         if (ModelState.IsValid)
         {
             // Eski geliştirme verisi taşınsa bile kısa demo parolasıyla giriş yapılamaz.
-            if (!_environment.IsDevelopment() &&
-                Input.Password.Length < _signInManager.Options.Password.RequiredLength)
+            if (!await AccountConfirmation.AllowsPasswordAsync(_signInManager, _environment, Input.Email, Input.Password.Length))
             {
                 ModelState.AddModelError(string.Empty, "E-posta veya parola hatalı.");
                 return Page();

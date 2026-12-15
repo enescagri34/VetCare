@@ -48,7 +48,7 @@ public class ConfirmEmailChangeModel : PageModel
         var result = await _userManager.ChangeEmailAsync(user, email, code);
         if (!result.Succeeded)
         {
-            StatusMessage = "Error changing email.";
+            StatusMessage = "Hata. E-posta değiştirilemedi.";
             return Page();
         }
 
@@ -57,12 +57,12 @@ public class ConfirmEmailChangeModel : PageModel
         var setUserNameResult = await _userManager.SetUserNameAsync(user, email);
         if (!setUserNameResult.Succeeded)
         {
-            StatusMessage = "Error changing user name.";
+            StatusMessage = "Hata. Kullanıcı adı değiştirilemedi.";
             return Page();
         }
 
         await _signInManager.RefreshSignInAsync(user);
-        StatusMessage = "Thank you for confirming your email change.";
+        StatusMessage = "E-posta değişikliğini doğruladınız.";
         return Page();
     }
 }

@@ -46,8 +46,8 @@ public class ResendEmailConfirmationModel : PageModel
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
-        [Required]
-        [EmailAddress]
+        [Required(ErrorMessage = "Bu alan zorunludur.")]
+        [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
         public string Email { get; set; } = default!;
     }
 
@@ -65,7 +65,7 @@ public class ResendEmailConfirmationModel : PageModel
         var user = await _userManager.FindByEmailAsync(Input.Email);
         if (user == null)
         {
-            ModelState.AddModelError(string.Empty, "Verification email sent. Please check your email.");
+            ModelState.AddModelError(string.Empty, "E-posta gönderimi yapılandırılmışsa gelen kutunuzu kontrol edin.");
             return Page();
         }
 
@@ -88,7 +88,7 @@ public class ResendEmailConfirmationModel : PageModel
             "Confirm your email",
             $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
 
-        ModelState.AddModelError(string.Empty, "Verification email sent. Please check your email.");
+        ModelState.AddModelError(string.Empty, "E-posta gönderimi yapılandırılmışsa gelen kutunuzu kontrol edin.");
         return Page();
     }
 }

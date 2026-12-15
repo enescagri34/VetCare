@@ -1,147 +1,27 @@
-﻿@model VetCare.ViewModels.AdminDashboardViewModel
-
+@model AdminOverview
 @{
-    ViewData["Title"] = "Yönetim Paneli";
+    ViewData["Title"] = "Genel bakış";
+    var counts = Model.Counts;
+    var stats = new[] { ("Kullanıcı", Model.Users), ("Veteriner", Model.Doctors), ("Evcil hayvan", Model.Pets),
+        ("Hizmet", Model.Services), ("Aşı kaydı", Model.Vaccines), ("Muayene", Model.Exams) };
 }
-
-<div class="container mt-4 mb-5">
-
-    <div class="mb-4">
-        <h1 class="fw-bold text-success">
-            VetCare Yönetim Paneli
-        </h1>
-
-        <p class="text-muted">
-            Kliniğinizin genel durumunu buradan takip edebilirsiniz.
-        </p>
-    </div>
-
-    <div class="row g-3">
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Toplam Kullanıcı</h6>
-                    <h2 class="fw-bold text-primary">
-                        @Model.TotalUsers
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Veterinerler</h6>
-                    <h2 class="fw-bold text-success">
-                        @Model.TotalVeterinarians
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Evcil Hayvanlar</h6>
-                    <h2 class="fw-bold text-info">
-                        @Model.TotalPets
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Hizmetler</h6>
-                    <h2 class="fw-bold text-success">
-                        @Model.TotalServices
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Toplam Randevu</h6>
-                    <h2 class="fw-bold">
-                        @Model.TotalAppointments
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Bekleyen Randevular</h6>
-                    <h2 class="fw-bold text-warning">
-                        @Model.PendingAppointments
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Onaylanan Randevular</h6>
-                    <h2 class="fw-bold text-primary">
-                        @Model.ApprovedAppointments
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Tamamlanan Randevular</h6>
-                    <h2 class="fw-bold text-success">
-                        @Model.CompletedAppointments
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Reddedilen Randevular</h6>
-                    <h2 class="fw-bold text-danger">
-                        @Model.RejectedAppointments
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">Aşı Kayıtları</h6>
-                    <h2 class="fw-bold text-info">
-                        @Model.TotalVaccinations
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-12 col-lg-6">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h6 class="text-muted">
-                        Tamamlanan Hizmetlerin Toplam Bedeli
-                    </h6>
-
-                    <h2 class="fw-bold text-success">
-                        @Model.TotalRevenue.ToString("N2") ₺
-                    </h2>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
+<div class="intro-row"><div><p class="eyebrow">Klinik yönetimi</p><h1>Genel bakış</h1></div>
+<a class="btn btn-success" asp-controller="Appointments" asp-action="Create">+ Yeni randevu</a></div>
+<div class="metrics">
+@foreach (var (label,value) in stats) { <div><span>@label</span><strong>@value</strong></div> }
+</div>
+<div class="dash-grid">
+<section class="panel"><h2>Randevu dağılımı</h2>
+@foreach (var state in Enum.GetValues<AppointmentStatus>()) {
+    var total = counts.GetValueOrDefault(state);
+    <div class="distribution"><span>@AppointmentViewModel.StatusBadge(state).Text</span><progress aria-label="@AppointmentViewModel.StatusBadge(state).Text" max="@Math.Max(counts.Values.Sum(),1)" value="@total"></progress><b>@total</b></div>
+}
+</section>
+<section class="panel"><h2>Hizmete göre randevu</h2>
+@foreach (var group in Model.Popular) { <div class="visit"><span>@group.Name</span><b>@group.Count</b></div> }
+<div class="money">Tamamlanan hizmet bedeli <strong>@Model.CompletedValue.ToString("N2") ₺</strong><small>Tahsilat bilgisi tutulmaz.</small></div>
+</section>
+<section class="panel"><h2>Onay bekleyenler</h2><partial name="_Visits" model="Model.Pending" /></section>
+<section class="panel"><h2>Yaklaşan randevular</h2><partial name="_Visits" model="Model.Upcoming" /></section>
+<section class="panel"><h2>Son güncellenen randevular</h2><partial name="_Visits" model="Model.Latest" /></section>
 </div>

@@ -1,10 +1,42 @@
 # VetCare geliştirme durumu
 
-**15 Aralık 2026 · Adım 16 tamamlandı**
+**15 Aralık 2026 · Adım 17 yerel geliştirme ve doğrulama tamamlandı. Teslim kullanıcı kontrolünde.**
 
-Adım 15 onaylandı. Adım 17 için kullanıcı onayı bekleniyor. Teslim tarihi 18 Aralık 2026.
+Adım 16 onaylandı. Bu sürüm [proje raporunu](README.md), [gereksinim denetimini](docs/REQUIREMENTS_CHECKLIST.md), [son test ve teslim listesini](docs/FINAL_CHECKLIST.md), [savunma rehberini](docs/DEFENSE_GUIDE.md) ve [doldurulmuş SABİS şablonunu](SABIS.txt) içerir. Son tarih 18 Aralık 2026.
 
-## Tamamlanan
+## Adım 17 sonuçları
+
+- Randevu için Admin ve sahip Member düzenlemesi, yeniden onay, eski form sürümü ve süre kontrolü eklendi. Kalıcı silme yalnız Admin için, muayenesiz iptal veya ret kaydında POST, CSRF ve açık onayla çalışıyor. İptal mekanizması korundu.
+- Açık Development değerlendirme profili yerel yapılandırma kullanıyor. Testler eski işaretsiz öğrenci hesabını, kapalı profili, Production ve tekrar seed davranışını içeriyor. Kullanıcının gerçek hesap ayarları değiştirilmedi.
+- Ana sayfa, yönetici, üye ve hekim panelleri veri tabanından besleniyor. Ortak logo, favicon, çizim, menüler, takvim kartları, Türkçe hesap yönetimi ve hata görünümleri eklendi.
+- Debug ve Release 0 hata, 0 uyarı. Her iki xUnit koşusunda 132 eski + 18 yeni = **150 geçen, 0 başarısız, 0 atlanan**. NuGet doğrudan ve geçişli taramasında bilinen açık raporlanmadı.
+- Temiz klasör ve ayrı SQL Server LocalDB üzerinde kurulum, 2 migration, 3 rol, giriş ve kayıt, HTTPS, 24 işlemli API ve 3 araçlı yerel MCP doğrulandı. Bekleyen model değişikliği yok. VetCareDb sıfırlanmadı.
+- Chrome’da 49 ekran/rol birleşimi 375, 768, 1024 ve 1440 px genişlikte kontrol edildi. Fiziksel cihaz denenmedi. 24 yeni ve 7 korunmuş görüntü var. [ER diyagramı](docs/diagrams/erd.svg) 19 tabloyu ve 22 FK’yi gösteriyor.
+- Eski bir Git sürümünde kaldırılmış demo parolası karşılaştırması bulundu. Güncel kaynakta sabit değer yok. Yalnız ayrı yerel değerlendirme hesabı kullanılmalı. Tam OAuth 2.1, üretim altyapısı, e-posta teslimi ve yük testi kapsamı açık.
+- Geçici veritabanları ve kimlik bilgileri kaldırıldı. Otomatik onay denetimi depo dışındaki geçici dizinin topluca silinmesini engelledi. Kalan araç ve önizlemeler son kontrol listesinde açıklandı.
+
+## Adım 17 dosya dökümü
+
+Kaynak dosya yolları `VetCare/VetCare` altındadır. Aynı dizindeki toplu görünüm değişiklikleri gruplanmıştır.
+
+| Durum | Dosyalar |
+| --- | --- |
+| Yeni sunucu ve test | `Controllers/DashboardController.cs`, `Services/DashboardService.cs`, `Data/TurkishIdentityErrors.cs`, `ViewModels/PortalViewModels.cs`, `../VetCare.Tests/FinalTests.cs` |
+| Yeni arayüz | `Views/Dashboard/Index.cshtml`, `Views/Shared/_Brand.cshtml`, `Views/Shared/_Visits.cshtml`, `wwwroot/images/mark.svg`, `wwwroot/images/friends.svg`, `wwwroot/js/booking.js` |
+| Düzenlenen sunucu | `Program.cs`, `Data/AccountConfirmation.cs`, `Data/DbInitializer.cs`, `Services/AppointmentService.cs`, `Models/Clinic.cs`, `Models/Specialization.cs`, `ViewModels/AppointmentFormViewModel.cs` ve `../VetCare.Tests/AppointmentFixture.cs` |
+| Düzenlenen controller | `Controllers` içinde Admin, Appointments, Home, Pets ve Api/AuthApi |
+| Düzenlenen görünümler | `Views` içinde Admin/Index, Home/Index ve Privacy, Appointments/Create ve _Actions, Pets/Index, Vaccinations/Form, Veterinarians/Form, _ViewImports, Shared altındaki Error, _AdminLayout, _Layout, _LoginPartial ve _ExaminationFields |
+| Ortak stil ve hesap ekranları | `wwwroot/css/site.css`, `wwwroot/css/admin.css`, `wwwroot/js/site.js`, `Areas/Identity/Pages/Account` ve Manage içindeki Razor sayfaları, metinler ve doğrulama mesajları |
+| Kaldırılan | Kullanılmayan `ViewModels/AdminDashboardViewModel.cs` ve eski `Views/Shared/_Layout.cshtml.css` |
+| Depo kökü | Güncellenen `README.md`, `DEVELOPMENT_STATUS.md`, `.gitignore`. Yeni `SABIS.txt`, `docs/REQUIREMENTS_CHECKLIST.md`, `docs/FINAL_CHECKLIST.md`, `docs/DEFENSE_GUIDE.md`, `docs/diagrams` içindeki erd.mmd, erd.svg, architecture.svg ve `docs/screenshots` içindeki 24 yeni PNG |
+
+## Açık teslim adımları
+
+Public depo ve ilk README doğrulandı. `main` dalında `b72f562` itibarıyla 18 commit ve 9 farklı gün var. Onuncu gün için 16 veya 17 Aralık’ta gerçek çalışmanın kaydedilmesi gerekiyor. Sahte tarih veya geçmiş değişikliği yapılmadı. Dosyalar yerelde. Staging, commit, push ve SABİS yüklemesi yapılmadı. Kullanıcı onayı bekleniyor.
+
+## Arşiv · Adım 16 MCP
+
+Aşağıdaki sonuçlar önceki aşamanın ölçümleridir.
 
 ### MCP sunucusu
 
@@ -61,27 +93,6 @@ Uygulama yolları `VetCare/VetCare/` klasörüne göredir.
 | Yeni belgeler | Kökten `docs/mcp/README.md`, `docs/mcp/client-config.example.json`, `docs/mcp/tool-examples.md`, `docs/screenshots/mcp/` altında 7 PNG |
 | Güncellenen uygulama | `Program.cs`, `VetCare.csproj`, `Controllers/Api/AppointmentsApiController.cs`, `Services/AppointmentService.cs`, `Services/AppointmentResult.cs`, `Services/PetHistoryService.cs`, `Views/Vaccinations/Index.cshtml` |
 | Güncellenen test ve belgeler | `../VetCare.Tests/AppointmentFixture.cs`, kökte `README.md` ve `DEVELOPMENT_STATUS.md` |
-
-## Devam eden
-
-Adım 16 kullanıcı incelemesinde. Dal `main`, HEAD ve yerel `origin/main` son kaydı `424886c`. Adım 15 değişiklikleri başlangıçta çalışma ağacındaydı. Adım 16'da 13 yeni dosya ve 10 mevcut dosya üzerinde çalışma var. İki aşama birlikte Git'te 26 yeni ve 13 değiştirilmiş dosya gösteriyor. Staging, commit veya push yapılmadı.
-
-**Önerilen commit mesajı**
-
-`Implement secure MCP server with appointment and vaccination tools and integration tests`
-
-## Bekleyen
-
-- Adım 17 — Frontend, final testler, dokümantasyon ve teslim hazırlığı için onay bekleniyor.
-- Yerel geçmişte 17 commit ve 8 farklı gün var. 10 günlük koşul için iki ayrı günde daha gerçek çalışma commit'i gerekli. Geriye dönük kayıt oluşturulmadı.
-
-## Doğrulanmamış noktalar ve kalan riskler
-
-- Ayrı ödev yönergesi bulunamadı. Ek CRUD, teslim veya uzak MCP gereksinimleri bağımsız doğrulanamadı.
-- Yerel Identity Bearer bileti aynı VetCare uygulamasında paylaşılır. Tam MCP OAuth 2.1, keşif, ayrı audience ve uzak istemci dağıtımı uygulanmadı. İstemci yazma öncesi açık kullanıcı onayı almalıdır. Sunucu ayrı bir onay ekranı sunmaz.
-- Yük testi, üretim TLS dağıtımı, hız sınırı ve e-posta teslimi doğrulanmadı. Klinik ve SQL sunucusu saatleri uyumlu olmalıdır. Aşı tarihleri kayıt bazında gösterilir. Tıbbi karar üretilmez.
-- Geçici veritabanları, oturum bilgileri ve yardımcı test betikleri kaldırıldı. Otomatik güvenlik denetimi geçici klasörün topluca silinmesini engelledi. Depo dışında `%TEMP%\VetCare-Mcp16-20ea386b` altında yerel Inspector bağımlılıkları ve örnek çıktı kopyaları kaldı.
-- Önceki 14. adım raporu `424886c` kaydında korunur. Aşağıdaki Adım 15 özeti o aşamanın derleme ve test sayılarını içerir.
 
 ## Arşiv · Adım 15 REST API
 

@@ -1,8 +1,51 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Ana sayfa";
+    var vet = User.IsInRole(RoleNames.Veterinarian);
+    var booking = vet ? Url.Action("Index","Dashboard") : Url.Action("Create","Appointments");
+    var link = User.Identity?.IsAuthenticated == true ? booking : Url.Page("/Account/Login", new { area="Identity", returnUrl=booking });
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero">
+    <div><p class="eyebrow">@(Model.Clinic?.Name ?? "VetCare")</p>
+        <h1>Patili dostunuzun<br /><em>sağlığı için.</em></h1>
+        <p>VetCare ile randevunuzu planlayın, aşı takvimini ve muayene kayıtlarını tek yerden takip edin.</p>
+        <div class="d-flex flex-wrap gap-2"><a href="@link" class="btn btn-success btn-lg">@(vet ? "Hekim paneline git" : "Randevu al") <span aria-hidden="true">→</span></a>
+        <a class="btn btn-lg btn-outline-success" href="#hizmetler">Hizmetleri incele</a></div>
+    </div>
+    <img src="~/images/friends.svg" width="560" height="460" alt="Yan yana oturan kedi ve köpek çizimi" />
+</section>
+<section class="home-section" id="hizmetler">
+    <p class="eyebrow">Klinikte</p><h2>Hizmetlerimiz</h2>
+    <div class="tile-grid">
+    @foreach (var s in Model.Services) {
+        <article class="panel offering"><span>@s.DurationMinutes dk</span><h3>@s.Name</h3><p>@s.Description</p>
+        <strong>@s.Price.ToString("N2",culture) ₺</strong></article>
+    }
+    @if (!Model.Services.Any()) { <p>Henüz yayımlanmış hizmet bulunmuyor.</p> }
+    </div>
+</section>
+<section class="home-section" id="hekimler">
+    <p class="eyebrow">Ekibimiz</p><h2>Veteriner hekimler</h2>
+    <div class="tile-grid">
+    @foreach (var d in Model.Doctors) {
+        <article class="panel doctor"><div class="initial" aria-hidden="true">@d.Name.FirstOrDefault()</div><div><h3>@d.Name</h3><p>@d.Title</p>
+        <small>@string.Join(" · ",d.Specialties)</small></div></article>
+    }
+    @if (!Model.Doctors.Any()) { <p>Yayımlanmış hekim profili bulunmuyor.</p> }
+    </div>
+</section>
+<section class="home-section steps" id="surec"><h2>Nasıl çalışır?</h2>
+<div class="tile-grid"><div><small>01</small><h3>Hayvanınızı ekleyin</h3><p>Üye olun ve hayvanınızın bilgilerini kaydedin.</p></div>
+<div><small>02</small><h3>Uygun saati seçin</h3><p>Hizmet, hekim ve tarihi seçip talep gönderin.</p></div>
+<div><small>03</small><h3>Onayı takip edin</h3><p>Panelinizden randevuyu ve bakım tarihlerini izleyin.</p></div></div></section>
+<section id="iletisim" class="home-section dash-grid">
+<div><p class="eyebrow">İletişim</p><h2>@(Model.Clinic?.Name ?? "Klinik")</h2>
+@if (Model.Clinic is { } c) { <p>@c.Address</p><p><a href="tel:@c.PhoneNumber">@c.PhoneNumber</a></p><p><a href="mailto:@c.Email">@c.Email</a></p> }
+else { <p>Klinik bilgileri henüz yayımlanmadı.</p> }</div>
+<div><h2>Çalışma saatleri</h2>
+@foreach (var h in Model.Hours) {
+    <div class="visit"><span>@culture.DateTimeFormat.GetDayName(h.DayOfWeek)</span><b>@(h.IsClosed ? "Kapalı" : $"{h.OpeningTime:HH:mm} – {h.ClosingTime:HH:mm}")</b></div>
+}
+@if (Model.Hours.Count == 0) { <p>Çalışma saatleri henüz tanımlanmadı.</p> }
+</div></section>

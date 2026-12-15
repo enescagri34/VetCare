@@ -1,0 +1,17 @@
+@model IReadOnlyList<VisitRow>
+@if (Model.Count == 0) { <p class="empty">Gösterilecek randevu yok.</p> }
+@foreach (var item in Model)
+{
+    var badge = AppointmentViewModel.StatusBadge(item.Status);
+    <div class="visit">
+        <a asp-controller="Appointments" asp-action="Details" asp-route-id="@item.Id">
+            <strong>@item.Pet · @item.Service</strong>
+            <small>@item.Start.ToString("dd.MM.yyyy · HH:mm")</small>
+        </a>
+        @if (item.Status == AppointmentStatus.Completed && (User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Veterinarian)))
+        {
+            <a class="btn btn-sm btn-outline-success" asp-controller="Examinations" asp-action="@(item.Examined ? "Details" : "Create")" asp-route-id="@item.Id">@(item.Examined ? "Muayene" : "Muayene ekle")</a>
+        }
+        else { <span class="badge @badge.Css">@badge.Text</span> }
+    </div>
+}

@@ -1,13 +1,13 @@
 @model ExaminationRecord
 <dl class="row text-break">
     <dt class="col-sm-4">Bulgular</dt>
-    <dd class="col-sm-8" style="white-space: pre-line">@Model.Findings</dd>
+    <dd class="col-sm-8 exam-text">@Model.Findings</dd>
     <dt class="col-sm-4">Tanı</dt>
-    <dd class="col-sm-8" style="white-space: pre-line">@(Model.Diagnosis ?? "—")</dd>
+    <dd class="col-sm-8 exam-text">@(Model.Diagnosis ?? "—")</dd>
     <dt class="col-sm-4">Tedavi</dt>
-    <dd class="col-sm-8" style="white-space: pre-line">@(Model.Treatment ?? "—")</dd>
+    <dd class="col-sm-8 exam-text">@(Model.Treatment ?? "—")</dd>
     <dt class="col-sm-4">Öneriler</dt>
-    <dd class="col-sm-8" style="white-space: pre-line">@(Model.Recommendations ?? "—")</dd>
+    <dd class="col-sm-8 exam-text">@(Model.Recommendations ?? "—")</dd>
     <dt class="col-sm-4">Kontrol tarihi</dt>
     <dd class="col-sm-8">@(Model.FollowUpDate?.ToString("dd.MM.yyyy") ?? "—")</dd>
 </dl>
