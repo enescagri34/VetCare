@@ -6,7 +6,7 @@
 
 **Proje raporu · 16 Aralık 2026**
 
-[Teknik denetim](docs/REQUIREMENTS_CHECKLIST.md) · [REST API](docs/api/README.md) · [MCP](docs/mcp/README.md) · [Savunma ve demo](docs/DEFENSE_GUIDE.md) · [Son kontroller](docs/FINAL_CHECKLIST.md)
+[Gereksinim matrisi](docs/REQUIREMENTS_CHECKLIST.md) · [REST API](docs/api/README.md) · [MCP](docs/mcp/README.md) · [Kod ve demo rehberi](docs/DEFENSE_GUIDE.md) · [Teknik doğrulama raporu](docs/FINAL_CHECKLIST.md)
 
 ## 1. Proje tanıtımı
 
@@ -210,7 +210,7 @@ Aşağıdaki satırlar ilk Inspector oturumunda kullanılan `arguments` alanlar�
 | ![Müsait saatler](docs/screenshots/mcp/03-available-slots.png) | ![Aşı takvimi](docs/screenshots/mcp/04-vaccination-schedule.png) |
 | ![Başarılı yazma](docs/screenshots/mcp/05-create-appointment.png) | ![Aynı saatte çakışma](docs/screenshots/mcp/06-conflict-error.png) |
 
-[İlk çağrının MVC karşılığı](docs/screenshots/mcp/07-appointment-in-mvc.png). İlk yedi görüntü özgün oturumu korur. Adım 17’de ayrı temiz kurulumda Inspector CLI, Misket için 18 Aralık 2026 saat 11.00’de yeni bir kayıt oluşturdu. [Yeni arayüzdeki 6 numaralı kayıt](docs/screenshots/mcp-appointment.png) bu ikinci oturuma aittir.
+[İlk çağrının MVC karşılığı](docs/screenshots/mcp/07-appointment-in-mvc.png). İlk yedi görüntü özgün oturumu korur. Ayrı bir temiz kurulumda Inspector CLI, Misket için 18 Aralık 2026 saat 11.00’de yeni bir kayıt oluşturdu. [Yeni arayüzdeki 6 numaralı kayıt](docs/screenshots/mcp-appointment.png) bu ikinci oturuma aittir.
 
 ## 24. Ortak servis mimarisi
 
@@ -316,7 +316,7 @@ Remove-Item Env:ConnectionStrings__DefaultConnection
 
 ## 29. Otomatik test sonuçları
 
-16 Aralık 2026’da GitHub’dan klonlanan `a8cdaf2` sürümünün Debug ve Release koşularının her birinde **150 başarılı, 0 başarısız, 0 atlanan**. Önceki 132 test korundu. [FinalTests](VetCare/VetCare.Tests/FinalTests.cs) 18 senaryo ekledi. Debug ve Release derlemeleri 0 hata, 0 uyarı ile bitti.
+16 Aralık 2026’da Debug ve Release yapılandırmalarının her birinde **150 test geçti, 0 test başarısız oldu, 0 test atlandı**. İki derleme de 0 hata ve 0 uyarıyla tamamlandı. [FinalTests](VetCare/VetCare.Tests/FinalTests.cs) randevu düzenleme, silme, yetki ve değerlendirme hesabı dahil 18 senaryoyu kapsar.
 
 | Alan | Geçen test |
 | --- | ---: |
@@ -326,7 +326,7 @@ Remove-Item Env:ConnectionStrings__DefaultConnection
 | Güvenlik sınırları | 4 |
 | REST | 42 |
 | MCP ve MCP servisleri | 39 |
-| Adım 17 | 18 |
+| Düzenleme, silme ve erişim denetimleri (FinalTests) | 18 |
 
 ```powershell
 dotnet build VetCare/VetCare.slnx -c Debug
@@ -353,4 +353,4 @@ Tek klinik ve yerel klinik saati varsayılır. Yük testi, fiziksel mobil cihazl
 
 Enes Çağrı Çalışkan · b241210088 · 2-A · [GitHub deposu](https://github.com/enescagri34/VetCare)
 
-[Geliştirme durumu](DEVELOPMENT_STATUS.md) · [Savunma rehberi](docs/DEFENSE_GUIDE.md) · [Üç satırlık SABİS şablonu](SABIS.txt)
+[SABİS teslim dosyası](SABIS.txt)

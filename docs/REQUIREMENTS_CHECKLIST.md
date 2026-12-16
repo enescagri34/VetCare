@@ -1,10 +1,10 @@
-# VetCare gereksinim denetimi
+# VetCare gereksinim matrisi
 
-**15 Aralık 2026** · Başlangıç sürümü `b72f562`. Kapsam, kullanıcının aktardığı ödev yönergesidir. Depoda ayrı bir resmî yönerge dosyası bulunmadı.
+**16 Aralık 2026 · Doğrulanan sürüm `2305e63`**
 
-Frontend çalışmasından önce yapılan ilk incelemede 132 test geçti. Randevuda durum geçişleri vardı. Gerçek düzenleme ve fiziksel silme, açık değerlendirme profili, iki kişisel panel ve rapor eksikti. Diğer CRUD işlemlerinin bazıları yalnız kodda görülebildiğinden tarayıcı doğrulamasına kadar açık bırakıldı. Aşağıdaki tablo uygulama sonrasındaki sonucu gösterir.
+[Uygulama kaynakları](../VetCare/VetCare), [test projesi](../VetCare/VetCare.Tests) ve [teknik doğrulama raporu](FINAL_CHECKLIST.md) gereksinimlerin nasıl karşılandığını gösterir. İki derleme yapılandırmasında da 150 test geçti. Canlı OpenAPI belgesinde 24 HTTP işlemi sayıldı ve Inspector üzerinden 3 MCP aracı çalıştırıldı.
 
-Z zorunlu, İ isteğe bağlı. Durumlar **Tamamlandı**, **Kısmen tamamlandı**, **Eksik**, **Doğrulanamadı**, **Kapsam dışı**. Controller adlarında Controller son eki, görünüm adlarında Views ve cshtml kısaltılmıştır. Kimlik ekranları Razor Pages kullanır. Uygulama [kaynakları](../VetCare/VetCare), [testler](../VetCare/VetCare.Tests) ve [doğrulama koşulları](FINAL_CHECKLIST.md) birlikte okunmalıdır.
+**Z** zorunlu, **İ** isteğe bağlı gereksinimi belirtir. Tablolarda controller adlarının `Controller` son eki ile görünüm yollarındaki `Views/` ve `.cshtml` bölümleri kısaltılmıştır. Kimlik ekranları Razor Pages kullanır.
 
 ## Uygulama ve iş kuralları
 
@@ -14,7 +14,7 @@ Z zorunlu, İ isteğe bağlı. Durumlar **Tamamlandı**, **Kısmen tamamlandı**
 | EF Core Code First, SQL Server ve migration | Z | Tamamlandı | Program | ApplicationDbContext | — | AppointmentFixture, EF CLI | Boş LocalDB, iki migration, model farkı yok | — |
 | LINQ | Z | Tamamlandı | CatalogApi, Admin | DashboardService | Admin/Index | PublicCatalogFiltersServicesAndPaginates | [Filtreyle tek sonuç](screenshots/rest-request.png) | — |
 | Identity, üye kaydı, üç rol | Z | Tamamlandı | Register, Login | UserManager, DbInitializer | Account | Tarayıcı ve SafeguardTests | 3 rol, Admin girişi, Member kaydı, hekim girişi | — |
-| Yerel değerlendirme yöneticisi | Z | Tamamlandı | Login, AuthApi | AccountConfirmation, DbInitializer | Login | EvaluationProfileRequiresExplicitDevelopmentSwitch | Test e-postası ve rastgele kısa parola ile açık profil, kapalı profil, Production, işaretsiz eski kullanıcı ve tekrar başlatma | Gerçek bilgiler yalnız değerlendirme bilgisayarında girilecek |
+| Yerel değerlendirme yöneticisi | Z | Tamamlandı | Login, AuthApi | AccountConfirmation, DbInitializer | Login | EvaluationProfileRequiresExplicitDevelopmentSwitch | Yönergedeki hesapla HTTPS üzerinden Admin paneline erişildi. Kapalı profil, Production ve eski hesap koşulları otomatik testlerle denetlendi | — |
 | Rol ve sahiplik | Z | Tamamlandı | Pets, Appointments, Examinations | PetHistoryService, AppointmentService | Details, History | MvcEnforcesAccessAndAntiforgery, MembersHaveReadOnlyAccessToTheirPets | Yabancı kayıt gizlendi, yetkisiz yazma reddedildi | — |
 | Tek klinik ve saatleri | Z | Tamamlandı | Clinic, ClinicHours | ApplicationDbContext | Index | MVC POST, haftalık takvim ve randevu | [Ana sayfa](screenshots/home.png), açık günde saat üretimi | — |
 | Çoklu klinik CRUD | İ | Kapsam dışı | Clinic | Tek klinik | Clinic/Index | — | Yönerge tek klinik kabul ediyor | — |
@@ -48,11 +48,13 @@ Z zorunlu, İ isteğe bağlı. Durumlar **Tamamlandı**, **Kısmen tamamlandı**
 
 ## Belgeler ve teslim
 
-| Gereksinim | Tür | Durum | Controller | Servis | View | İlgili test | Kanıt | Eksik işlem |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rapor, ER, gerçek görseller | Z | Tamamlandı | — | EF, SQL kataloğu | — | SVG ve bağlantı denetimi | [32 bölüm](../README.md), [19 tablo](diagrams/erd.svg), 31 PNG | Uzak kopyaya aktarım bekliyor |
-| Savunma hazırlığı | Z | Tamamlandı | — | — | — | Dosya ve metot eşleştirmesi | [36 soru ve 10 dakika](DEFENSE_GUIDE.md) | Sunum provası öğrenciye ait |
-| Public GitHub ve ilk README | Z | Tamamlandı | — | — | — | GitHub metadata, git ls-tree | [Public depo](https://github.com/enescagri34/VetCare), c96451f | — |
-| En az 10 commit, 10 farklı gün | Z | Kısmen tamamlandı | — | — | — | git log | 18 commit, 7–15 Aralık arasında 9 gün | Bir gerçek farklı gün |
-| Üç satırlık SABİS TXT | Z | Tamamlandı | — | — | — | Satır ve değer kontrolü | [Doldurulmuş şablon](../SABIS.txt) | Son kontrol |
-| GitHub’a son aktarım ve SABİS’e yükleme | Z | Eksik | — | — | — | Git durumu | Yerel değişiklikler, yükleme yapılmadı | Kullanıcı onayıyla commit ve push, öğrenci tarafından TXT yükleme |
+| Gereksinim | Durum | Kanıt |
+| --- | --- | --- |
+| Akademik rapor ve diyagramlar | Tamamlandı | [32 bölümlük rapor](../README.md), [ER diyagramı](diagrams/erd.svg) ve [mimari diyagram](diagrams/architecture.svg) |
+| Gerçek ekran görüntüleri | Tamamlandı | [24 uygulama ve entegrasyon görüntüsü](screenshots) ile [7 MCP Inspector görüntüsü](screenshots/mcp) olmak üzere 31 PNG |
+| Teknik anlatım ve canlı demo | Tamamlandı | [Kaynak kod, kurulum ve demo rehberi](DEFENSE_GUIDE.md). Üç rol, randevu çakışması, REST ve MCP akışları doğrulandı. |
+| Herkese açık GitHub deposu ve ilk README | Tamamlandı | [VetCare](https://github.com/enescagri34/VetCare) deposunun ilk commit’i `c96451f` içinde README.md bulunuyor. |
+| En az 10 commit ve 10 farklı gün | Tamamlandı | `2305e63` itibarıyla 7–16 Aralık 2026 arasında 20 commit ve 10 farklı commit günü |
+| GitHub’da yayımlanan sürüm | Doğrulandı | `main` ve `origin/main` için son doğrulanmış commit `2305e63` |
+| SABİS dosyasının hazırlanması | Tamamlandı | [SABIS.txt](../SABIS.txt) öğrenci numarası, ad soyad ve depo adresini üç satırda içeriyor. |
+| SABİS’e yükleme | Bekliyor | Dosya henüz yüklenmedi. Son teslim tarihi 18 Aralık 2026. |

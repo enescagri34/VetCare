@@ -1,28 +1,26 @@
-# VetCare savunma rehberi
+# VetCare teknik rehberi ve canlı demo
 
-**Ana anlatım.** Bir üyenin Misket için kliniğin açık olduğu bir sonraki gün saat 10.00’a 30 dakikalık muayene aldığını düşün. Formdaki seçimler hangi veritabanı kaydını değiştiriyor, kimin değiştirebildiği nerede kontrol ediliyor, aynı saati ikinci kişi isterse ne oluyor? Bu üç sorunun yanıtını kodda göster.
+[Proje raporu](../README.md) · [Gereksinim matrisi](REQUIREMENTS_CHECKLIST.md) · [Teknik doğrulama raporu](FINAL_CHECKLIST.md)
 
-[Proje raporu](../README.md) · [Gereksinimler](REQUIREMENTS_CHECKLIST.md) · [Gerçek MCP oturumu](mcp/tool-examples.md)
+## 1. Kaynak kod ve işlem akışı
 
-## 1. Kodu izleme haritası
-
-Bağlantılar doğrudan kaynak dosyalara gider. Şu kısa parçaları editörde arat. Bazıları tek bir ifade veya özniteliktir. Çevresindeki yetki ve hata yollarını da incele.
+Bu bölüm bir randevu isteğinin MVC, REST veya MCP üzerinden alınmasından SQL’e kaydedilmesine kadar kullanılan sınıfları ve denetimleri gösterir.
 
 ### İstekten ekrana
 
-| Konu | Dosya ve kod parçası | Savunmada anlatılacak davranış |
+| Konu | Dosya ve kod parçası | Uygulama davranışı |
 | --- | --- | --- |
 | MVC | [Program.cs](../VetCare/VetCare/Program.cs) · `pattern: "{controller=Home}/{action=Index}/{id?}"` | /Appointments/Details/6 isteğinde controller, action ve id ayrılır. Hiç yol verilmezse Home/Index açılır. |
 | Controller, Model ve View | [AppointmentsController.Edit](../VetCare/VetCare/Controllers/AppointmentsController.cs) · `return View("Create", model);` · [form](../VetCare/VetCare/Views/Appointments/Create.cshtml) | Controller erişilebilir Appointment kaydını bulur. Modelin alanlarını forma taşır. Razor aynı şablonda düzenleme başlığını ve butonunu seçer. |
 | ViewModel | [AppointmentFormViewModel](../VetCare/VetCare/ViewModels/AppointmentFormViewModel.cs) · `[BindNever] public int? EditingId { get; set; }` | Formun ihtiyaç duyduğu seçenek listeleri ve sürüm bilgisi ayrı tutulur. Hedef kimliği rotadan gelir. Fiyat ve durum istemciden atanmaz. |
-| İki katmanlı validation | [form modeli](../VetCare/VetCare/ViewModels/AppointmentFormViewModel.cs) · `[StringLength(500)]` ve [POST Edit](../VetCare/VetCare/Controllers/AppointmentsController.cs) · `if (ModelState.IsValid)` | Tarayıcı hızlı geri bildirim verir. JavaScript devre dışı kalsa bile sunucu uzunluk, tarih, erişim ve zaman uygunluğunu denetler. |
-| AJAX | [booking.js](../VetCare/VetCare/wwwroot/js/booking.js) · `slotsRequest?.abort()` ve `if (current.signal.aborted) return;` | Kullanıcı hızla tarih değiştirirse eski isteği iptal ederim. Dönen eski veri yeni seçimin üzerine yazılmaz. |
-| Servis katmanı | [AppointmentService](../VetCare/VetCare/Services/AppointmentService.cs) · `private async Task<AppointmentResult> SaveAsync(` | CreateAsync ve EditAsync ortak kayıt algoritmasına girer. Değişiklikte ayrıca eski kaydı ve sürümünü kontrol ederim. |
+| İstemci ve sunucu doğrulaması | [form modeli](../VetCare/VetCare/ViewModels/AppointmentFormViewModel.cs) · `[StringLength(500)]` ve [POST Edit](../VetCare/VetCare/Controllers/AppointmentsController.cs) · `if (ModelState.IsValid)` | Tarayıcı hızlı geri bildirim verir. JavaScript devre dışı kalsa bile sunucu uzunluk, tarih, erişim ve zaman uygunluğunu denetler. |
+| AJAX | [booking.js](../VetCare/VetCare/wwwroot/js/booking.js) · `slotsRequest?.abort()` ve `if (current.signal.aborted) return;` | Kullanıcı hızla tarih değiştirirse tarayıcı önceki isteği iptal eder. Dönen eski veri yeni seçimin üzerine yazılmaz. |
+| Servis katmanı | [AppointmentService](../VetCare/VetCare/Services/AppointmentService.cs) · `private async Task<AppointmentResult> SaveAsync(` | CreateAsync ve EditAsync ortak kayıt algoritmasına girer. Düzenleme sırasında servis mevcut kaydı ve sürümünü de denetler. |
 | Dependency Injection | [Program](../VetCare/VetCare/Program.cs) · `builder.Services.AddScoped<AppointmentService>();` ve [ClinicTools](../VetCare/VetCare/MCP/Tools/ClinicTools.cs) · `ClinicTools(AppointmentService appointments, PetHistoryService history)` | DI container istemin kapsamındaki servis örneklerini kurucuya verir. DbContext de bu kapsamı paylaşır. Paralel isteklerin izlenen nesneleri ayrıdır. |
 
 ### Modelden SQL’e
 
-| Konu | Dosya ve kod parçası | Ne açıklamalı? |
+| Konu | Dosya ve kod parçası | Veri modeli ve sorgular |
 | --- | --- | --- |
 | Code First | [Appointment.cs](../VetCare/VetCare/Models/Appointment.cs) · `public int PetId` ve [ApplicationDbContext](../VetCare/VetCare/Data/ApplicationDbContext.cs) · `.HasOne(a => a.Pet)` | C# özellikleri sütunları, Fluent API ilişkileri tanımlar. Randevunun sahibi hayvan üzerinden bulunur. |
 | Migration | [AddVetCareDomain](../VetCare/VetCare/Data/Migrations/20261207220850_AddVetCareDomain.cs) · `migrationBuilder.CreateTable(` | EF model farkından Up ve Down işlemleri üretir. database update, geçmiş tablosuna bakarak eksikleri uygular. Yeni bir sorgu veya ekran tablo değişikliği gerektirmez. |
@@ -30,11 +28,11 @@ Bağlantılar doğrudan kaynak dosyalara gider. Şu kısa parçaları editörde 
 | Bileşik anahtar | [OnModelCreating](../VetCare/VetCare/Data/ApplicationDbContext.cs) · `.HasKey(vs => new` ve `vs.VeterinarianId`, `vs.ServiceId` | Aynı hizmet aynı hekime ikinci kez bağlanamaz. Farklı hekimler aynı hizmeti verebilir. |
 | LINQ | [CatalogApiController](../VetCare/VetCare/Controllers/Api/CatalogApiController.cs) · `query.Where(s => s.DurationMinutes >= filter.MinDuration)` | IQueryable ifadesine filtre eklenir. EF, desteklediği ifadeleri SQL’e çevirir. Önce tüm tabloyu belleğe almak gereksizdir. |
 | İstatistikler | [DashboardService.AdminAsync](../VetCare/VetCare/Services/DashboardService.cs) · `.SumAsync(a => a.Price, ct)` | Toplamdan önce Completed filtresi vardır. Bir hizmetin bugünkü katalog fiyatı yerine randevuya kaydedilmiş tutar kullanılır. |
-| Tek muayene | [ExaminationService.SaveAsync](../VetCare/VetCare/Services/ExaminationService.cs) · `Completed(user).Where(a => a.Id == appointmentId)` | İlk koşul yetkili ve tamamlanmış randevudur. Benzersiz AppointmentId ikinci muayene satırını engeller. Ayrı muayene kimliği sanıp yanlış kaydı açma. |
+| Tek muayene | [ExaminationService.SaveAsync](../VetCare/VetCare/Services/ExaminationService.cs) · `Completed(user).Where(a => a.Id == appointmentId)` | İlk koşul yetkili ve tamamlanmış randevudur. Benzersiz AppointmentId ikinci muayene satırını engeller. Sorgu randevu kimliğini kullanır. |
 
 ### Kimlik ve güvenlik
 
-| Konu | Dosya ve kod parçası | Neyi korur? |
+| Konu | Dosya ve kod parçası | Güvenlik denetimi |
 | --- | --- | --- |
 | Identity | [Register.OnPostAsync](../VetCare/VetCare/Areas/Identity/Pages/Account/Register.cshtml.cs) · `_userManager.AddToRoleAsync(` ve `user, RoleNames.Member` | Parola UserManager aracılığıyla özetlenir. Kayıt ve rol ataması bir işlem içindedir. Formdan Admin rolü seçilemez. |
 | Authentication | [Login.OnPostAsync](../VetCare/VetCare/Areas/Identity/Pages/Account/Login.cshtml.cs) · `_signInManager.PasswordSignInAsync(` | Kimlik ve parola doğrulanır. Başarılı girişte tarayıcı için oturum çerezi oluşur. Kilitlenme ve iki faktör sonuçları ayrı işlenir. |
@@ -55,7 +53,7 @@ Bağlantılar doğrudan kaynak dosyalara gider. Şu kısa parçaları editörde 
 
 ### Randevuda yarış koşulu
 
-[AppointmentService.cs](../VetCare/VetCare/Services/AppointmentService.cs) içinde **FindSlotsAsync → SaveAsync → ChangeStatusAsync** metotlarını aç. Müsaitlik gösterildikten sonra ikinci bir istemci aynı saati seçebilir.
+[AppointmentService.cs](../VetCare/VetCare/Services/AppointmentService.cs) içindeki `FindSlotsAsync` uygun başlangıçları hesaplar. Bu liste görüntülendikten sonra başka bir istemci aynı saati seçebilir. `SaveAsync` kayıt anında uygunluğu tekrar kontrol eder. `ChangeStatusAsync` izin verilen durum geçişlerini uygular.
 
 | Konu | Kaynaktaki ifade | Beklenen sonuç |
 | --- | --- | --- |
@@ -77,52 +75,17 @@ Bağlantılar doğrudan kaynak dosyalara gider. Şu kısa parçaları editörde 
 | MCP yazma güvenliği | [ClinicTools.Create](../VetCare/VetCare/MCP/Tools/ClinicTools.cs) · `[Authorize(Roles = ApiAccess.Owners)]`, [Program](../VetCare/VetCare/Program.cs) · `app.MapMcp("/mcp").RequireAuthorization(ApiAccess.Policy)` | Bilet, araç yetkisi, sahiplik ve takvim ayrı denetlenir. Araç adı veya ReadOnly işareti güvenlik sınırı oluşturmaz. |
 | Otomatik test | [AppointmentFixture](../VetCare/VetCare.Tests/AppointmentFixture.cs) · `await context.Database.MigrateAsync();` ve `await db.Database.EnsureDeletedAsync();` | Her fixture kendi GUID’li LocalDB veritabanını kurar. WebApplicationFactory içinden gerçek HTTP işlem hattına istek yapılır. Temizlemeden önce test veritabanı öneki doğrulanır. |
 
-## 2. Öğretim elemanının sorabileceği 36 soru
+## 2. Kurulum ve demo verisi
 
-1. **Neden MVC?** Sunucu tarafında HTML üretip doğrulama ve yetkilendirmeyi ASP.NET Core içinde tutabiliyorum.
-2. **Identity neden Razor Pages?** Kimlik akışları PageModel ve OnPostAsync üzerinden çalışıyor. Klinik işlemlerini MVC controller’ları yürütüyor.
-3. **ViewModel neden gerekli?** Formun seçenek listeleri ve girdi sınırları kalıcı tablonun ihtiyaçlarından farklı.
-4. **Scoped ne kadar yaşar?** Bu uygulamada bir HTTP isteği boyunca aynı kapsam içinde kullanılır.
-5. **DbContext neden singleton yapılmaz?** Değişiklik takibi istekler arasında karışır ve aynı örnekte paralel sorgu güvenli değildir.
-6. **Migration’ın uygulandığını nasıl anlarsın?** EF migration geçmişini ve kurulan tabloları kontrol ederim. Model farkını has-pending-model-changes ile denetlerim.
-7. **Neden yeni migration yok?** Var olan ilişkiler, fiyat, süre ve zaman damgaları yeterliydi. Şema değişmedi.
-8. **Bir kullanıcı kaç hekim profiline sahip olabilir?** En fazla bir. Veterinarians.UserId benzersiz.
-9. **Hekim birden çok hizmet verebilir mi?** Evet, VeterinarianServices satırları eşleşme çiftlerini saklar.
-10. **Klinik neden silinemiyor?** Tek klinik varsayımı var. Aynı kayıt güncellenir, geçerli randevular korunur.
-11. **LINQ ne zaman SQL olur?** EF sorgusu örneğin ToListAsync veya CountAsync ile yürütüldüğünde.
-12. **AsNoTracking ne kazandırır?** Salt okunan nesneler için değişiklik izleyicisinin maliyetini azaltır.
-13. **Giriş yapmak her kaydı açar mı?** Hayır. Rolün ardından kullanıcı ile hedef satırın ilişkisi kontrol edilir.
-14. **Yeni üye formdan kendini Admin yapabilir mi?** Rol kullanıcı girdisinden alınmaz. Sunucu Member atar.
-15. **Başka bir üyenin hayvan numarası gönderilirse?** Sorgu sahiplikle sınırlandığından kayıt dönmez.
-16. **CSRF ile XSS farkı nedir?** CSRF açık oturumu istek göndermek için kullanır. XSS güvenilmeyen içeriğin betik gibi çalışmasıdır.
-17. **Neden silme GET olamaz?** Okuma bağlantısının açılması veriyi değiştirmemeli. POST, antiforgery ve onay gerekir.
-18. **İstemci fiyatı 1 gönderirse?** Kayıt sırasında Service.Price kullanılır.
-19. **15 dakikalık adım her hizmetin süresi mi?** Hayır, başlangıç aralığıdır. Süre hizmetten gelir.
-20. **30 dakikalık hizmet 12.00’deki moladan önce 11.45’te başlayabilir mi?** Aralığın tamamı pencereye sığmadığından başlayamaz.
-21. **Aynı hayvan iki hekime aynı anda yazılabilir mi?** Kayıt anındaki hayvan çakışması denetimi reddeder.
-22. **Müsait saat ekranda belirdiyse kesin midir?** Kayıt yapılana kadar başka kullanıcı alabilir.
-23. **Sadece eşsiz bir başlangıç indeksi yeterli mi?** Farklı başlangıçlı ama kesişen süreleri yakalayamaz.
-24. **Düzenleme neden kendi satırını dışlar?** Değişmeden kalan saat aralığının dolu sayılmasını önler.
-25. **İki sekmede düzenleme olursa?** İlk kayıt zaman damgasını yeniler. Eski sürüm 409 alır.
-26. **Onaylı randevu notu değişirse?** Diğer rezervasyon koşulları aynıysa onay korunur.
-27. **Completed kaydı neden silinmez?** Sağlık geçmişi ve muayene bağlantısının korunması gerekir.
-28. **Aşıda geçmiş tarih neyi anlatır?** İlgili kaydın sonraki doz tarihi geçmiştir. Tıbbi sonuç çıkarılmaz.
-29. **Dashboard tutarı ciro mu?** Hayır. Tamamlanan hizmetlerin kayıtlı ücret toplamıdır.
-30. **401 ile 403 arasındaki ayrım?** İlkinde geçerli kimlik yoktur. İkincisinde erişim reddedilir.
-31. **DTO hangi hatayı önler?** Yanıtta ilişki ağının veya gereksiz hesap alanlarının taşınmasını sınırlar.
-32. **Bearer içeriğini tarayıcı çözebilir mi?** Bu bilet opaktır. Sunucu doğrular ve güncel güvenlik damgasını karşılaştırır.
-33. **Inspector yapay zekâ modeli mi?** MCP keşfi ve araç çağrısını doğrudan yapan bir istemcidir.
-34. **MCP yazması neden ikinci kez aynı saati oluşturamaz?** İlk talep Pending olarak süreyi tutar. Sonraki çağrı ortak serviste çakışır.
-35. **Production’da MCP neden kapalı?** Bu sürüm yerel değerlendirme içindir. Uzak OAuth 2.1 yetkilendirme altyapısı kurulmadı.
-36. **150 test her şeyi kanıtlar mı?** Hayır. Belirli senaryoları doğrular. Fiziksel cihaz, e-posta sağlayıcısı ve yük davranışı ayrıca denenmelidir.
+1. [Kurulum talimatlarının](../README.md) 25–27. bölümlerini ayrı bir LocalDB veritabanıyla uygulayın. Uygulamayı `https` profiliyle başlatın. Admin, Member ve Veterinarian için ayrı tarayıcı profilleri kullanın.
+2. Admin panelinde aktif bir klinik tanımlayın. Hafta içi çalışma saatlerini 09.00–18.00 olarak kaydedin. Genel Muayene hizmetini 30 dakika ve 750 TL olarak oluşturun.
+3. İç Hastalıkları uzmanlığını ve Elif Örnek adlı hekimi tanımlayın. Hekimi hizmetle eşleştirin. Aşağıdaki yöntemle seçtiğiniz gün için 09.00–13.00 müsaitliği ekleyin.
+4. Deniz Demo adına üye olun ve Misket’i kaydedin. Yetkili hesapla örnek bir aşı ekleyin. Uygulama tarihi için bugünden 14 gün önceyi, sonraki doz için 14 gün sonrayı seçin.
+5. [Inspector bağlantısını](mcp/README.md) üye hesabıyla kurun. 10.00, 10.15 ve 11.00 başlangıçlarının boş olduğunu doğrulayın. Yalnızca örnek veriler kullanın. Parolaları ve erişim belirteçlerini paylaşmayın.
 
-## 3. On dakikalık canlı demo
+### Tarih ve kayıt kimlikleri
 
-### Sunum gününe göre tarih seçimi
-
-[REST örneğindeki](api/README.md) 15 Aralık 2026 ve [Inspector örneklerindeki](mcp/tool-examples.md) 16 Aralık 2026 saat 10.00 geçmiş oturumlara aittir. 16 Aralık provasında kullandığımız 17 Aralık da sunum günü geçmişte kalabilir. Ekran görüntülerindeki tarihleri kopyalama.
-
-Hafta içi çalışan demo kliniği için sunum sabahı PowerShell’de şu komutları çalıştır.
+[REST istekleri](api/README.md) ve [Inspector örnekleri](mcp/tool-examples.md) önceki oturumlara ait tarih ve kimlikler içerir. Hafta içi çalışan bir klinik için aşağıdaki PowerShell komutları bugünden sonraki ilk hafta içi günü ve o günün 11.00 başlangıcını verir.
 
 ```powershell
 $gun = (Get-Date).Date.AddDays(1)
@@ -134,31 +97,22 @@ $env:VETCARE_DATE
 $gun.AddHours(11).ToString("yyyy-MM-ddTHH:mm:ss")
 ```
 
-Örneğin 18 Aralık Cuma günü bu komut 21 Aralık Pazartesi’yi seçer. Klinik kapalıysa veya hekimin takvimi doluysa önümüzdeki 90 gün içinde başka bir açık gün seç. Müsaitlik kaydında, MVC formunda, REST ve Inspector isteklerinde aynı günü kullan.
+Klinik o gün kapalıysa veya hekimin takvimi doluysa önümüzdeki 90 gün içinde uygun başka bir gün seçin. Hekim müsaitliği, MVC, REST ve MCP için aynı tarihi kullanın.
 
-- [VetCare.http](../VetCare.http) için Visual Studio’yu ortam değişkenini alacak şekilde bu oturumdan başlat. Postman kullanıyorsan `date` alanını güncelle. Her iki istemcide de hizmet, hekim ve hayvan kimliklerini kontrol et.
-- Inspector’da `date` alanına ilk çıktıyı gir. İkinci çıktı yalnızca 11.00 boşsa geçerlidir. `startTime` için uygun saatler yanıtındaki yerel başlangıcı kullan. Sonuna `Z` ekleme.
+- [VetCare.http](../VetCare.http) için Visual Studio’yu `VETCARE_DATE` değişkenini alacak şekilde bu oturumdan başlatın. Postman kullanıyorsanız `date` alanını güncelleyin. Her iki istemcide de hizmet, hekim ve hayvan kimliklerini yerel kayıtlarla eşleştirin.
+- Inspector’da `date` alanına ilk çıktıyı girin. `startTime` için uygun saatler yanıtından yerel bir başlangıç seçin. İkinci çıktıyı yalnızca 11.00 boşsa kullanın. Sonuna `Z` eklemeyin.
 
-### Ön hazırlık
+## 3. On dakikalık canlı demo
 
-- [Kurulumu](../README.md) ayrı bir demo veritabanında tamamla. Admin, Member ve Veterinarian için ayrı tarayıcı profilleri aç. Gerçek hasta bilgisi kullanma. Parolaları ve token’ları ekran paylaşımından uzak tut.
-- Admin ile aktif kliniği ve hafta içi 09.00–18.00 çalışma saatlerini kaydet. Genel Muayene hizmetini 30 dakika ve 750 TL olarak oluştur. İç Hastalıkları uzmanlığını ve Elif Örnek adlı hekimi tanımla. Hekimi hizmetle eşleştir ve seçilen güne 09.00–13.00 müsaitliği ekle.
-- Deniz Demo adına üye ol ve giriş yap. Misket’i ekle. Yetkili hesapla örnek bir aşı kaydet. Uygulama tarihi için bugünden 14 gün önceyi, gelecek doz için 14 gün sonrayı kullan.
-- [Inspector bağlantısını](mcp/README.md) üye hesabıyla hazırla. 10.00, 10.15 ve 11.00 başlangıçlarının uygun olduğunu kontrol et. Yeniden prova yapacaksan boş bir gün seçip müsaitliği yenile.
+| Süre | İşlem | Beklenen sonuç |
+| --- | --- | --- |
+| 00.00–01.30 | Admin ile giriş yapın. Klinik saatlerini, hizmeti, hekim eşleştirmesini ve müsaitliği açın. | Aktif hekim seçilen gün Genel Muayene hizmeti için uygundur. |
+| 01.30–03.00 | Üye hesabıyla iki sekmede Misket için aynı hekim, hizmet ve günü seçin. İlkinde 10.00, diğerinde 10.15 seçiliyken yalnızca ilk formu gönderin. | 10.00–10.30 talebi `Pending` durumundadır. |
+| 03.00–04.00 | Atanmış hekimle talebi onaylayın. İkinci formu yenilemeden üyenin randevu listesini açın. | İlk talep `Approved` durumundadır. |
+| 04.00–05.00 | İkinci sekmedeki 10.15 formunu gönderin. | Sunucu çakışmayı reddeder. Tek randevu görünür. Bitişe komşu 10.30 başlangıcı uygundur. |
+| 05.00–06.00 | `GET /api/services?search=Genel&minDuration=15` ve kimliksiz `GET /api/appointments` sorgularını çalıştırın. Üye kimliğiyle 10.15 talebini tekrar gönderin. | Hizmet filtresi 200, kimliksiz sorgu 401, çakışan talep 409 döndürür. |
+| 06.00–07.30 | Inspector’da `tools/list` çağırın. `get_available_appointment_slots` için `serviceId`, `veterinarianId` ve `date` girin. `get_pet_vaccination_schedule` için Misket’in `petId` değerini kullanın. | Üç araç, uygun başlangıçlar, aşı geçmişi ve yaklaşan doz görünür. |
+| 07.30–09.00 | Kullanıcı onayıyla `create_appointment` aracına hayvan, hekim ve hizmet kimlikleriyle uygun 11.00 başlangıcını gönderin. Aynı çağrıyı tekrarlayın. | İlk çağrı 750 TL tutarında bekleyen kayıt oluşturur. Tekrarda `SlotUnavailable` döner. Toplam iki randevu kalır. |
+| 09.00–10.00 | [ER diyagramında](diagrams/erd.svg) randevu ve muayene ilişkisini, ardından [test sonuçlarını](FINAL_CHECKLIST.md) inceleyin. | Her randevuya en fazla bir muayene bağlanır. |
 
-### Canlı akış
-
-| Süre | Yapılacak işlem ve beklenen sonuç |
-| --- | --- |
-| 00.00–01.30 | Admin ile giriş yap. Genel bakıştan klinik saatlerine, hizmete, hekim eşleştirmesine ve seçilen günün müsaitliğine geç. |
-| 01.30–03.00 | Üye panelinde Misket’i göster. İki sekmede aynı hayvan, hekim, hizmet ve günü aç. İlkinde 10.00, diğerinde 10.15’i seç. Yalnız ilk formu gönder. 10.00–10.30 talebi `Pending` olmalı. |
-| 03.00–04.00 | Atanmış hekimle talebi onayla. Üye listesinde `Approved` durumunu göster. İkinci formu yenileme. |
-| 04.00–05.00 | İkinci sekmedeki 10.15 formunu gönder. Sunucu kesişen aralığı reddeder. Listeyi yenileyince tek randevu görünür. 10.30 sınırında yeni randevu başlayabilir. |
-| 05.00–06.00 | `GET /api/services?search=Genel&minDuration=15` ile hizmeti göster. Kimliksiz `GET /api/appointments` için 401, üyeyle aynı 10.15 talebinde 409 bekle. |
-| 06.00–07.30 | Inspector’da `tools/list` ile üç aracı göster. `get_available_appointment_slots` için `serviceId`, `veterinarianId` ve `date` gir. `get_pet_vaccination_schedule` için Misket’in `petId` değerini kullan. |
-| 07.30–09.00 | Kullanıcıdan onay al. `create_appointment` aracına hayvan, hekim ve hizmet kimlikleriyle boş olan 11.00 başlangıcını gönder. Üye panelinde bekleyen kaydı ve 750 TL tutarı göster. Aynı çağrıyı tekrarla. `SlotUnavailable` dönmeli. |
-| 09.00–10.00 | ER diyagramında randevu ve muayene ilişkisini göster. 150 testin sonucunu ve MCP’nin yerel Development sınırını açıkla. |
-
-**16 Aralık 2026 prova sonucu.** 17 Aralık için hekim 10.00 talebini onayladı. 10.15 çakışmasını MVC ve REST engelledi. Inspector CLI 2.19.0, 12 uygun başlangıç ve bir geçmiş aşı ile yaklaşan bir doz gösterdi. 11.00–11.30 talebi SQL, REST ve MVC’de görüldü. Tekrardan sonra toplam iki randevu vardı. Uygun saat sayısı takvime bağlıdır.
-
-Muayene için önceden tamamlanmış bir demo kaydı yoksa [kayıtlı ekranı](screenshots/history.png) göster. Sistem saatini veya SQL durumunu değiştirme. Sunum sonunda çıkış yap. Yalnızca bu demo için oluşturduğun geçici Inspector yapılandırmasını ve değerlendirme ayarlarını kaldır.
+Tamamlanmış örnek randevu yoksa [sağlık geçmişi ekranını](screenshots/history.png) kullanın. Demo sonunda oturumları kapatın. Yalnızca demo için oluşturduğunuz geçici Inspector yapılandırmasını ve değerlendirme ayarlarını kaldırın.
