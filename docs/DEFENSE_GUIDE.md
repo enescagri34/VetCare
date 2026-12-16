@@ -1,6 +1,6 @@
 # VetCare savunma rehberi
 
-**Ana anlatım.** Bir üyenin Misket için yarın saat 10.00’a 30 dakikalık muayene aldığını düşün. Formdaki seçimler hangi veritabanı kaydını değiştiriyor, kimin değiştirebildiği nerede kontrol ediliyor, aynı saati ikinci kişi isterse ne oluyor? Bu üç sorunun yanıtını kodda göster.
+**Ana anlatım.** Bir üyenin Misket için kliniğin açık olduğu bir sonraki gün saat 10.00’a 30 dakikalık muayene aldığını düşün. Formdaki seçimler hangi veritabanı kaydını değiştiriyor, kimin değiştirebildiği nerede kontrol ediliyor, aynı saati ikinci kişi isterse ne oluyor? Bu üç sorunun yanıtını kodda göster.
 
 [Proje raporu](../README.md) · [Gereksinimler](REQUIREMENTS_CHECKLIST.md) · [Gerçek MCP oturumu](mcp/tool-examples.md)
 
@@ -118,25 +118,47 @@ Bağlantılar doğrudan kaynak dosyalara gider. Şu kısa parçaları editörde 
 
 ## 3. On dakikalık canlı demo
 
+### Sunum gününe göre tarih seçimi
+
+[REST örneğindeki](api/README.md) 15 Aralık 2026 ve [Inspector örneklerindeki](mcp/tool-examples.md) 16 Aralık 2026 saat 10.00 geçmiş oturumlara aittir. 16 Aralık provasında kullandığımız 17 Aralık da sunum günü geçmişte kalabilir. Ekran görüntülerindeki tarihleri kopyalama.
+
+Hafta içi çalışan demo kliniği için sunum sabahı PowerShell’de şu komutları çalıştır.
+
+```powershell
+$gun = (Get-Date).Date.AddDays(1)
+while ($gun.DayOfWeek -in @([DayOfWeek]::Saturday, [DayOfWeek]::Sunday)) {
+    $gun = $gun.AddDays(1)
+}
+$env:VETCARE_DATE = $gun.ToString("yyyy-MM-dd")
+$env:VETCARE_DATE
+$gun.AddHours(11).ToString("yyyy-MM-ddTHH:mm:ss")
+```
+
+Örneğin 18 Aralık Cuma günü bu komut 21 Aralık Pazartesi’yi seçer. Klinik kapalıysa veya hekimin takvimi doluysa önümüzdeki 90 gün içinde başka bir açık gün seç. Müsaitlik kaydında, MVC formunda, REST ve Inspector isteklerinde aynı günü kullan.
+
+- [VetCare.http](../VetCare.http) için Visual Studio’yu ortam değişkenini alacak şekilde bu oturumdan başlat. Postman kullanıyorsan `date` alanını güncelle. Her iki istemcide de hizmet, hekim ve hayvan kimliklerini kontrol et.
+- Inspector’da `date` alanına ilk çıktıyı gir. İkinci çıktı yalnızca 11.00 boşsa geçerlidir. `startTime` için uygun saatler yanıtındaki yerel başlangıcı kullan. Sonuna `Z` ekleme.
+
 ### Ön hazırlık
 
-- [Kurulum](../README.md) adımlarını ayrı bir demo veritabanında tamamla. Admin, Member ve hekim için ayrı tarayıcı profilleri aç. Hesap bilgilerini sunum ekranına getirme.
-- Aktif demo kliniği, yarın açık bir gün ve 09.00–18.00 çalışma aralığı oluştur. Genel Muayene için 30 dakika ve 750 TL belirle. Elif Örnek adlı demo hekimi, hizmete ve bir uzmanlığa bağla. 09.00–13.00 müsaitlik ekle.
-- Deniz Demo üyesiyle Misket ve Tarçın adlı hayvanları kaydet. Bir örnek aşı ve gelecek doz tarihi ekle. İkinci üye için ayrı bir hayvan hazırla. Gerçek kimlik veya sağlık bilgisi kullanma.
-- Muayene göstermek için sunumdan önce başlangıç zamanı geçmiş olacak bir randevu oluşturup zamanında onayla. Başladıktan sonra tamamla ve örnek bulgu ekle. Vakit yoksa [kayıtlı ekranı](screenshots/history.png) göster. Sistem saatini veya SQL durumunu değiştirme.
-- [Inspector adımlarını](mcp/README.md) tamamla. Token süresini kontrol et. 10.00 ve 11.00 gibi iki ayrı boş saat bırak. Sunumdan hemen önce testleri çalıştır. [Kayıtlı yanıtlar](mcp/tool-examples.md) bağlantı kesilirse yedektir.
+- [Kurulumu](../README.md) ayrı bir demo veritabanında tamamla. Admin, Member ve Veterinarian için ayrı tarayıcı profilleri aç. Gerçek hasta bilgisi kullanma. Parolaları ve token’ları ekran paylaşımından uzak tut.
+- Admin ile aktif kliniği ve hafta içi 09.00–18.00 çalışma saatlerini kaydet. Genel Muayene hizmetini 30 dakika ve 750 TL olarak oluştur. İç Hastalıkları uzmanlığını ve Elif Örnek adlı hekimi tanımla. Hekimi hizmetle eşleştir ve seçilen güne 09.00–13.00 müsaitliği ekle.
+- Deniz Demo adına üye ol ve giriş yap. Misket’i ekle. Yetkili hesapla örnek bir aşı kaydet. Uygulama tarihi için bugünden 14 gün önceyi, gelecek doz için 14 gün sonrayı kullan.
+- [Inspector bağlantısını](mcp/README.md) üye hesabıyla hazırla. 10.00, 10.15 ve 11.00 başlangıçlarının uygun olduğunu kontrol et. Yeniden prova yapacaksan boş bir gün seçip müsaitliği yenile.
 
-| Süre | Yapılacak işlem ve anlatım |
+### Canlı akış
+
+| Süre | Yapılacak işlem ve beklenen sonuç |
 | --- | --- |
-| 00.00–00.45 | Ana sayfada aktif hizmeti ve hekimi göster. Ziyaretçinin randevu bağlantısından girişe yönlendiğini açıkla. |
-| 00.45–02.00 | Admin panelinden kliniğe, saatlere ve hekim eşleştirmesine geç. Tamamlanan hizmet tutarının kaynağını göster. |
-| 02.00–03.15 | Üye panelinde hayvanı ve aşı tarihini aç. Randevu formunda 10.00’ı seç, 10.30 bitişini göster ve talebi oluştur. |
-| 03.15–04.30 | Hekimden onayla. Üye olarak 10.15’e taşı. Yeniden Pending olduğunu göster. FindSlotsAsync içindeki kesişimi açıkla. |
-| 04.30–05.20 | Ayrı deneme talebini iptal et. Yalnız Admin’de görünen kalıcı silme onayını göster. Klinik geçmişini koru. |
-| 05.20–06.10 | Önceden tamamlanmış kaydı aç. Hekim muayenesini ve üye sağlık geçmişindeki karşılığını göster. |
-| 06.10–07.00 | GET /api/services?Search=Genel ile filtreyi ve DTO alanlarını göster. Yetkisiz korumalı API isteğinde 401 bekle. |
-| 07.00–08.35 | Inspector araç listesini, aşıyı ve boş saati göster. Kullanıcı onayıyla 11.00 için create_appointment çağır. MVC panelini yenile. |
-| 08.35–09.25 | Aynı çağrının çakışmasını göster. Serializable, sahiplik ve ikinci üyede erişim engelini açıkla. |
-| 09.25–10.00 | ER diyagramındaki randevu ve muayene ilişkisini, son test sayısını ve yerel MCP sınırını göster. |
+| 00.00–01.30 | Admin ile giriş yap. Genel bakıştan klinik saatlerine, hizmete, hekim eşleştirmesine ve seçilen günün müsaitliğine geç. |
+| 01.30–03.00 | Üye panelinde Misket’i göster. İki sekmede aynı hayvan, hekim, hizmet ve günü aç. İlkinde 10.00, diğerinde 10.15’i seç. Yalnız ilk formu gönder. 10.00–10.30 talebi `Pending` olmalı. |
+| 03.00–04.00 | Atanmış hekimle talebi onayla. Üye listesinde `Approved` durumunu göster. İkinci formu yenileme. |
+| 04.00–05.00 | İkinci sekmedeki 10.15 formunu gönder. Sunucu kesişen aralığı reddeder. Listeyi yenileyince tek randevu görünür. 10.30 sınırında yeni randevu başlayabilir. |
+| 05.00–06.00 | `GET /api/services?search=Genel&minDuration=15` ile hizmeti göster. Kimliksiz `GET /api/appointments` için 401, üyeyle aynı 10.15 talebinde 409 bekle. |
+| 06.00–07.30 | Inspector’da `tools/list` ile üç aracı göster. `get_available_appointment_slots` için `serviceId`, `veterinarianId` ve `date` gir. `get_pet_vaccination_schedule` için Misket’in `petId` değerini kullan. |
+| 07.30–09.00 | Kullanıcıdan onay al. `create_appointment` aracına hayvan, hekim ve hizmet kimlikleriyle boş olan 11.00 başlangıcını gönder. Üye panelinde bekleyen kaydı ve 750 TL tutarı göster. Aynı çağrıyı tekrarla. `SlotUnavailable` dönmeli. |
+| 09.00–10.00 | ER diyagramında randevu ve muayene ilişkisini göster. 150 testin sonucunu ve MCP’nin yerel Development sınırını açıkla. |
 
-Sunumdan sonra çıkış yap, geçici Inspector yapılandırmasını ve değerlendirme ayarlarını kaldır. Token, parola ve kişisel veri içeren ekranda görüntü alma.
+**16 Aralık 2026 prova sonucu.** 17 Aralık için hekim 10.00 talebini onayladı. 10.15 çakışmasını MVC ve REST engelledi. Inspector CLI 2.19.0, 12 uygun başlangıç ve bir geçmiş aşı ile yaklaşan bir doz gösterdi. 11.00–11.30 talebi SQL, REST ve MVC’de görüldü. Tekrardan sonra toplam iki randevu vardı. Uygun saat sayısı takvime bağlıdır.
+
+Muayene için önceden tamamlanmış bir demo kaydı yoksa [kayıtlı ekranı](screenshots/history.png) göster. Sistem saatini veya SQL durumunu değiştirme. Sunum sonunda çıkış yap. Yalnızca bu demo için oluşturduğun geçici Inspector yapılandırmasını ve değerlendirme ayarlarını kaldır.

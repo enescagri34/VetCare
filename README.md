@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | b241210088 | Enes Çağrı Çalışkan | 2-A | [enescagri34/VetCare](https://github.com/enescagri34/VetCare) |
 
-**Proje raporu · 15 Aralık 2026**
+**Proje raporu · 16 Aralık 2026**
 
 [Teknik denetim](docs/REQUIREMENTS_CHECKLIST.md) · [REST API](docs/api/README.md) · [MCP](docs/mcp/README.md) · [Savunma ve demo](docs/DEFENSE_GUIDE.md) · [Son kontroller](docs/FINAL_CHECKLIST.md)
 
@@ -192,7 +192,7 @@ Başarılı okumalar 200, randevu oluşturma 201 ve Location, durum değişimi 2
 
 ## 22. Gerçek MCP çağrı örnekleri
 
-Aşağıdaki satırlar ilk Inspector oturumunda kullanılan `arguments` alanlarıdır. Yeniden denerken o kurulumun kimliklerini ve geçerli bir gelecek saatini seçin.
+Aşağıdaki satırlar ilk Inspector oturumunda kullanılan `arguments` alanlarıdır. Tablodaki tarih ve kimlikler o oturuma aittir. Canlı denemede [demo rehberine](docs/DEFENSE_GUIDE.md) göre gelecekteki açık bir günü, güncel kayıt kimliklerini ve boş bir saati seçin.
 
 | Araç | Girdi | Gözlenen sonuç |
 | --- | --- | --- |
@@ -242,6 +242,12 @@ dotnet build $solution -c Release --no-restore
 ```
 
 ## 26. Migration işlemleri
+
+**İsteğe bağlı temiz kurulum.** Klonlar aynı User Secrets ayarlarını paylaşır. Mevcut ayarları koruyarak deneme yapmak için ayrı bir PowerShell oturumunda 25. bölümden sonra aşağıdaki komutu çalıştırın. Migration, hesap oluşturma, çalıştırma ve temizleme için aynı terminali kullanın. Normal Visual Studio kurulumu için bu adımı atlayın.
+
+```powershell
+$env:APPDATA = (New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))).FullName
+```
 
 Varsayılan bağlantı `VetCareDb` kullanır. Değerlendirmeyi ayırmak için aşağıdaki ortam değişkeniyle **yeni ve boş** bir veritabanı adı seçin. Mevcut veritabanını silmeyin. Araç geçici bir dizine kurulur.
 
@@ -310,7 +316,7 @@ Remove-Item Env:ConnectionStrings__DefaultConnection
 
 ## 29. Otomatik test sonuçları
 
-15 Aralık 2026 Debug ve Release koşularının her birinde **150 başarılı, 0 başarısız, 0 atlanan**. Önceki 132 test korundu. [FinalTests](VetCare/VetCare.Tests/FinalTests.cs) 18 senaryo ekledi. Debug ve Release derlemeleri 0 hata, 0 uyarı ile bitti.
+16 Aralık 2026’da GitHub’dan klonlanan `a8cdaf2` sürümünün Debug ve Release koşularının her birinde **150 başarılı, 0 başarısız, 0 atlanan**. Önceki 132 test korundu. [FinalTests](VetCare/VetCare.Tests/FinalTests.cs) 18 senaryo ekledi. Debug ve Release derlemeleri 0 hata, 0 uyarı ile bitti.
 
 | Alan | Geçen test |
 | --- | ---: |
@@ -324,6 +330,7 @@ Remove-Item Env:ConnectionStrings__DefaultConnection
 
 ```powershell
 dotnet build VetCare/VetCare.slnx -c Debug
+dotnet test VetCare/VetCare.slnx -c Debug --no-build
 dotnet test VetCare/VetCare.slnx -c Release
 dotnet list VetCare/VetCare.slnx package --vulnerable --include-transitive --no-restore
 ```

@@ -1,26 +1,24 @@
 # Adım 17 · Son kontrol ve teslim listesi
 
-**15 Aralık 2026 · Kullanıcı incelemesi bekleniyor.** Son tarih 18 Aralık 2026. Uygulama ve rapor yerel çalışma ağacında. On farklı commit günü ve son sürümün yayımlanması açık. SABİS’e yükleme yapılmadı.
+**16 Aralık 2026 · GitHub’daki [a8cdaf2](https://github.com/enescagri34/VetCare/commit/a8cdaf2a570aef1f37002ad07dcb41eabeeaa375) sürümü doğrulandı.** Teslim tarihi 18 Aralık 2026. On farklı commit günü şartı, son belge değişikliklerinin yayımlanması ve SABİS yüklemesi açık.
 
-[Proje raporu](../README.md) · [Gereksinim matrisi](REQUIREMENTS_CHECKLIST.md) · [Savunma](DEFENSE_GUIDE.md) · [Durum ve dosyalar](../DEVELOPMENT_STATUS.md)
+[Proje raporu](../README.md) · [15 Aralık gereksinim matrisi](REQUIREMENTS_CHECKLIST.md) · [Savunma](DEFENSE_GUIDE.md) · [Durum ve dosyalar](../DEVELOPMENT_STATUS.md)
 
 ## 1. Teknik sonuçlar
 
-| Kontrol | 15 Aralık sonucu |
+| Kontrol | 16 Aralık sonucu |
 | --- | --- |
 | Proje hedefi | net10.0. Windows, global .NET SDK 11.0.101, Microsoft.NETCore.App ve Microsoft.AspNetCore.App 10.0.16 |
 | Debug ve Release | İki projede iki yapılandırma da 0 hata, 0 uyarı |
-| Debug ve Release xUnit | Her koşuda 150 geçti, 0 başarısız, 0 atlandı. Önceki 132 test değişmeden geçti. 18 yeni senaryo |
+| Debug ve Release xUnit | Her koşuda 150 geçti, 0 başarısız, 0 atlandı |
 | Test dağılımı | Appointment 20, Examination 18, Vaccination 9, Safeguard 4, API 42, MCP 37, MCP servis 2, Final 18 |
 | NuGet | Doğrudan ve geçişli bağımlılıklar için yapılandırılmış kaynaklarda bilinen güvenlik açığı raporlanmadı |
 | SQL | İki migration, EF bekleyen model değişikliği yok. Eski migration dosyaları korundu |
-| REST | 24 işlem. Gerçek HTTPS çağrısı, filtre, DTO ve HTTP 200 [kanıtı](screenshots/rest-request.png) |
-| MCP | Development Inspector CLI üç araç listeledi. create_appointment SQL’de Pending oluşturdu. [MVC sonucu](screenshots/mcp-appointment.png). Production için 404 testi geçti |
-| Rapor | 32 başlık, iki SVG diyagram, Mermaid ER kaynağı, 24 yeni gerçek ekran ve 7 korunmuş MCP ekranı |
-| Savunma | 36 soru-cevap, kaynak kod parçaları, hazırlık listesi ve 10 dakikalık akış |
-| SABİS | [Doldurulmuş üç satırlık şablon](../SABIS.txt) öğrenci numarası, ad ve depo adresini içerir. Ders grubu sadece raporda |
-
-İlk bütünleşik koşuda üç kontrol, bitiş saatini yeni bir başlangıç gibi algıladı. AJAX yanıtındaki bitiş gün içindeki dakika sayısına dönüştürüldü. Ekranda 09.30–10.00 aralığı ve eski testlerin tamamı tekrar doğrulandı. Test beklentileri gevşetilmedi.
+| REST | Canlı OpenAPI belgesinde 24 HTTP işlemi. Filtreli GET 200, kimliksiz korumalı GET 401, çakışan POST 409 |
+| MCP | Inspector CLI 2.19.0 ile üç araç listelendi ve çağrıldı. Yeni randevu MVC, REST ve SQL’de görüldü |
+| ER | [Mermaid kaynağı](diagrams/erd.mmd) ve [SVG](diagrams/erd.svg) incelendi. SQL şemasında 19 tablo, 118 sütun ve 22 yabancı anahtar doğrulandı |
+| GitHub | README’deki 14 görsel Chrome’da yüklendi. Göreli bağlantı kontrolleri geçti |
+| SABİS | [Üç satır](../SABIS.txt) sırasıyla `b241210088`, Enes Çağrı Çalışkan ve `https://github.com/enescagri34/VetCare`. Rapordaki grup 2-A |
 
 ### Tekrar çalıştırma
 
@@ -38,22 +36,25 @@ git diff --check
 
 ## 2. Temiz kurulum ve veri güvenliği
 
-- [x] Git’in izlediği ve ignore etmediği yeni dosyalar ayrı dizine kopyalandı. Önceki build klasörleri taşınmadı. Aynı Windows bilgisayarında mevcut SDK, NuGet önbelleği, sertifika ve LocalDB kullanıldı.
-- [x] Restore ve Release build tamamlandı. Geçici dizindeki dotnet-ef 10.0.16 ile boş veritabanına CreateIdentitySchema ve AddVetCareDomain uygulandı. EF model farkı denetimi geçti.
-- [x] Üç rol oluştu. Geçici e-posta ve rastgele üç karakterli parolayla açık Development profiline giriş yapıldı. Üye kaydı ve hekim girişi gerçek formlardan geçti. Kullanıcının asıl hesabı ve parolası değiştirilmedi.
-- [x] User Secrets komutunun JSON girişi ayrı bir geçici kimlikle denendi, üç anahtar görüldü ve temizlendi. Tarayıcı demosunda aynı yapılandırma anahtarları yalnız sunucu işlemine ortam değişkeni olarak verildi.
-- [x] Kestrel HTTPS, MVC, OpenAPI, filtreli API ve Inspector 2.19.0 CLI doğrulandı. Node 24.24.0 ve yerel geliştirme sertifikasının açık kısmı kullanıldı. TLS doğrulaması kapatılmadı.
-- [x] Kestrel başlatma izinde Microsoft.NETCore.App ve Microsoft.AspNetCore.App 10.0.16 yüklendi. Canlı OpenAPI belgesinde 24 HTTP işlemi sayıldı.
-- [x] Hizmet, uzmanlık, hekim, üye hayvanı, aşı ve müsaitlik için gerçek form sayfaları ve doğrulama anahtarlı MVC POST istekleri kullanıldı. Oluşturma, okuma, değişen alan ve silme sonucuna SQL’den bakıldı.
-- [x] Randevuda üye talebi oluşturuldu, saat değişti, atanan hekim onayladı. Başka deneme randevusu üye tarafından iptal edilip yönetici onayıyla silindi. Tarihli sağlık geçmişini göstermek için izole SQL’e bir geçmiş Completed örnek satırı eklendi. Muayenesi MVC üzerinden kaydedildi. Gerçek durum geçişi ayrıca otomatik testlerde çalıştırıldı.
-- [x] Testler `VetCareTests_` önekli geçici veritabanlarını kullandı. `VetCareDb` için yalnız toplamlar okundu. Başlangıç ve bitişte 1 onaylı randevu, 1 aşı, 0 muayene, 2 migration görüldü.
-- [x] Temiz kurulum veritabanı, EF hedefi doğrulandıktan sonra kaldırıldı. Kalan geçici veritabanı sayısı 0. Deneme parolaları, geçici Inspector yetki dosyası, çalışma zamanı izi ve TRX dosyaları temizlendi.
+- [x] Herkese açık GitHub deposu ayrı bir geçici dizine klonlandı. Aynı bilgisayardaki SDK, NuGet önbelleği, güvenilen geliştirme sertifikası ve SQL Server Express LocalDB kullanıldı.
+- [x] İlk restore sırasında NuGet güvenlik kaynağında `NU1900` uyarısı, EF aracı kurulumunda bağlantı sorunu görüldü. Restore yeniden çalıştırıldığında geçti. Migration için önbellekteki `dotnet-ef` 10.0.16 kullanıldı. Sonrasında README’deki kurulum komutu da başarılı oldu ve model kontrolü tekrar geçti.
+- [x] Ayrı ve boş LocalDB veritabanına `CreateIdentitySchema` ve `AddVetCareDomain` uygulandı. Uygulama başlangıcında `Admin`, `Member` ve `Veterinarian` rolleri oluştu.
+- [x] `Evaluation:Enabled`, `Evaluation:Email` ve `Evaluation:Password` ayrı bir APPDATA dizininde User Secrets’a standart girdiden aktarıldı. Otomatik denemede parola etkileşimli istem yerine bellekte sağlandı. Normal kullanıcı parola ilkesi değiştirilmedi.
+- [x] Release derlemesi `https` profiliyle çalıştırıldı. Chrome 159 ve Playwright ile `b241210088@sakarya.edu.tr` ve yönergedeki parola kullanılarak giriş yapıldı. `/Admin` genel bakış sayfası HTTP 200 verdi. E-posta doğrulanmıştı, hesap kilidi yoktu.
+- [x] Kestrel durduruldu. Yalnız bu deneme için açılan veritabanı EF hedefi kontrol edilerek kaldırıldı. Deneme ve otomatik test veritabanı sayısı sıfıra döndü. Mevcut `VetCareDb` kullanılmadı. Geçici Inspector yapılandırması ve denemeye ait User Secrets anahtarları temizlendi. Asıl User Secrets dosyasının SHA-256 özeti değişmedi.
 
-Otomatik onay denetimi, depo dışındaki `%TEMP%\VetCare17-f8a4e1` klasörünün topluca silinmesini engelledi. Geçici proje kopyası, yardımcı araçlar ve görsel önizlemeler bu klasörde kaldı. Git dosya listesinde yer almıyorlar.
+### 16 Aralık sunum provası
 
-Başka bir fiziksel bilgisayarda veya yeni bir Windows kullanıcı profilinde sıfırdan kurulum denenmedi. Uzak depodan klonlama, son değişiklikler yayımlanmadığından bu denemenin parçası değildi.
+1. Admin klinik saatlerini, 30 dakikalık Genel Muayene hizmetini (750 TL), uzmanlığı ve hekimi tanımladı. Hizmeti hekimle eşleştirip 17 Aralık için 09.00–13.00 müsaitliği kaydetti.
+2. Üye kaydı ve girişi yapıldı. Misket ve örnek aşı kaydı oluşturuldu. Üye 10.00–10.30 randevusu istedi. Atanmış veteriner kendi oturumunda talebi onayladı.
+3. Önceden açık ikinci sekmeden 10.15 talebi gönderildi. MVC çakışmayı engelledi. Aynı talep üye kimliğiyle REST üzerinden 409 döndürdü. 10.30 başlangıcı boş kaldı. `GET /api/services?search=Genel&minDuration=15` beklenen hizmeti döndürdü.
+4. Node.js 24.24.0 ve Inspector CLI ile `get_available_appointment_slots` 12 uygun başlangıç, `get_pet_vaccination_schedule` bir geçmiş aşı ve yaklaşan bir doz döndürdü. `create_appointment` 11.00–11.30 için `Pending` kayıt oluşturdu. Tekrarda `SlotUnavailable` alındı. SQL’de toplam iki randevu kaldı.
 
-## 3. Tarayıcı ve erişilebilirlik
+Bu tarihler prova kaydıdır. Canlı sunum için [gün seçimi ve işlem sırasını](DEFENSE_GUIDE.md) kullan.
+
+## 3. Tarayıcı ve erişilebilirlik · 15 Aralık arşivi
+
+Aşağıdaki 196 yerleşim kontrolü 15 Aralık’ta yapıldı. 16 Aralık’ta Chrome ile temiz kurulum, rol akışları ve GitHub görselleri kontrol edildi.
 
 Chrome 159.0.8154.58, Playwright ve axe-core ile 49 sayfa/rol birleşimi dört genişlikte açıldı. Otomasyon ve yardımcı paketler geçici çalışma alanında tutuldu. Proje için Node bağımlılığı eklenmedi.
 
@@ -83,23 +84,16 @@ Chrome 159.0.8154.58, Playwright ve axe-core ile 49 sayfa/rol birleşimi dört g
 ## 4. Güvenlik ve depo
 
 - [x] Identity ve API kimliği, rol ve sahiplik, CSRF, XSS kodlaması, IDOR, fazla alan gönderimi, no-store, eşzamanlı kayıt, MCP erişimi ve Production sınırları test edildi.
-- [x] Güncel dosya listesi ve erişilebilir Git nesnelerinde dosya adı ve metin örüntüleri kontrol edildi. Güncel kaynakta gerçek parola, API anahtarı, canlı Bearer veya Inspector token’ı, özel anahtar, hassas bağlantı parolası, gerçek sağlık kaydı ya da User Secrets dosyası saptanmadı. Görseller yalnız demo verisiyle alındı. Örüntü taraması tüm sırların yokluğunu matematiksel olarak kanıtlamaz.
-- [x] Güncel Git dosya listesinde LocalDB dosyaları, bin, obj, test sonucu ve geçici istemci dosyaları yok. .gitignore yerel JSON ayarlarını, özel anahtarları, ağ kayıtlarını ve test çıktılarını kapsıyor. Rapor, şablon, diyagramlar ve PNG dosyaları ignore edilmiyor.
-- [x] 201 göreli Markdown bağlantısı Git yol yazımıyla karşılaştırıldı. 12 ayrı dış adres HTTP 200 verdi. Yerel OpenAPI adresi uygulama çalışırken kontrol edildi. README içindeki beş PowerShell bloğu sözdizimi kontrolünden geçti.
+- [x] Yayımlanan sürümde 308 dosya ve Git geçmişinde erişilebilen 464 dosya nesnesi ad ve içerik örüntüleriyle tarandı. Güncel kaynakta sabit değerlendirme parolası, erişim belirteci, özel anahtar veya parolalı bağlantı bilgisi saptanmadı. Tarama bütün sırları bulma garantisi vermez.
+- [x] İzlenen dosyalarda veritabanı, User Secrets, derleme çıktısı, test sonucu veya geçici Inspector yapılandırması bulunmadı. `Properties/serviceDependencies.local.json` yalnızca Visual Studio için yerel SQL türünü ve bağlantı anahtarı adlarını içeriyor.
+- [x] `a8cdaf2` üzerinde 201 göreli Markdown başvurusu kontrol edildi. README’deki 78 göreli başvuru çözüldü. GitHub’ın oluşturduğu README’de 84 ayrı dosya, dizin ve görsel adresi HTTP 200 verdi. 12 PNG birebir, iki SVG satır sonları eşitlendikten sonra yerel kopyayla eşleşti.
 - [x] **Geçmiş bulgusu.** `87908c2` sürümündeki DbInitializer, ödevin zayıf demo parolasını karşılaştırma sabiti olarak içeriyordu. `424886c` ile kaldırılmıştı. Geçmişten erişilebilir. Başka amaçla kullanılmışsa o hesabın parolası değiştirilmeli. Geçmiş yeniden yazılmadı.
-- [x] GitHub görünürlüğü public, varsayılan dal main. İlk commit `c96451f` içinde README.md var. Başlangıç HEAD ve yerel origin/main `b72f562`. Staging, commit, push ve force push yapılmadı.
+- [x] GitHub deposu herkese açık. Varsayılan dal `main`. İlk commit `c96451f` README.md içeriyor. Kontrol sırasında yerel ve uzak sürüm `a8cdaf2` idi. Git geçmişi değiştirilmedi.
 
 ## 5. Teslimi kapatmadan önce
 
-1. **Son inceleme bekleniyor.** Öğrenci numarası b241210088, ad Enes Çağrı Çalışkan, grup 2-A ve GitHub adresi dolduruldu. Boş kimlik alanı yok.
-2. **Farklı gün şartı açık.** 7–15 Aralık tarihlerinin her birinde sırasıyla 3, 2, 1, 1, 1, 2, 3, 2, 1 commit var. Toplam 18 commit ve **9 farklı gün**. 15 Aralık’taki ek commit gün sayısını artırmaz. 16 veya 17 Aralık’ta gerçek çalışma ve doğrulamanın ardından en az bir yeni commit gerekir. Geriye tarih atılmamalıdır.
-3. **Yayımlama bekleniyor.** Onayın ardından gerçek değişiklikleri anlamlı gruplar halinde kaydedip son tarihten önce GitHub’a gönder. Uzak main’de README, diyagramlar, testler ve görüntülerin açıldığını anonim pencerede kontrol et.
-4. **SABİS yüklemesi öğrenciye ait.** Son doğrulamadan sonra yalnız [SABIS.txt](../SABIS.txt) dosyasını yükle. Ek Word veya PDF raporu gerekmiyor. 18 Aralık 2026 teslim tarihinden sonra depoyu değiştirme.
+Gereksinim matrisindeki 18 commit ve yayımlama bekliyor bilgileri 15 Aralık başlangıcına aittir. Güncel durum aşağıdadır.
 
-### Gerçek değişikliklere uygun commit önerileri
-
-- `Complete appointment editing, protected deletion and evaluation account checks`
-- `Build role dashboards and responsive Turkish booking and Identity views`
-- `Document verified setup, ER model, test evidence and defense walkthrough`
-
-Her grubun gerekli bağımlılıklarıyla birlikte derlendiğini kontrol et. Gün sayısını `git log --format=%ad --date=short | Sort-Object -Unique` ile tekrar doğrula.
+1. **Onuncu commit günü açık.** `a8cdaf2` itibarıyla 7–15 Aralık tarihlerinde sırasıyla 3, 2, 3, 1, 1, 2, 3, 2, 2 commit var. Toplam **19 commit ve 9 farklı gün**. 16 veya 17 Aralık’ta bu doğrulama belgeleri onaylanıp kaydedilirse onuncu gün tamamlanır.
+2. **Yayımlama.** Uygulama ve rapor GitHub’da. 16 Aralık belge güncellemeleri henüz yerelde. Onaydan sonra commit ve push yapıldığında uzak `main` sürümünü, README’yi ve `git log --format=%ad --date=short | Sort-Object -Unique` çıktısını tekrar kontrol et.
+3. **SABİS.** Öğrenci bilgileri değişmedi. Son kontrolden sonra yalnızca [SABIS.txt](../SABIS.txt) dosyasını yükle. Teslim tarihi 18 Aralık 2026. Teslim süresi bittikten sonra depoyu değiştirme.

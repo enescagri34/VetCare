@@ -1,10 +1,19 @@
 # VetCare geliştirme durumu
 
-**15 Aralık 2026 · Adım 17 yerel geliştirme ve doğrulama tamamlandı. Teslim kullanıcı kontrolünde.**
+**16 Aralık 2026 · GitHub’daki `a8cdaf2` sürümünün temiz kurulumu ve sunum provası geçti. Teslim onayı bekleniyor.**
 
-Adım 16 onaylandı. Bu sürüm [proje raporunu](README.md), [gereksinim denetimini](docs/REQUIREMENTS_CHECKLIST.md), [son test ve teslim listesini](docs/FINAL_CHECKLIST.md), [savunma rehberini](docs/DEFENSE_GUIDE.md) ve [doldurulmuş SABİS şablonunu](SABIS.txt) içerir. Son tarih 18 Aralık 2026.
+Bu sürüm [proje raporunu](README.md), [gereksinim denetimini](docs/REQUIREMENTS_CHECKLIST.md), [son test ve teslim listesini](docs/FINAL_CHECKLIST.md), [savunma rehberini](docs/DEFENSE_GUIDE.md) ve [doldurulmuş SABİS şablonunu](SABIS.txt) içerir. Son tarih 18 Aralık 2026.
 
-## Adım 17 sonuçları
+## 16 Aralık teslim doğrulaması
+
+- Herkese açık GitHub deposundan ayrı bir dizine klonlanan `main` dalında 19 commit ve 9 farklı commit günü doğrulandı. Uygulama, arayüz, README, görseller ve SABIS.txt yayımlanmış durumda.
+- Debug ve Release derlemeleri uyarısız tamamlandı. Her yapılandırmada **150/150** test geçti. Doğrudan ve geçişli NuGet paketlerinde bilinen açık raporlanmadı.
+- Boş LocalDB veritabanına iki migration uygulandı. EF model farkı bulmadı. ER diyagramı SQL’deki 19 tablo, 118 sütun ve 22 yabancı anahtarla eşleşti.
+- Ayrı User Secrets profilindeki değerlendirme hesabıyla Chrome üzerinden HTTPS girişi yapıldı. `/Admin` HTTP 200 döndürdü. Üye ve veteriner oturumları, randevu onayı ve çakışma kontrolü geçti. OpenAPI belgesinde 24 HTTP işlemi sayıldı. Inspector CLI ile üç MCP aracı çağrıldı.
+- GitHub’da README’nin 14 görseli yüklendi. Göreli bağlantılar ve SABIS.txt dosyasının üç satırı doğrulandı. Güncel demo tarihini seçmek için [savunma rehberini](docs/DEFENSE_GUIDE.md) kullan.
+- Bu turda yalnızca dört belge güncellendi. Ayrıntılar ve geçmişteki parola bulgusu [son kontrol listesinde](docs/FINAL_CHECKLIST.md).
+
+## Adım 17 sonuçları · 15 Aralık 2026
 
 - Randevu için Admin ve sahip Member düzenlemesi, yeniden onay, eski form sürümü ve süre kontrolü eklendi. Kalıcı silme yalnız Admin için, muayenesiz iptal veya ret kaydında POST, CSRF ve açık onayla çalışıyor. İptal mekanizması korundu.
 - Açık Development değerlendirme profili yerel yapılandırma kullanıyor. Testler eski işaretsiz öğrenci hesabını, kapalı profili, Production ve tekrar seed davranışını içeriyor. Kullanıcının gerçek hesap ayarları değiştirilmedi.
@@ -13,7 +22,7 @@ Adım 16 onaylandı. Bu sürüm [proje raporunu](README.md), [gereksinim denetim
 - Temiz klasör ve ayrı SQL Server LocalDB üzerinde kurulum, 2 migration, 3 rol, giriş ve kayıt, HTTPS, 24 işlemli API ve 3 araçlı yerel MCP doğrulandı. Bekleyen model değişikliği yok. VetCareDb sıfırlanmadı.
 - Chrome’da 49 ekran/rol birleşimi 375, 768, 1024 ve 1440 px genişlikte kontrol edildi. Fiziksel cihaz denenmedi. 24 yeni ve 7 korunmuş görüntü var. [ER diyagramı](docs/diagrams/erd.svg) 19 tabloyu ve 22 FK’yi gösteriyor.
 - Eski bir Git sürümünde kaldırılmış demo parolası karşılaştırması bulundu. Güncel kaynakta sabit değer yok. Yalnız ayrı yerel değerlendirme hesabı kullanılmalı. Tam OAuth 2.1, üretim altyapısı, e-posta teslimi ve yük testi kapsamı açık.
-- Geçici veritabanları ve kimlik bilgileri kaldırıldı. Otomatik onay denetimi depo dışındaki geçici dizinin topluca silinmesini engelledi. Kalan araç ve önizlemeler son kontrol listesinde açıklandı.
+- 15 Aralık denemesinin geçici veritabanları ve kimlik bilgileri kaldırıldı. Yardımcı araçlar ve önizlemeler depo dışında kaldı.
 
 ## Adım 17 dosya dökümü
 
@@ -32,7 +41,7 @@ Kaynak dosya yolları `VetCare/VetCare` altındadır. Aynı dizindeki toplu gör
 
 ## Açık teslim adımları
 
-Public depo ve ilk README doğrulandı. `main` dalında `b72f562` itibarıyla 18 commit ve 9 farklı gün var. Onuncu gün için 16 veya 17 Aralık’ta gerçek çalışmanın kaydedilmesi gerekiyor. Sahte tarih veya geçmiş değişikliği yapılmadı. Dosyalar yerelde. Staging, commit, push ve SABİS yüklemesi yapılmadı. Kullanıcı onayı bekleniyor.
+`a8cdaf2` için 7–15 Aralık aralığındaki dokuz gün doğrulandı. On farklı gün şartı için 16 veya 17 Aralık’ta gerçek çalışmayı içeren bir commit daha gerekiyor. 16 Aralık doğrulama belgeleri yerelde, henüz commit veya push yapılmadı. Onaydan sonra GitHub’daki son sürümü ve gün sayısını tekrar kontrol et. SABİS’e yalnız [SABIS.txt](SABIS.txt) yüklenmeli. Teslim tarihi 18 Aralık 2026.
 
 ## Arşiv · Adım 16 MCP
 
