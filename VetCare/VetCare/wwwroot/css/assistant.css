@@ -1,0 +1,61 @@
+#vc-chat {position:fixed;right:clamp(12px,2vw,30px);bottom:max(18px,env(safe-area-inset-bottom));z-index:1040;line-height:1.45;color:var(--ink);font-size:14px}
+#vc-chat [hidden] {display:none!important}
+#vc-chat svg {fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+#vc-chat button {transition:background .15s;border:0;font-weight:600;line-height:1.25}
+#vc-chat button:disabled {opacity:.65;cursor:default}
+#vc-chat :focus-visible {outline:3px solid #d0941e;outline-offset:2px}
+#vc-launch {display:grid;place-items:center;width:58px;height:58px;border-radius:50%;color:white;background:#08784d;box-shadow:0 6px 24px #07342240}
+#vc-launch:hover {background:#095839}
+#vc-chat #vc-launch svg {width:30px;height:30px}
+#vc-panel {width:min(415px,calc(100vw - 24px));height:min(675px,calc(100dvh - 45px));border-radius:22px;background:white;box-shadow:0 20px 80px #133d3236,0 1px 6px #153c3117;overflow:hidden;display:flex;flex-direction:column;border:1px solid #dce6e1}
+#vc-panel header {background:#104b39;color:white;display:flex;align-items:center;padding:17px 14px;gap:5px}
+#vc-panel header img {background:#edfff6;padding:6px;border-radius:14px;margin-right:6px}
+#vc-panel h2 {font-size:17px;color:white;margin:0 0 4px}
+#vc-panel header div {flex:1}
+#vc-state {font-size:12px;color:#d5eee4;display:flex;align-items:center;gap:6px}
+#vc-state:before {content:"";display:block;flex:none;width:7px;height:7px;border-radius:50%;background:#ffd188}
+#vc-state.ready:before {background:#6cf2ac}
+#vc-panel header button {width:32px;height:34px;display:grid;place-items:center;border-radius:10px;font-size:22px;color:white;background:transparent}
+#vc-panel header button:hover {background:#ffffff24}
+#vc-mode {font-size:12px;font-weight:650;letter-spacing:.02em;color:#15563e;background:#e4f5eb;padding:8px 18px}
+#vc-log {background:#f5f9f7;flex:1;overflow:auto;overscroll-behavior:contain;padding:16px;scrollbar-width:thin}
+#vc-log>* {margin-bottom:12px;overflow-wrap:anywhere}
+#vc-log>*:last-child {margin-bottom:0}
+.vc-card,.vc-bubble {background:white;border-radius:4px 16px 16px;padding:12px 14px;border:1px solid var(--line)}
+.vc-bubble {max-width:92%;width:fit-content}
+.vc-user {background:#117649;color:#fff;margin-left:auto;border:0;border-radius:16px 4px 16px 16px}
+.vc-error {color:#893c1b;background:#fff8ef}
+.vc-card strong {display:block;font-size:15px}
+.vc-card p {margin:8px 0 10px}
+.vc-row {padding:9px 0;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #edf2ef}
+.vc-row b {text-align:right;font-weight:650}
+.vc-row span,#vc-chat small {color:#52665d}
+#vc-chat input,#vc-chat select {width:100%;min-width:0;border:1px solid #cadbd4;padding:9px;border-radius:10px;color:var(--ink);background:white}
+#vc-chat label {display:block;margin:9px 0 4px;font-size:13px;font-weight:600}
+#vc-chat .vc-primary {background:#117649;color:#fff;border-radius:11px;padding:12px;width:100%;margin-top:12px}
+#vc-chat .vc-primary:hover {background:#0a5335}
+#vc-chat .vc-actions,.vc-times {display:flex;gap:6px;flex-wrap:wrap}
+.vc-times {margin-top:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#vc-chat .vc-actions button,#vc-chat .vc-times button,#vc-chat .vc-cancel {padding:9px 10px;font-size:13px;flex:auto;background:#f0faf4;color:#11623f;border:1px solid #bfdfcd;border-radius:18px}
+#vc-chat .vc-times button {border-radius:10px;padding-inline:2px}
+#vc-chat .vc-actions button:hover,#vc-chat .vc-times button:hover,#vc-chat .vc-cancel:hover {background:#d7f3e2}
+#vc-chat .vc-cancel {width:100%;margin-top:6px;border:0;background:white}
+#vc-log details {border:1px solid #cfdfd7;border-radius:12px;overflow:hidden;background:white;font-size:12px}
+#vc-log summary {padding:10px 12px;cursor:pointer;font-weight:650;color:#225942}
+#vc-log summary code {display:block;color:var(--ink);margin-top:4px;font-size:12px;white-space:normal}
+#vc-log pre {font-size:12px;line-height:1.55;background:#113d32;color:#e3faee;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:12px;max-height:240px}
+#vc-bottom,#vc-auth {border-top:1px solid var(--line);padding:13px 15px 15px}
+#vc-typing {padding:6px 16px;font-size:13px;background:#f5f9f7}
+#vc-notice {display:block;text-align:center;font-size:12px;margin-top:9px}
+#vc-send {display:flex;gap:6px;margin-top:12px}
+#vc-chat #vc-send button {flex:0 0 42px;margin:0;padding:0;font-size:20px}
+@media(max-width:480px){
+ #vc-chat {right:8px;bottom:max(8px,env(safe-area-inset-bottom))}
+ #vc-panel {width:calc(100vw - 16px);height:calc(100dvh - 26px)}
+ #vc-panel header {padding:12px 8px;gap:1px}
+ #vc-panel h2 {font-size:15px}
+ #vc-log {padding:11px}
+ #vc-chat input,#vc-chat select {font-size:16px}
+ #vc-chat .vc-actions button {font-size:12px;padding:9px 5px}
+ #vc-bottom {padding:10px}
+}

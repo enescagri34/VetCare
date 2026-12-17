@@ -28,6 +28,7 @@ public sealed class AppointmentFixture : IAsyncLifetime
     private WebApplicationFactory<AppointmentsController> app = null!;
     private bool created;
     public IServiceProvider Services => app.Services;
+    public Action<IServiceCollection>? ConfigureTestServices { get; set; }
     private int day;
 
     public ClaimsPrincipal Member { get; private set; } = null!;
@@ -72,6 +73,9 @@ public sealed class AppointmentFixture : IAsyncLifetime
             {
                 services.RemoveAll<IDbContextOptionsConfiguration<ApplicationDbContext>>();
                 services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connection));
+                // Gerçek REST ve MCP uçlarına aynı izole test sunucusu üzerinden ulaş.
+                services.AddHttpClient("ClinicLoopback").ConfigurePrimaryHttpMessageHandler(() => app.Server.CreateHandler());
+                ConfigureTestServices?.Invoke(services);
             });
         });
 
@@ -200,6 +204,9 @@ public sealed class AppointmentFixture : IAsyncLifetime
 
     public Task<HttpResponseMessage> RequestTokenAsync(HttpClient client, ClaimsPrincipal user) =>
         client.PostAsJsonAsync("/api/auth/token", new { email = user.Identity!.Name, password });
+
+    public Task<HttpResponseMessage> ConnectAssistantAsync(HttpClient client) =>
+        PostAsync(client, "/assistant/connect", new() { ["password"] = password });
 
     public async Task<HttpClient> ApiClientAsync(ClaimsPrincipal user)
     {

@@ -8,6 +8,58 @@ Model Context Protocol (MCP), bir istemcinin bir uygulamanın sunduğu araçlar�
 - [Modern protokol](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning) keşfi `server/discover` ile başlar. Bunu `tools/list` ve `tools/call` izler. Bu sürümde eski `initialize` el sıkışması ve oturum kimliği gerekmez. Tarayıcıda adresi doğrudan açmak bir araç çağrısı yapmaz.
 - [Doğrulanan çağrılar ve ekran görüntüleri](tool-examples.md) ile [istemci şablonu](client-config.example.json) ayrı dosyalardadır.
 
+## VetCare AI Asistan ve Gemini
+
+Web asistanı yalnızca yerel Development HTTPS profilinde Member rolüne açılır. [Kurulumun](../../README.md) 25–27. bölümlerini tamamlayın. Kurgusal bir üye, bu üyeye ait hayvan, aşı kaydı, aktif hizmet ve hekim müsaitliği hazırlayın. [Demo rehberi](../DEFENSE_GUIDE.md) örnek veri ve tarih seçimini açıklar.
+
+### Anahtarsız çalışma
+
+1. Üye olarak `https://localhost:7071` adresinde oturum açın. Sağ alttaki balonu açın ve ayrı formda üye parolanızı yeniden doğrulayın.
+2. **MCP bağlı · 3 araç** göstergesi gerçek keşfin başarılı olduğunu belirtir. **MCP Demo Modu** içinde hazır seçenekleri kullanın. Bu seçenekler Gemini'ye istek göndermez.
+3. Takvimi, uygun saatleri veya randevu akışını açın. Her çağrının teknik ayrıntısında araç adı, parametreler, sonuç, durum ve geçen süre yer alır. Randevu ekranında özeti inceleyip açıkça onaylayın.
+
+### Gemini ile canlı deneme
+
+[Gemini 3.8 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) kararlı ve function calling destekli varsayılan modeldir. [Google AI Studio kota bilgilerini](https://ai.google.dev/gemini-api/docs/rate-limits) kendi projeniz için kontrol edin. Sunucu model listesini otomatik taramaz ve kota aşımında başka modele geçmez.
+
+Visual Studio’da web projesine sağ tıklayın. **Manage User Secrets** menüsünden mevcut değerleri koruyarak `Gemini:ApiKey` alanını ekleyin. Alternatif olarak depo kökünde PowerShell 7 ile aşağıdaki komutları kullanın. Komut anahtarı terminal geçmişine yazmadan standart girdiden aktarır.
+
+```powershell
+$project = "VetCare/VetCare/VetCare.csproj"
+$key = Read-Host "Gemini API anahtarı" -AsSecureString
+try {
+    @{ Gemini = @{ ApiKey = [System.Net.NetworkCredential]::new("", $key).Password } } |
+        ConvertTo-Json -Compress | dotnet user-secrets set --project $project
+} finally {
+    $key.Dispose()
+}
+```
+
+Uygulamayı yeniden başlatın. Modeli değiştirmek için `Gemini:Model` ayarını User Secrets içinde hesabınızın erişebildiği kararlı bir Flash veya Flash-Lite model koduyla değiştirin. [Development ayarlarında](../../VetCare/VetCare/appsettings.Development.json) yalnızca model adı bulunur. API anahtarı için tek kaynak web projesinin User Secrets dizinidir.
+
+**Gemini · AI Modu** anahtar ve model yapılandırmasının bulunduğunu gösterir. Canlı doğrulama için hazır düğmeler yerine metin kutusundan aşağıdaki örnekleri gönderin.
+
+| Türkçe istek | Beklenen işlem |
+| --- | --- |
+| Pati'nin bir sonraki aşısı ne zaman? | Kendi hayvanınızla eşleşirse `get_pet_vaccination_schedule` kayıtlardaki sonraki dozu gösterir. |
+| Yarın için uygun saatleri bul. | Eksik alanlar tamamlandıktan sonra `get_available_appointment_slots` çağrılır. |
+| Pati için randevu almak istiyorum. | Önce saat listesi, ardından özet görünür. `create_appointment` yalnız onaydan sonra çağrılır. |
+
+Örneklerdeki isimleri kendi demo verilerinize göre değiştirin. Sistem bugün, yarın, öbür gün ve `YYYY-MM-DD` ifadelerini yerel olarak işler. Eksik alanları ve eşleşmeyen adları listelerden seçin. Anahtar yoksa, sağlayıcı hata verirse veya kota dolarsa **MCP Demo Modu** kullanılabilir. İnternet kesintisi yerel MCP bağlantısını gereksiz kılmaz.
+
+### İstek, veri ve onay sınırları
+
+- [Gemini istemcisi](../../VetCare/VetCare/Assistant/ChatModel.cs) Google’ın [function calling](https://ai.google.dev/gemini-api/docs/function-calling) biçimini kullanır. İstek gövdesine yalnız izin verilen Türkçe sözcükler, geçici seçenek etiketleri ve araç şemaları girer. Ham sohbet, gerçek kimlikler, tarihler, hayvan ve hekim adları, parola, VetCare bileti ve klinik sonuçlar Gemini’ye aktarılmaz. Türkçe yanıt ve kartlar gerçek MCP sonucundan yerelde oluşturulur. Teşhis veya tedavi önerisi üretilmez.
+- [Asistan denetleyicisi](../../VetCare/VetCare/Controllers/AssistantController.cs) MVC oturumunu ve CSRF belirtecini denetler. Yeniden doğrulamada mevcut `/api/auth/token` yolunu kullanır ve biletteki kullanıcıyı oturumla karşılaştırır. Bilet sunucu belleğinde kullanıcı ve oturuma özel, en fazla 15 dakika tutulur. Paneli kapatmak bağlantıyı sonlandırır. Küçültmek sohbeti korur.
+- [MCP istemcisi](../../VetCare/VetCare/Assistant/ClinicClient.cs) sabit HTTPS adresinde resmî C# SDK ile keşif ve çağrı yapar. REST seçim listelerini sağlar. Modelin önerdiği araçlar ve alanlar sunucuda doğrulanır. Sağlayıcıya giden HTTP istemcisi VetCare kimlik bilgilerini paylaşmaz.
+- Saat teklifi beş dakika, onay iki dakika geçerlidir. Özet hayvan, hizmet, hekim, saat, süre ve ücrete bağlıdır. Tek kullanımlık onay yazma isteğinden önce tüketilir. Bir çakışma veya belirsiz ağ yanıtında otomatik tekrar yapılmaz. Önce randevu listenizi kontrol edin.
+
+### Doğrulama ve ekran görüntüleri
+
+17 Aralık 2026’da ayrı SQL Server LocalDB üzerinde Chrome ile alınan görüntüler **MCP Demo Modu** akışını gösterir. [Asistan testleri](../../VetCare/VetCare.Tests/AssistantTests.cs) gerçek MCP sunucusunu kullanır. [Gemini testleri](../../VetCare/VetCare.Tests/GeminiContractTests.cs) yalnız dış HTTP yanıtlarını denetimli olarak üretir. Gerçek Gemini hesabının erişimi ve kotası henüz doğrulanmadı.
+
+[Panel](../screenshots/assistant/01-panel.png) · [Mobil](../screenshots/assistant/08-mobile.png) · [Aşılar](../screenshots/assistant/02-vaccinations.png) · [Teknik çağrı](../screenshots/assistant/03-call.png) · [Uygun saatler](../screenshots/assistant/04-slots.png) · [Onay](../screenshots/assistant/05-approval.png) · [Kayıt sonucu](../screenshots/assistant/06-created.png) · [MVC ayrıntısı](../screenshots/assistant/07-mvc.png)
+
 ## Araçlar ve yetkiler
 
 | Araç | Girdiler | Admin | Member | Aktif Veterinarian |

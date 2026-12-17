@@ -1,3 +1,6 @@
+@using VetCare.Assistant
+@inject IWebHostEnvironment HostEnvironment
+@{ var showAssistant = AssistantAccess.Member(User) && AssistantAccess.IsLocal(Context, HostEnvironment); }
 <!doctype html>
 <html lang="tr">
 <head>
@@ -7,6 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="~/images/mark.svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @if (showAssistant) { <link rel="stylesheet" href="~/css/assistant.css" asp-append-version="true" /> }
 </head><body>
 <a class="visually-hidden-focusable" href="#main">İçeriğe geç</a>
 <header class="portal-nav">
@@ -42,5 +46,6 @@ else {
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>
+@if (showAssistant) { <partial name="_Assistant" /> }
 @await RenderSectionAsync("Scripts", required: false)
 </body></html>

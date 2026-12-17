@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | b241210088 | Enes Çağrı Çalışkan | 2-A | [enescagri34/VetCare](https://github.com/enescagri34/VetCare) |
 
-**Proje raporu · 16 Aralık 2026**
+**Proje raporu · 17 Aralık 2026**
 
 [Gereksinim matrisi](docs/REQUIREMENTS_CHECKLIST.md) · [REST API](docs/api/README.md) · [MCP](docs/mcp/README.md) · [Kod ve demo rehberi](docs/DEFENSE_GUIDE.md) · [Teknik doğrulama raporu](docs/FINAL_CHECKLIST.md)
 
@@ -180,6 +180,16 @@ Başarılı okumalar 200, randevu oluşturma 201 ve Location, durum değişimi 2
 
 **Sınır.** Bu uygulama yerel Identity Bearer bileti kullanır. Tam OAuth 2.1 uyumluluğu, üçüncü taraf istemci yetkilendirme sunucusu ve uzak MCP dağıtımı sunmaz. [Inspector kurulumu ve yerel istemci kullanımı](docs/mcp/README.md).
 
+### VetCare AI Asistan
+
+Development ortamında `https://localhost:7071` üzerinden **Member** olarak giriş yapın. Sağ alttaki sohbet balonunu açıp üye parolanızı formda yeniden doğrulayın. Anahtar olmadan **MCP Demo Modu** çalışır. Hazır seçenekler gerçek MCP sunucusunu çağırır.
+
+Türkçe doğal dil için Visual Studio’da VetCare web projesinde **Kullanıcı Gizli Dizilerini Yönet** seçeneğiyle `Gemini:ApiKey` değerini ekleyip uygulamayı yeniden başlatın. Anahtarı yalnızca User Secrets içinde tutun. Model `Gemini:Model` ile seçilir. Varsayılan `gemini-3.8-flash` modelidir. [Gemini kurulumu, canlı deneme ve veri sınırları](docs/mcp/README.md).
+
+Örneğin “Pati'nin bir sonraki aşısı ne zaman?” veya “Yarın Pati için randevu almak istiyorum” yazın. Tarih, hekim veya hizmet eksikse panelden seçim yapın. Randevu yalnızca **Onayla ve randevu oluştur** düğmesiyle kaydedilir. Araç adını açarak parametreleri, yapılandırılmış sonucu ve çağrı süresini inceleyebilirsiniz.
+
+[Asistan paneli](docs/screenshots/assistant/01-panel.png) · [Aşı takvimi](docs/screenshots/assistant/02-vaccinations.png) · [MCP çağrısı](docs/screenshots/assistant/03-call.png) · [Randevu onayı](docs/screenshots/assistant/05-approval.png)
+
 ## 21. Üç MCP aracı
 
 [ClinicTools.cs](VetCare/VetCare/MCP/Tools/ClinicTools.cs) içinde kayıtlı araçların kapsamı şöyledir.
@@ -200,7 +210,7 @@ Aşağıdaki satırlar ilk Inspector oturumunda kullanılan `arguments` alanlar�
 | get_pet_vaccination_schedule | `{"petId":1}` | Pati için iki kayıt |
 | create_appointment | `{"petId":1,"veterinarianId":1,"serviceId":2,"startTime":"2026-12-16T10:00:00","ownerNotes":"MCP Inspector demo"}` | 1 numaralı talep, 10.00–10.30, 200,00 ₺. Tekrarda çakışma. |
 
-[Gerçek yapılandırılmış yanıtlar ve yetki hatası](docs/mcp/tool-examples.md). İstemci yazmadan önce seçimi kullanıcıya onaylatmalıdır. Sunucuda ikinci bir etkileşimli onay adımı yoktur.
+[Gerçek yapılandırılmış yanıtlar ve yetki hatası](docs/mcp/tool-examples.md). İstemci yazmadan önce seçimi kullanıcıya onaylatmalıdır. MCP sunucusu ayrıca onay toplamaz. Web asistanı kendi sunucu tarafında tek kullanımlık onay denetimi uygular.
 
 ## 23. MCP Inspector ekran görüntüleri
 
@@ -316,7 +326,7 @@ Remove-Item Env:ConnectionStrings__DefaultConnection
 
 ## 29. Otomatik test sonuçları
 
-16 Aralık 2026’da Debug ve Release yapılandırmalarının her birinde **150 test geçti, 0 test başarısız oldu, 0 test atlandı**. İki derleme de 0 hata ve 0 uyarıyla tamamlandı. [FinalTests](VetCare/VetCare.Tests/FinalTests.cs) randevu düzenleme, silme, yetki ve değerlendirme hesabı dahil 18 senaryoyu kapsar.
+17 Aralık 2026’da Debug ve Release yapılandırmalarının her birinde **168 test geçti, 0 test başarısız oldu, 0 test atlandı**. Derlemeler 0 hata ve 0 uyarıyla tamamlandı. Mevcut 150 teste 18 asistan testi eklendi. [FinalTests](VetCare/VetCare.Tests/FinalTests.cs) randevu düzenleme, silme ve erişim denetimlerini kapsar.
 
 | Alan | Geçen test |
 | --- | ---: |
@@ -327,6 +337,10 @@ Remove-Item Env:ConnectionStrings__DefaultConnection
 | REST | 42 |
 | MCP ve MCP servisleri | 39 |
 | Düzenleme, silme ve erişim denetimleri (FinalTests) | 18 |
+| [Asistan ve gerçek MCP çağrıları](VetCare/VetCare.Tests/AssistantTests.cs) | 10 |
+| [Gemini istek ve yanıt biçimi](VetCare/VetCare.Tests/GeminiContractTests.cs) | 8 |
+
+Gemini testleri denetimli HTTP yanıtları kullanır. Gerçek Google API anahtarıyla doğrulama henüz yapılmadı. Chrome üzerinden MCP Demo Modu, ayrı LocalDB ve kurgusal kayıtlarla doğrulandı.
 
 ```powershell
 dotnet build VetCare/VetCare.slnx -c Debug

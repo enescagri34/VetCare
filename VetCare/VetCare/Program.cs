@@ -7,6 +7,7 @@ using VetCare.Models;
 using VetCare.Services;
 using VetCare.Controllers.Api;
 using VetCare.Mcp;
+using VetCare.Assistant;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -63,7 +64,10 @@ builder.Services.AddRazorPages();
 builder.Services.AddVetCareApi();
 var localMcp = builder.Environment.IsDevelopment() || builder.Environment.IsEnvironment("Testing");
 if (localMcp)
+{
     builder.AddVetCareMcp();
+    builder.Services.AddVetCareAssistant();
+}
 
 builder.Services.AddScoped<AppointmentService>();
 builder.Services.AddScoped<ExaminationService>();
@@ -84,6 +88,17 @@ else
 }
 
 app.UseLocalMcp(localMcp);
+app.UseWhen(ctx => ctx.Request.Path.StartsWithSegments("/assistant"), branch =>
+    branch.Use(async (ctx, next) =>
+    {
+        ctx.Response.Headers.CacheControl = "no-store";
+        if (!AssistantAccess.IsLocal(ctx, app.Environment))
+        {
+            ctx.Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+        await next();
+    }));
 app.UseVetCareApi();
 app.UseHttpsRedirection();
 app.UseWhen(ctx => !ctx.Request.Path.StartsWithSegments("/api") && !ctx.Request.Path.StartsWithSegments("/mcp")
