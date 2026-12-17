@@ -23,7 +23,7 @@ public static class AssistantAccess
         }).ConfigurePrimaryHttpMessageHandler(LocalHandler).RemoveAllLoggers();
         services.AddHttpClient("Gemini", http =>
         {
-            http.Timeout = TimeSpan.FromSeconds(15);
+            http.Timeout = TimeSpan.FromSeconds(30);
             http.MaxResponseContentBufferSize = 128 * 1024;
         }).ConfigurePrimaryHttpMessageHandler(LocalHandler).RemoveAllLoggers();
     }

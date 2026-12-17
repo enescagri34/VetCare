@@ -20,7 +20,7 @@ Web asistanı yalnızca yerel Development HTTPS profilinde Member rolüne açıl
 
 ### Gemini ile canlı deneme
 
-[Gemini 3.8 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) kararlı ve function calling destekli varsayılan modeldir. [Google AI Studio kota bilgilerini](https://ai.google.dev/gemini-api/docs/rate-limits) kendi projeniz için kontrol edin. Sunucu model listesini otomatik taramaz ve kota aşımında başka modele geçmez.
+[Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) kararlı ve function calling destekli varsayılan modeldir. [Google AI Studio kota bilgilerini](https://ai.google.dev/gemini-api/docs/rate-limits) kendi projeniz için kontrol edin. Sunucu model listesini otomatik taramaz ve kota aşımında başka modele geçmez.
 
 Visual Studio’da web projesine sağ tıklayın. **Manage User Secrets** menüsünden mevcut değerleri koruyarak `Gemini:ApiKey` alanını ekleyin. Alternatif olarak depo kökünde PowerShell 7 ile aşağıdaki komutları kullanın. Komut anahtarı terminal geçmişine yazmadan standart girdiden aktarır.
 
@@ -35,7 +35,7 @@ try {
 }
 ```
 
-Uygulamayı yeniden başlatın. Modeli değiştirmek için `Gemini:Model` ayarını User Secrets içinde hesabınızın erişebildiği kararlı bir Flash veya Flash-Lite model koduyla değiştirin. [Development ayarlarında](../../VetCare/VetCare/appsettings.Development.json) yalnızca model adı bulunur. API anahtarı için tek kaynak web projesinin User Secrets dizinidir.
+Uygulamayı yeniden başlatın. User Secrets içinde tanımlanan `Gemini:Model`, Development dosyasındaki varsayılanı geçersiz kılar. Modeli değiştirmek için `Gemini:Model` ayarını User Secrets içinde hesabınızın erişebildiği kararlı bir Flash veya Flash-Lite model koduyla değiştirin. [Development ayarlarında](../../VetCare/VetCare/appsettings.Development.json) yalnızca model adı bulunur. API anahtarı için tek kaynak web projesinin User Secrets dizinidir.
 
 **Gemini · AI Modu** anahtar ve model yapılandırmasının bulunduğunu gösterir. Canlı doğrulama için hazır düğmeler yerine metin kutusundan aşağıdaki örnekleri gönderin.
 
@@ -45,7 +45,7 @@ Uygulamayı yeniden başlatın. Modeli değiştirmek için `Gemini:Model` ayarı
 | Yarın için uygun saatleri bul. | Eksik alanlar tamamlandıktan sonra `get_available_appointment_slots` çağrılır. |
 | Pati için randevu almak istiyorum. | Önce saat listesi, ardından özet görünür. `create_appointment` yalnız onaydan sonra çağrılır. |
 
-Örneklerdeki isimleri kendi demo verilerinize göre değiştirin. Sistem bugün, yarın, öbür gün ve `YYYY-MM-DD` ifadelerini yerel olarak işler. Eksik alanları ve eşleşmeyen adları listelerden seçin. Anahtar yoksa, sağlayıcı hata verirse veya kota dolarsa **MCP Demo Modu** kullanılabilir. İnternet kesintisi yerel MCP bağlantısını gereksiz kılmaz.
+Örneklerdeki isimleri kendi demo verilerinize göre değiştirin. Sistem bugün, yarın, öbür gün ve `YYYY-MM-DD` ifadelerini yerel olarak işler. Eksik alanları ve eşleşmeyen adları listelerden seçin. Anahtar yoksa, sağlayıcı hata verirse veya kota dolarsa **MCP Demo Modu** kullanılabilir. Gemini için zaman aşımı 30 saniyedir. Yanıt gelmeden bu süre dolarsa Google HTTP durum kodu bulunmaz. HTTP 429 kota veya hız sınırını, 403 erişim reddini, 404 model erişimi sorununu gösterir. Tanılama için yalnızca yerel hata kategorisi, varsa HTTP kodu ve izin verilen Google durum adı kullanılır.
 
 ### İstek, veri ve onay sınırları
 
@@ -56,7 +56,7 @@ Uygulamayı yeniden başlatın. Modeli değiştirmek için `Gemini:Model` ayarı
 
 ### Doğrulama ve ekran görüntüleri
 
-17 Aralık 2026’da ayrı SQL Server LocalDB üzerinde Chrome ile alınan görüntüler **MCP Demo Modu** akışını gösterir. [Asistan testleri](../../VetCare/VetCare.Tests/AssistantTests.cs) gerçek MCP sunucusunu kullanır. [Gemini testleri](../../VetCare/VetCare.Tests/GeminiContractTests.cs) yalnız dış HTTP yanıtlarını denetimli olarak üretir. Gerçek Gemini hesabının erişimi ve kotası henüz doğrulanmadı.
+17 Aralık 2026’da ayrı SQL Server LocalDB üzerinde Chrome ile alınan görüntüler **MCP Demo Modu** akışını gösterir. [Asistan testleri](../../VetCare/VetCare.Tests/AssistantTests.cs) gerçek MCP sunucusunu kullanır. [Gemini testleri](../../VetCare/VetCare.Tests/GeminiContractTests.cs) yalnız dış HTTP yanıtlarını denetimli olarak üretir. Ayrı bir canlı entegrasyon denemesinde `gemini-3.5-flash-lite`, “Pati'nin bir sonraki aşısı ne zaman?” sorusu için HTTP 200 ile `get_pet_vaccination_schedule` işlevini seçti. MCP sonucu geçici LocalDB’deki kurgusal kayıtla eşleşti. Yanıtta `demo=false` doğrulandı. Bu deneme otomatik test sayısına dahil değildir.
 
 [Panel](../screenshots/assistant/01-panel.png) · [Mobil](../screenshots/assistant/08-mobile.png) · [Aşılar](../screenshots/assistant/02-vaccinations.png) · [Teknik çağrı](../screenshots/assistant/03-call.png) · [Uygun saatler](../screenshots/assistant/04-slots.png) · [Onay](../screenshots/assistant/05-approval.png) · [Kayıt sonucu](../screenshots/assistant/06-created.png) · [MVC ayrıntısı](../screenshots/assistant/07-mvc.png)
 

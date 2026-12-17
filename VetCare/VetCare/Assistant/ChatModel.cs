@@ -15,13 +15,51 @@ internal sealed class GeminiSecrets(IWebHostEnvironment env) : IGeminiKey
 
 public sealed class ChatModel(IHttpClientFactory factory, IConfiguration config, IGeminiKey keys)
 {
-    private readonly string model = config["Gemini:Model"] ?? "gemini-3.8-flash";
+    private readonly string model = config["Gemini:Model"] ?? "gemini-3.5-flash-lite";
     internal string? Active => !string.IsNullOrWhiteSpace(keys.Read()) &&
         Regex.IsMatch(model, @"^gemini-[0-9.]+-flash(?:-lite)?$") ? "Gemini" : null;
-    internal bool Offline { get; private set; }
+    internal record GeminiFailure(string Code, string Message, int? HttpStatus = null, string? GoogleStatus = null);
+    internal GeminiFailure? Failure { get; private set; }
     internal bool NextDose { get; private set; }
 
-    private async Task<JsonElement> GenerateAsync(object payload, CancellationToken ct)
+    // Yalnızca bilinen durum kodları dışarı çıkar. Google hata metni ve başlıklar döndürülmez.
+    private static GeminiFailure HttpFailure(int http, JsonElement data)
+    {
+        string? status = null;
+        var keyError = false;
+        if (data.ValueKind == JsonValueKind.Object && data.TryGetProperty("error", out var error)
+            && error.ValueKind == JsonValueKind.Object)
+        {
+            if (error.TryGetProperty("status", out var field) && field.ValueKind == JsonValueKind.String)
+                status = field.GetString() switch
+                {
+                    "INVALID_ARGUMENT" or "UNAUTHENTICATED" or "PERMISSION_DENIED" or "RESOURCE_EXHAUSTED"
+                        or "NOT_FOUND" or "UNAVAILABLE" or "INTERNAL" or "DEADLINE_EXCEEDED"
+                        or "FAILED_PRECONDITION" => field.GetString(),
+                    _ => null
+                };
+            if (error.TryGetProperty("details", out var details) && details.ValueKind == JsonValueKind.Array)
+                keyError = details.EnumerateArray().Any(d => d.ValueKind == JsonValueKind.Object &&
+                    d.TryGetProperty("reason", out var reason) && reason.ValueKind == JsonValueKind.String &&
+                    reason.GetString() is "API_KEY_INVALID" or "API_KEY_EXPIRED" or "API_KEY_BLOCKED");
+        }
+
+        var (code, message) = http switch
+        {
+            _ when keyError || http == 401 => ("Key", "Gemini API anahtarı kabul edilmedi. User Secrets ayarını kontrol edin."),
+            403 => ("Permission", "Gemini API erişimi reddedildi. Proje ve anahtar izinlerini kontrol edin."),
+            404 => ("Model", "Seçilen Gemini modeli bu uçta kullanılamıyor."),
+            429 => ("Quota", "Gemini kota veya istek hızı sınırına ulaşıldı."),
+            408 or 504 => ("Timeout", "Gemini zamanında yanıt vermedi."),
+            400 when status == "FAILED_PRECONDITION" => ("Configuration", "Gemini proje koşulları isteği karşılamıyor."),
+            400 => ("Request", "Gemini isteği reddetti. Model ve araç şemasını kontrol edin."),
+            >= 500 => ("Unavailable", "Gemini servisi şu anda kullanılamıyor."),
+            _ => ("Http", "Gemini isteği tamamlanamadı.")
+        };
+        return new(code, message, http, status);
+    }
+
+    private async Task<JsonElement?> GenerateAsync(object payload, CancellationToken ct)
     {
         using var http = factory.CreateClient("Gemini");
         using var req = new HttpRequestMessage(HttpMethod.Post,
@@ -31,9 +69,26 @@ public sealed class ChatModel(IHttpClientFactory factory, IConfiguration config,
         };
         req.Headers.Add("x-goog-api-key", keys.Read());
         using var response = await http.SendAsync(req, ct);
-        response.EnsureSuccessStatusCode();
-        var data = await response.Content.ReadFromJsonAsync<JsonElement>(ct);
-        return data.GetProperty("candidates")[0].GetProperty("content").GetProperty("parts");
+        JsonElement data;
+        try { data = await response.Content.ReadFromJsonAsync<JsonElement>(ct); }
+        catch (JsonException) when (!response.IsSuccessStatusCode) { data = default; }
+        if (!response.IsSuccessStatusCode)
+        {
+            Failure = HttpFailure((int)response.StatusCode, data);
+            return null;
+        }
+        if (data.ValueKind == JsonValueKind.Object && data.TryGetProperty("promptFeedback", out var feedback) &&
+            feedback.ValueKind == JsonValueKind.Object && feedback.TryGetProperty("blockReason", out _))
+        {
+            Failure = new("Blocked", "Gemini bu isteği işleyemedi. Sorunuzu farklı şekilde yazın.", (int)response.StatusCode);
+            return null;
+        }
+        if (data.ValueKind != JsonValueKind.Object || !data.TryGetProperty("candidates", out var candidates)
+            || candidates.ValueKind != JsonValueKind.Array || candidates.GetArrayLength() == 0
+            || candidates[0].ValueKind != JsonValueKind.Object || !candidates[0].TryGetProperty("content", out var content)
+            || content.ValueKind != JsonValueKind.Object || !content.TryGetProperty("parts", out var parts)
+            || parts.ValueKind != JsonValueKind.Array) throw new JsonException();
+        return parts;
     }
 
     // Serbest metin, klinik kayıtlar ve gerçek kimlikler dışarı çıkmaz.
@@ -45,7 +100,13 @@ public sealed class ChatModel(IHttpClientFactory factory, IConfiguration config,
     internal async Task<ChatInput?> PlanAsync(string question, Choice[] pets, Choice[] services,
         Choice[] vets, CancellationToken ct)
     {
-        if (Active == null) { Offline = true; return null; }
+        if (Active == null)
+        {
+            Failure = string.IsNullOrWhiteSpace(keys.Read())
+                ? new("MissingKey", "Gemini API anahtarı tanımlı değil.")
+                : new("Model", "Gemini model adı geçersiz.");
+            return null;
+        }
         var text = question.ToLower(Turkish);
         var words = string.Join(' ', Vocabulary.Matches(text).Select(m => m.Value));
         if (words.Length == 0 || Regex.IsMatch(words, @"\b(ilaç|reçete|tanı|teşhis|iptal|istemiyorum)\b")) return null;
@@ -94,21 +155,42 @@ public sealed class ChatModel(IHttpClientFactory factory, IConfiguration config,
                 tools = new[] { new { functionDeclarations = functions } },
                 toolConfig = new { functionCallingConfig = new { mode = "AUTO" } }
             }, ct);
-            var calls = parts.EnumerateArray().Where(p => p.TryGetProperty("functionCall", out _)).ToArray();
+            if (parts == null) return null;
+            var calls = parts.Value.EnumerateArray()
+                .Where(p => p.ValueKind == JsonValueKind.Object && p.TryGetProperty("functionCall", out _)).ToArray();
             if (calls.Length != 1) return null;
             var fn = calls[0].GetProperty("functionCall");
-            var action = fn.GetProperty("name").GetString() switch
+            if (fn.ValueKind != JsonValueKind.Object || !fn.TryGetProperty("name", out var tool)
+                || tool.ValueKind != JsonValueKind.String) throw new JsonException();
+            var action = tool.GetString() switch
             {
                 ClinicClient.Vaccines => "vaccines", ClinicClient.Slots or ClinicClient.Create => "slots", _ => null
             };
             if (action == null) return null;
             var args = fn.TryGetProperty("args", out var supplied) ? supplied : JsonSerializer.SerializeToElement(new { });
+            if (args.ValueKind != JsonValueKind.Object) throw new JsonException();
             int? Id(string key) => args.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.String &&
                 value.GetString() is { } name && name.StartsWith(key, StringComparison.Ordinal)
                 && aliases.TryGetValue(name, out var id) ? id : null;
             NextDose = args.TryGetProperty("nextDose", out var next) && next.ValueKind == JsonValueKind.True;
             return new(action, Id("pet"), Id("service"), Id("vet"), date.Length > 0 ? date : null);
         }
-        catch (Exception) when (!ct.IsCancellationRequested) { Offline = true; return null; }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            Failure = new("Timeout", "Gemini zamanında yanıt vermedi. Biraz sonra tekrar deneyin.");
+        }
+        catch (HttpRequestException)
+        {
+            Failure = new("Network", "Gemini bağlantısı kurulamadı veya kesildi.");
+        }
+        catch (JsonException)
+        {
+            Failure = new("Response", "Gemini yanıtı beklenen araç biçiminde değil.");
+        }
+        catch (FormatException)
+        {
+            Failure = new("Key", "Gemini API anahtarının biçimini kontrol edin.");
+        }
+        return null;
     }
 }

@@ -23,12 +23,14 @@ public sealed class GeminiContractTests : IAsyncLifetime
         public string Body { get; private set; } = "";
         public bool CorrectHeaders { get; private set; }
         public HttpStatusCode Status { get; set; } = HttpStatusCode.OK;
+        public Func<HttpResponseMessage>? Respond { get; set; }
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
         {
             CorrectHeaders = request.Headers.Authorization == null && !request.Headers.Contains("Cookie")
                 && request.Headers.GetValues("x-goog-api-key").Single() == Key
-                && request.RequestUri?.AbsoluteUri == "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent";
+                && request.RequestUri?.AbsoluteUri == "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
             Body = await request.Content!.ReadAsStringAsync(ct);
+            if (Respond != null) return Respond();
             var part = new { functionCall = new { name = Tool, args = Args } };
             return new HttpResponseMessage(Status) { Content = JsonContent.Create(new {
                 candidates = new[] { new { content = new { parts = new[] { part } } } } }) };
@@ -118,10 +120,56 @@ public sealed class GeminiContractTests : IAsyncLifetime
     public async Task ProviderErrorFallsBackToRealMcp(HttpStatusCode status)
     {
         handler.Status = status;
-        Assert.True((await Ask("Aşı takvimimi göster")).GetProperty("demo").GetBoolean());
+        var failed = await Ask("Aşı takvimimi göster");
+        Assert.True(failed.GetProperty("demo").GetBoolean());
+        Assert.Equal((int)status, failed.GetProperty("httpStatus").GetInt32());
+        Assert.Equal(status switch
+        {
+            HttpStatusCode.TooManyRequests => "Quota",
+            HttpStatusCode.Unauthorized => "Key",
+            _ => "Unavailable"
+        }, failed.GetProperty("code").GetString());
         using var response = await client.PostAsJsonAsync("/assistant/talk", new { action = "vaccines", petId = f.PetId });
         var result = await response.Content.ReadFromJsonAsync<JsonElement>();
         Assert.True(result.GetProperty("trace").GetProperty("success").GetBoolean());
+    }
+
+    [Theory]
+    [InlineData("Timeout")]
+    [InlineData("Network")]
+    [InlineData("Response")]
+    public async Task LocalFailuresAreClassifiedWithoutLeakingExceptions(string code)
+    {
+        handler.Respond = () => code switch
+        {
+            "Timeout" => throw new TaskCanceledException(handler.Key),
+            "Network" => throw new HttpRequestException(handler.Key),
+            _ => new HttpResponseMessage(HttpStatusCode.OK) { Content = JsonContent.Create(new { candidates = Array.Empty<object>() }) }
+        };
+        var result = await Ask("Aşı takvimimi göster");
+        Assert.Equal(code, result.GetProperty("code").GetString());
+        Assert.False(result.TryGetProperty("trace", out _));
+        Assert.True(result.GetProperty("demo").GetBoolean());
+    }
+
+    [Theory]
+    [InlineData(400, "INVALID_ARGUMENT", "API_KEY_INVALID", "Key")]
+    [InlineData(400, "INVALID_ARGUMENT", "INVALID_SCHEMA", "Request")]
+    [InlineData(403, "PERMISSION_DENIED", "SERVICE_DISABLED", "Permission")]
+    [InlineData(404, "NOT_FOUND", "", "Model")]
+    [InlineData(429, "RESOURCE_EXHAUSTED", "", "Quota")]
+    public async Task ProviderDetailsStayPrivate(int http, string status, string reason, string code)
+    {
+        handler.Respond = () => new HttpResponseMessage((HttpStatusCode)http)
+        {
+            Content = JsonContent.Create(new { error = new { status, message = handler.Key,
+                details = new[] { new { reason, metadata = handler.Key } } } })
+        };
+        var result = await Ask("Pati'nin aşı takvimini göster");
+        Assert.Equal(code, result.GetProperty("code").GetString());
+        Assert.Equal(status, result.GetProperty("googleStatus").GetString());
+        Assert.Equal(http, result.GetProperty("httpStatus").GetInt32());
+        Assert.False(result.TryGetProperty("trace", out _));
     }
 
     public async Task DisposeAsync()

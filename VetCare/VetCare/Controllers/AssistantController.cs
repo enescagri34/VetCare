@@ -125,8 +125,9 @@ public sealed class AssistantController(IHttpClientFactory clients, IMemoryCache
                 return Error("En fazla 300 karakterlik bir soru yazın.");
             var all = await clinic.ListAsync<VeterinarianDto>("veterinarians", ct);
             var plan = await model.PlanAsync(input.Message, pets, choices, all.Select(v => new Choice(v.Id, v.FullName)).ToArray(), ct);
-            if (plan == null) return model.Offline
-                ? Json(new { demo = true, error = "Gemini kullanılamıyor. Bağlantıyı, anahtarı ve kotayı kontrol edin. MCP Demo Modu’nda hazır seçenekleri kullanabilirsiniz." })
+            if (plan == null) return model.Failure is { } failure
+                ? Json(new { demo = true, failure.Code, failure.HttpStatus, failure.GoogleStatus,
+                    error = failure.Message + " MCP Demo Modu’nda hazır seçenekleri kullanabilirsiniz." })
                 : Error("Aşı takvimi veya randevu hakkında bir soru sorun. Tıbbi tavsiye veremem.");
             input = plan;
         }
@@ -220,6 +221,6 @@ public sealed class AssistantController(IHttpClientFactory clients, IMemoryCache
             reply = upcoming.GetArrayLength() == 0 ? "Bugün veya sonrası için kayıtlı doz tarihi yok."
                 : $"Sıradaki kayıtlı doz tarihi {upcoming[0].GetProperty("nextDoseDate").GetDateTime():dd.MM.yyyy}.";
         }
-        return Json(new { trace, message = reply, petId = pet.Id, demo = model.Offline });
+        return Json(new { trace, message = reply, petId = pet.Id, demo = false });
     }
 }

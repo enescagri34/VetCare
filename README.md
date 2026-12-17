@@ -184,7 +184,7 @@ Başarılı okumalar 200, randevu oluşturma 201 ve Location, durum değişimi 2
 
 Development ortamında `https://localhost:7071` üzerinden **Member** olarak giriş yapın. Sağ alttaki sohbet balonunu açıp üye parolanızı formda yeniden doğrulayın. Anahtar olmadan **MCP Demo Modu** çalışır. Hazır seçenekler gerçek MCP sunucusunu çağırır.
 
-Türkçe doğal dil için Visual Studio’da VetCare web projesinde **Kullanıcı Gizli Dizilerini Yönet** seçeneğiyle `Gemini:ApiKey` değerini ekleyip uygulamayı yeniden başlatın. Anahtarı yalnızca User Secrets içinde tutun. Model `Gemini:Model` ile seçilir. Varsayılan `gemini-3.8-flash` modelidir. [Gemini kurulumu, canlı deneme ve veri sınırları](docs/mcp/README.md).
+Türkçe doğal dil için Visual Studio’da VetCare web projesinde **Kullanıcı Gizli Dizilerini Yönet** seçeneğiyle `Gemini:ApiKey` değerini ekleyip uygulamayı yeniden başlatın. Anahtarı yalnızca User Secrets içinde tutun. Model `Gemini:Model` ile seçilir. Varsayılan model `gemini-3.5-flash-lite` olarak ayarlandı. User Secrets içindeki `Gemini:Model` değeri varsa bu ayara göre önceliklidir. [Gemini kurulumu, canlı deneme ve veri sınırları](docs/mcp/README.md).
 
 Örneğin “Pati'nin bir sonraki aşısı ne zaman?” veya “Yarın Pati için randevu almak istiyorum” yazın. Tarih, hekim veya hizmet eksikse panelden seçim yapın. Randevu yalnızca **Onayla ve randevu oluştur** düğmesiyle kaydedilir. Araç adını açarak parametreleri, yapılandırılmış sonucu ve çağrı süresini inceleyebilirsiniz.
 
@@ -326,7 +326,7 @@ Remove-Item Env:ConnectionStrings__DefaultConnection
 
 ## 29. Otomatik test sonuçları
 
-17 Aralık 2026’da Debug ve Release yapılandırmalarının her birinde **168 test geçti, 0 test başarısız oldu, 0 test atlandı**. Derlemeler 0 hata ve 0 uyarıyla tamamlandı. Mevcut 150 teste 18 asistan testi eklendi. [FinalTests](VetCare/VetCare.Tests/FinalTests.cs) randevu düzenleme, silme ve erişim denetimlerini kapsar.
+17 Aralık 2026’da Debug ve Release yapılandırmalarının her birinde **176 test geçti, 0 test başarısız oldu, 0 test atlandı**. Derlemeler 0 hata ve 0 uyarıyla tamamlandı. İlk 150 teste ek olarak 26 asistan testi çalıştırıldı. [FinalTests](VetCare/VetCare.Tests/FinalTests.cs) randevu düzenleme, silme ve erişim denetimlerini kapsar.
 
 | Alan | Geçen test |
 | --- | ---: |
@@ -338,9 +338,9 @@ Remove-Item Env:ConnectionStrings__DefaultConnection
 | MCP ve MCP servisleri | 39 |
 | Düzenleme, silme ve erişim denetimleri (FinalTests) | 18 |
 | [Asistan ve gerçek MCP çağrıları](VetCare/VetCare.Tests/AssistantTests.cs) | 10 |
-| [Gemini istek ve yanıt biçimi](VetCare/VetCare.Tests/GeminiContractTests.cs) | 8 |
+| [Gemini istek ve yanıt biçimi](VetCare/VetCare.Tests/GeminiContractTests.cs) | 16 |
 
-Gemini testleri denetimli HTTP yanıtları kullanır. Gerçek Google API anahtarıyla doğrulama henüz yapılmadı. Chrome üzerinden MCP Demo Modu, ayrı LocalDB ve kurgusal kayıtlarla doğrulandı.
+Otomatik Gemini testleri denetimli HTTP yanıtları kullanır. Ayrı bir canlı denemede Gemini, Türkçe aşı sorusu için doğru aracı seçti ve gerçek MCP sonucu kurgusal SQL kaydıyla eşleşti. Chrome üzerinden MCP Demo Modu, ayrı LocalDB ve kurgusal kayıtlarla doğrulandı.
 
 ```powershell
 dotnet build VetCare/VetCare.slnx -c Debug
